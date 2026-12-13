@@ -12,5 +12,13 @@ namespace DaftAppleGames.AutoLockerLabels_BZ.AutoLockerLabels
         internal Toggle Toggle => toggle;
         internal Vector3 AnchoredOffset => anchoredOffset;
         internal Vector2 Size => size;
+        
+        internal void SetToggleState(bool state)
+        {
+            if (toggle != null)
+            {
+                toggle.isOn = state;
+            }
+        }
     }
 }

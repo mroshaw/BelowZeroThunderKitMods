@@ -56,6 +56,12 @@ namespace DaftAppleGames.AutoLockerLabels_BZ
         public int DominantItemRatio = 60;
         
         /// <summary>
+        /// Toggle to allow Auto Locker Labels to be enabled by default
+        /// </summary>
+        [Toggle("Enabled By Default", Tooltip="Check this to enable Auto Locker Labels on new lockers by default.")]
+        public bool EnabledByDefault = true;
+        
+        /// <summary>
         /// Enable detailed logging
         /// </summary>
         [Toggle("Detailed logging", Tooltip="Use this to produce a detailed log when reporting bugs. Logs are written to %LOCALAPPDATA%low\\Unknown Worlds\\Below Zero\\Player.log"), OnChange(nameof(OnLoggingChanged))]

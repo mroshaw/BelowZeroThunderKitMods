@@ -1,4 +1,3 @@
-using System;
 using DaftAppleGames.AutoLockerLabels_BZ.AutoLockerLabels;
 using HarmonyLib;
 using UnityEngine;
@@ -78,12 +77,8 @@ namespace DaftAppleGames.AutoLockerLabels_BZ.Patches
                 toggleTransform.localRotation = Quaternion.identity;
                 toggleTransform.localScale = Vector3.one;
 
-                // Only show the toggle object when the input is active
-                uGUI_SignInput signInput = lockerRoot.GetComponentInChildren<uGUI_SignInput>(true);
-                int numObjects = signInput.editOnly.Length;
-                Array.Resize(ref signInput.editOnly, numObjects + 1);
-                signInput.editOnly[numObjects] = toggleObject;
-                toggleObject.SetActive(false);
+                // Keep the toggle visible so the auto label state can be seen without editing the label
+                toggleObject.SetActive(true);
 
                 __instance.gameObject.EnsureComponent<LockerController>();
                 ModDebugLog.LogDebug($"LockerController added to storage container on: '{__instance.name}'. ");

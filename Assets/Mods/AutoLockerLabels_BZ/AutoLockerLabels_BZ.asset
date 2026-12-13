@@ -16,7 +16,7 @@ MonoBehaviour:
   Author: Daft Apple Games
   Name: AutoLockerLabels_BZ
   Description: Automatically generates locker labels based on the contents
-  Version: 1.0.5
+  Version: 1.1.0
   Dependencies: []
 --- !u!114 &11400000
 MonoBehaviour:

@@ -269,7 +269,6 @@ MonoBehaviour:
   elements: []
   editOnly:
   - {fileID: 8671410352880874887}
-  - {fileID: 8901628496852233740}
 --- !u!114 &8671410351979361332
 MonoBehaviour:
   m_ObjectHideFlags: 0

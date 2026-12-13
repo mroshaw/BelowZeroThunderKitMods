@@ -7,7 +7,7 @@ namespace DaftAppleGames.AutoLockerLabels_BZ.AutoLockerLabels
     /// <summary>
     /// Handles automatic labels on standard lockers
     /// </summary>
-    public class LockerController : MonoBehaviour, IConstructable
+    public class LockerController : MonoBehaviour, IConstructable, ICraftTarget
     {
         private StorageContainer storageContainer;
         private PrefabIdentifier prefabIdentifier;
@@ -21,6 +21,7 @@ namespace DaftAppleGames.AutoLockerLabels_BZ.AutoLockerLabels
         private bool savesCustomLabel;
         private string lastGeneratedLabel;
         private string lockerId;
+        private bool applyDefaultOnStart;
 
         internal bool IsAutomatic => isAutomatic;
 
@@ -93,6 +94,13 @@ namespace DaftAppleGames.AutoLockerLabels_BZ.AutoLockerLabels
             itemsContainer.onAddItem += OnContentsChanged;
             itemsContainer.onRemoveItem += OnContentsChanged;
             CategoryService.CategoriesChanged += OnCategoriesChanged;
+
+            if (applyDefaultOnStart)
+            {
+                applyDefaultOnStart = false;
+                ApplyEnabledByDefault();
+                return;
+            }
 
             if (isAutomatic)
             {
@@ -291,6 +299,28 @@ namespace DaftAppleGames.AutoLockerLabels_BZ.AutoLockerLabels
             {
                 coloredLabel.gameObject.SetActive(constructed);
             }
+        }
+
+        /// <summary>
+        /// Called by the game once, when a locker is first built or crafted, but not when loaded from a save
+        /// </summary>
+        void ICraftTarget.OnCraftEnd(TechType techType)
+        {
+            // Start hasn't run yet (e.g. a freshly crafted floating locker), so defer until it has
+            if (string.IsNullOrWhiteSpace(lockerId))
+            {
+                applyDefaultOnStart = true;
+                return;
+            }
+
+            ApplyEnabledByDefault();
+        }
+
+        private void ApplyEnabledByDefault()
+        {
+            ModDebugLog.LogDebug($"Applying EnabledByDefault={ConfigFile.EnabledByDefault} to new locker '{gameObject.name}'.");
+            automaticToggle.SetIsOnWithoutNotify(ConfigFile.EnabledByDefault);
+            SetAutomatic(ConfigFile.EnabledByDefault);
         }
 
         bool IObstacle.IsDeconstructionObstacle()
