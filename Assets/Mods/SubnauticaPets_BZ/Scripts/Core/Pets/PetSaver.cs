@@ -168,6 +168,7 @@ namespace DaftAppleGames.SubnauticaPets.Pets
             {
                 Pet pet = loadedPets[petIndex];
                 pet.LoadPetData();
+                pet.DeriveBase();
                 RegisterPet(pet);
             }
 

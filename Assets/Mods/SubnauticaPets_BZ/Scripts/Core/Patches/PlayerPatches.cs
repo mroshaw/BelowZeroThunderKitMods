@@ -11,6 +11,8 @@ namespace DaftAppleGames.SubnauticaPets.Patches
     [HarmonyPatch(typeof(Player))] internal class PlayerPatches
     {
         private static readonly float secondsToWaitBeforeCheck = 3.0f;
+        private const float OrphanedDnaCheckInterval = 5.0f;
+        private const float OrphanedDnaCheckRadius = 50.0f;
 
         [HarmonyPatch(nameof(Player.Start))]
         [HarmonyPrefix]
@@ -25,6 +27,7 @@ namespace DaftAppleGames.SubnauticaPets.Patches
             */
 
             __instance.StartCoroutine(CheckUnlockStateSync(__instance));
+            __instance.StartCoroutine(RemoveOrphanedDnaMarkers(__instance));
 
             return true;
         }
@@ -38,6 +41,23 @@ namespace DaftAppleGames.SubnauticaPets.Patches
             ModDebugLog.LogInfo(
                 $"Player.Awake (After delay): KnownText UnlockState for 'PetConsolePrefab' is: {KnownTech.GetTechUnlockState(PetConsolePrefab.Info.TechType)}");
             UnlockUtils.UnlockAllIfCreativeMode();
+        }
+
+        /// <summary>
+        ///     Periodically clears scanner room markers near the player that have no DNA tube. Tubes are
+        ///     VeryFar entities, so any real tube this close to the player is loaded once the world has settled.
+        /// </summary>
+        private static IEnumerator RemoveOrphanedDnaMarkers(Player player)
+        {
+            WaitForSeconds wait = new WaitForSeconds(OrphanedDnaCheckInterval);
+            while (player != null)
+            {
+                yield return wait;
+                if (LargeWorldStreamer.main != null && LargeWorldStreamer.main.IsWorldSettled())
+                {
+                    PetDnaResourceStore.RemoveOrphanedResources(player.transform.position, OrphanedDnaCheckRadius);
+                }
+            }
         }
 
         /// <summary>

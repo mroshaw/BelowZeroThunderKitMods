@@ -25,14 +25,9 @@ namespace DaftAppleGames.SubnauticaPets.Patches
             Log.LogDebug("In Trivalve.followingPlayer");
             __instance.creatureFollowPlayer.enabled = value;
             __instance._followingPlayer = value;
-            __instance.largeWorldEntity.cellLevel = value
-                ? LargeWorldEntity.CellLevel.Global
-                : LargeWorldEntity.CellLevel.Medium;
-            if (LargeWorldStreamer.main && LargeWorldStreamer.main.cellManager != null)
-            {
-                LargeWorldStreamer.main.cellManager.RegisterEntity(__instance.largeWorldEntity);
-            }
 
+            // Don't change the cell level or register with the CellManager, as that re-parents the pet
+            // into a world cell, so it is saved outside the base and can't find its Base on load.
             __instance.Subscribe(value);
             return false;
         }

@@ -37,7 +37,10 @@ namespace DaftAppleGames.SubnauticaPets.Pets
             if (string.Equals(action, "nearest", System.StringComparison.OrdinalIgnoreCase))
                 return TeleportToNearestSpawn();
 
-            return "Usage: petdna list | petdna goto <index> | petdna nearest";
+            if (string.Equals(action, "check", System.StringComparison.OrdinalIgnoreCase))
+                return CheckNearestSpawn();
+
+            return "Usage: petdna list | petdna goto <index> | petdna nearest | petdna check";
         }
 
         private static string ListLoadedSpawns()
@@ -84,6 +87,31 @@ namespace DaftAppleGames.SubnauticaPets.Pets
                 return "No loaded Pet DNA instances were found.";
 
             return TeleportToSpawn(0);
+        }
+
+        private static string CheckNearestSpawn()
+        {
+            PetDna[] dnaInstances = Object.FindObjectsOfType<PetDna>();
+            if (dnaInstances.Length == 0 || Player.main == null)
+            {
+                return "No loaded Pet DNA instances were found.";
+            }
+
+            Vector3 playerPosition = Player.main.transform.position;
+            PetDna nearest = dnaInstances[0];
+            foreach (PetDna dna in dnaInstances)
+            {
+                if ((dna.transform.position - playerPosition).sqrMagnitude <
+                    (nearest.transform.position - playerPosition).sqrMagnitude)
+                {
+                    nearest = dna;
+                }
+            }
+
+            string result = $"Nearest DNA {nearest.gameObject.name} at {FormatPosition(nearest.transform.position)}\n" +
+                            nearest.DescribeEmbeddedCheck();
+            Log.LogInfo(result);
+            return result;
         }
 
         private static void RefreshSpawnRecords()

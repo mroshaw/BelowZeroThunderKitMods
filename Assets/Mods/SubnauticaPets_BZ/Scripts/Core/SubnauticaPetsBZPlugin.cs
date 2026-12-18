@@ -16,7 +16,7 @@ namespace DaftAppleGames.SubnauticaPets
     {
         private const string MyGuid = "com.daftapplegames.subnauticapets2";
         private const string PluginName = "SubnauticaPets2";
-        internal const string VersionString = "2.13.3";
+        internal const string VersionString = "2.14.0";
 
         private const string AssetBundleName = "subnauticapets2assetbundle";
         
@@ -73,6 +73,7 @@ namespace DaftAppleGames.SubnauticaPets
                 HashSet<PetSaver.PetDetails> petDetails = PetSaver.GetPetListAsHashSet();
                 data.PetDetailsHashSet = petDetails;
                 LoadedPetDetailsHashSet = petDetails;
+                data.PetDnaResources = PetDnaResourceStore.GetCurrentResources();
                 ModDebugLog.LogDebug("Started Saving Data... Done.");
             };
             // Load the HashSet
@@ -84,6 +85,8 @@ namespace DaftAppleGames.SubnauticaPets
                     LoadedPetDetailsHashSet = data.PetDetailsHashSet;
                 else
                     LoadedPetDetailsHashSet = new HashSet<PetSaver.PetDetails>();
+
+                PetDnaResourceStore.SetLoadedResources(data.PetDnaResources);
 
                 CraftData.PreparePrefabIDCache();
                 PetSaver.Init();

@@ -1,4 +1,5 @@
-﻿using DaftAppleGames.SubnauticaPets.UserInterface;
+﻿using DaftAppleGames.SubnauticaPets.Pets;
+using DaftAppleGames.SubnauticaPets.UserInterface;
 using Nautilus.Json;
 using Nautilus.Options;
 using Nautilus.Options.Attributes;
@@ -45,6 +46,23 @@ namespace DaftAppleGames.SubnauticaPets
             Tooltip =
                 "Adventure mod requires you to hunt down, scan and unlock blueprints and resources for Pets. Creative mod unlocks all Base Parts and Pets straight away.")]
         public ModMode ModMode = ModMode.Adventure;
+
+        /// <summary>
+        ///     Toggles the light on DNA sample tubes found in the world.
+        /// </summary>
+        [Toggle("DNA Sample Lights",
+            Tooltip =
+                "Check this to have DNA sample tubes emit light. Uncheck to turn the lights off."),
+         OnChange(nameof(OnDnaSampleLightsChanged))]
+        public bool EnableDnaSampleLights = true;
+
+        /// <summary>
+        ///     Apply the DNA sample light setting to all existing DNA sample tubes
+        /// </summary>
+        private void OnDnaSampleLightsChanged(ToggleChangedEventArgs eventArgs)
+        {
+            PetDna.SetAllLightsEnabled(eventArgs.Value);
+        }
 
         /// <summary>
         ///     Display a dialogue with mod credits.

@@ -71,6 +71,13 @@ namespace DaftAppleGames.SubnauticaPets.Pets
             modelTransform.SetParent(configurator.ModelParent.transform, false);
             Object.Destroy(vanillaInstance);
 
+            // The grafted model's renderers aren't in the authored SkyApplier list, so they render unlit ("dull")
+            SkyApplier skyApplier = petPrefab.GetComponent<SkyApplier>();
+            if (skyApplier)
+            {
+                skyApplier.renderers = petPrefab.GetComponentsInChildren<Renderer>(true);
+            }
+
             PetPrefabConfigUtils.ConfigurePrefabIdentifier(petPrefab, info.ClassID, info.TechType);
             PetPrefabConfigUtils.ConfigureLandOnlyCreature(petPrefab);
             petPrefab.name = info.ClassID;

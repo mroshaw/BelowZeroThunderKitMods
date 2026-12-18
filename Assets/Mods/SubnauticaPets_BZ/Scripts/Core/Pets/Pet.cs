@@ -147,7 +147,7 @@ namespace DaftAppleGames.SubnauticaPets.Pets
         /// <summary>
         ///     Determine which base the pet is currently in
         /// </summary>
-        private void DeriveBase()
+        internal void DeriveBase()
         {
             ModDebugLog.LogDebug($"In DeriveBase for {PetName}");
             if (Base)
@@ -180,11 +180,13 @@ namespace DaftAppleGames.SubnauticaPets.Pets
             {
                 ModDebugLog.LogDebug($"Looking in {_baseCheckCache[curHit].collider.gameObject.name}.");
 
-                Base = _baseCheckCache[curHit].collider.transform.parent.GetComponentInChildren<Base>(true);
+                Base = _baseCheckCache[curHit].collider.GetComponentInParent<Base>();
 
                 if (Base)
                 {
                     ModDebugLog.LogDebug($"Found BaseRoot in {Base.gameObject.name}");
+                    // Pet was saved outside the base hierarchy (e.g. a Trivalve re-parented into a world cell), so move it back
+                    ParentToBase();
                     return;
                 }
             }
