@@ -8340,7 +8340,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4000145385640427172}
   m_LocalRotation: {x: -0.7071068, y: 0, z: -0, w: 0.7071067}
-  m_LocalPosition: {x: -0, y: 1.7555978, z: 0}
+  m_LocalPosition: {x: -0, y: 1.7455978, z: 0}
   m_LocalScale: {x: 150, y: 150, z: 150}
   m_Children: []
   m_Father: {fileID: 8155964331086266542}
@@ -8402,14 +8402,21 @@ MonoBehaviour:
   m_GameObject: {fileID: 4000145385640427172}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 287337470, guid: e28e9c1a8dd4b6e4b8e394caa04f171a, type: 3}
+  m_Script: {fileID: 11500000, guid: eae6cb68a8b992548a67619535e4528b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   materialSetMode: 0
-  materialType: 0
+  materialType: 1
   runAtStart: 1
-  renderer: {fileID: 7399097074396075220}
+  targetRenderer: {fileID: 7399097074396075220}
   materialIndices: 00000000
+  overrideProperties: 1
+  color: {r: 0, g: 0.46, b: 1, a: 0.3}
+  specularIntensity: 10
+  shininess: 7
+  fresnel: 0.6
+  nightReflectionReduction: 0.1
+  twoSided: 1
 --- !u!1 &4021170019526125142
 GameObject:
   m_ObjectHideFlags: 0

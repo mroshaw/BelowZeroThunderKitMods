@@ -22,6 +22,13 @@ namespace DaftAppleGames.MoreAquariums
         private const string ObservatoryInteriorGlassMaterialName =
             "Base_interior_Room_Observatory_glass";
 
+        private static readonly int ColorParam = Shader.PropertyToID("_Color");
+        private static readonly int SpecIntParam = Shader.PropertyToID("_SpecInt");
+        private static readonly int ShininessParam = Shader.PropertyToID("_Shininess");
+        private static readonly int FresnelParam = Shader.PropertyToID("_Fresnel");
+        private static readonly int NightReductionParam = Shader.PropertyToID("_IBLreductionAtNight");
+        private static readonly int CullParam = Shader.PropertyToID("_MyCullVariable");
+
         /// <summary>
         /// Defines where the configured material is applied.
         /// </summary>
@@ -66,6 +73,51 @@ namespace DaftAppleGames.MoreAquariums
         [SerializeField]
         private int[] materialIndices = { 0 };
 
+        [BoxGroup("Overrides")]
+        [SerializeField]
+        private bool overrideProperties;
+
+        [BoxGroup("Overrides")]
+        [ShowIf(nameof(overrideProperties))]
+        [Tooltip("Glass tint. Alpha controls the opacity.")]
+        [SerializeField]
+        private Color color = new Color(0f, 0.46f, 1f, 0.223f);
+
+        [BoxGroup("Overrides")]
+        [ShowIf(nameof(overrideProperties))]
+        [Tooltip("Strength of reflections and highlights.")]
+        [SerializeField]
+        private float specularIntensity = 7f;
+
+        [BoxGroup("Overrides")]
+        [ShowIf(nameof(overrideProperties))]
+        [Tooltip("Sharpness of reflections and highlights.")]
+        [Range(2f, 8f)]
+        [SerializeField]
+        private float shininess = 7f;
+
+        [BoxGroup("Overrides")]
+        [ShowIf(nameof(overrideProperties))]
+        [Tooltip("Higher values limit reflections to the edges.")]
+        [Range(0f, 1f)]
+        [SerializeField]
+        private float fresnel = 0.7f;
+
+        [BoxGroup("Overrides")]
+        [ShowIf(nameof(overrideProperties))]
+        [Tooltip("How much reflections fade at night. 0 keeps the daytime look.")]
+        [Range(0f, 1f)]
+        [SerializeField]
+        private float nightReflectionReduction = 0.99f;
+
+        [BoxGroup("Overrides")]
+        [ShowIf(nameof(overrideProperties))]
+        [Tooltip("Also draws the inside faces of the glass.")]
+        [SerializeField]
+        private bool twoSided;
+
+        private Material overriddenMaterial;
+
         private static Material exteriorGlassWaterFixMaterial;
         private static Material vanillaAquariumGlassMaterial;
         private static Material observatoryExteriorGlassMaterial;
@@ -90,6 +142,14 @@ namespace DaftAppleGames.MoreAquariums
             }
         }
 
+        private void OnDestroy()
+        {
+            if (overriddenMaterial)
+            {
+                Destroy(overriddenMaterial);
+            }
+        }
+
         /// <summary>
         /// Applies the configured game-native material to the configured renderers.
         /// </summary>
@@ -108,6 +168,11 @@ namespace DaftAppleGames.MoreAquariums
                 yield break;
             }
 
+            if (overrideProperties)
+            {
+                material = GetOverriddenMaterial(material);
+            }
+
             switch (materialSetMode)
             {
                 case MaterialSetMode.SingleRenderer:
@@ -120,6 +185,23 @@ namespace DaftAppleGames.MoreAquariums
                     ApplyToChildRenderers(material, true);
                     break;
             }
+        }
+
+        private Material GetOverriddenMaterial(Material sourceMaterial)
+        {
+            // Source materials are shared, so only ever change a copy.
+            if (!overriddenMaterial)
+            {
+                overriddenMaterial = new Material(sourceMaterial);
+            }
+
+            overriddenMaterial.SetColor(ColorParam, color);
+            overriddenMaterial.SetFloat(SpecIntParam, specularIntensity);
+            overriddenMaterial.SetFloat(ShininessParam, shininess);
+            overriddenMaterial.SetFloat(FresnelParam, fresnel);
+            overriddenMaterial.SetFloat(NightReductionParam, nightReflectionReduction);
+            overriddenMaterial.SetFloat(CullParam, twoSided ? 0f : 2f);
+            return overriddenMaterial;
         }
 
         private void ApplyToSingleRenderer(Material material)
