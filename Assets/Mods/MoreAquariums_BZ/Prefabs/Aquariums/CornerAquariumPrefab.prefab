@@ -10,7 +10,6 @@ GameObject:
   m_Component:
   - component: {fileID: 117483714}
   - component: {fileID: 117483715}
-  - component: {fileID: 3873141829298632631}
   m_Layer: 0
   m_Name: ConstructableBounds2
   m_TagString: Untagged
@@ -48,19 +47,6 @@ MonoBehaviour:
     position: {x: 1, y: 1, z: -0.66}
     rotation: {x: 0, y: 0.3826835, z: 0, w: -0.9238795}
     extents: {x: 0.3, y: 0.8, z: 1.4}
---- !u!114 &3873141829298632631
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 117483713}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9ffcce0c6f8ad614fb92c6b6b0dce234, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  renderersObject: {fileID: 3432708091018669541}
 --- !u!1 &596692632
 GameObject:
   m_ObjectHideFlags: 0
@@ -91,7 +77,7 @@ Transform:
   - {fileID: 1348276610}
   - {fileID: 117483714}
   m_Father: {fileID: 8792288716250449528}
-  m_RootOrder: 11
+  m_RootOrder: 10
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1348276609
 GameObject:
@@ -103,7 +89,6 @@ GameObject:
   m_Component:
   - component: {fileID: 1348276610}
   - component: {fileID: 1348276612}
-  - component: {fileID: 3873141829298632632}
   m_Layer: 0
   m_Name: ConstructableBounds1
   m_TagString: Untagged
@@ -141,19 +126,6 @@ MonoBehaviour:
     position: {x: -0.95, y: 1, z: -0.66}
     rotation: {x: 0, y: 0.38268346, z: 0, w: 0.9238795}
     extents: {x: 0.3, y: 0.8, z: 1.4}
---- !u!114 &3873141829298632632
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1348276609}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9ffcce0c6f8ad614fb92c6b6b0dce234, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  renderersObject: {fileID: 3432708091018669541}
 --- !u!1 &50476721562667511
 GameObject:
   m_ObjectHideFlags: 0
@@ -403,7 +375,7 @@ Transform:
   - {fileID: 1578455856940093627}
   - {fileID: 962219070771470550}
   m_Father: {fileID: 8792288716250449528}
-  m_RootOrder: 10
+  m_RootOrder: 9
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1021324286866734318
 GameObject:
@@ -642,58 +614,6 @@ MeshRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
---- !u!1 &1397451091628487412
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 297547071240225189}
-  - component: {fileID: 3106219345100647756}
-  m_Layer: 0
-  m_Name: Aquarium_geo
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 0
---- !u!4 &297547071240225189
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1397451091628487412}
-  m_LocalRotation: {x: -1.0587912e-22, y: -0.7071068, z: -0, w: 0.7071067}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_Children:
-  - {fileID: 5746652899223515940}
-  - {fileID: 814014361929424822}
-  m_Father: {fileID: 8792288716250449528}
-  m_RootOrder: 9
-  m_LocalEulerAnglesHint: {x: 180, y: -0.000017075474, z: -180}
---- !u!95 &3106219345100647756
-Animator:
-  serializedVersion: 3
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1397451091628487412}
-  m_Enabled: 1
-  m_Avatar: {fileID: 9000000, guid: 58f788e90227d3744af46a32075f2267, type: 2}
-  m_Controller: {fileID: 0}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorControllerStateOnDisable: 0
 --- !u!1 &1907248410631967972
 GameObject:
   m_ObjectHideFlags: 0
@@ -820,85 +740,6 @@ Transform:
   m_Father: {fileID: 1388046757557944982}
   m_RootOrder: 3
   m_LocalEulerAnglesHint: {x: 29.208248, y: -34.45859, z: -6.9793434}
---- !u!1 &2347562550355476906
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 814014361929424822}
-  - component: {fileID: 6158113051049617316}
-  - component: {fileID: 770264823617526281}
-  m_Layer: 0
-  m_Name: Aquarium_glass
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &814014361929424822
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2347562550355476906}
-  m_LocalRotation: {x: -0.7071068, y: 0, z: -0, w: 0.7071068}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_Children: []
-  m_Father: {fileID: 297547071240225189}
-  m_RootOrder: 1
-  m_LocalEulerAnglesHint: {x: -90, y: -0, z: 0}
---- !u!33 &6158113051049617316
-MeshFilter:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2347562550355476906}
-  m_Mesh: {fileID: 4300000, guid: fb1c82924a7488b4cb650c4be8a59e35, type: 2}
---- !u!23 &770264823617526281
-MeshRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2347562550355476906}
-  m_Enabled: 1
-  m_CastShadows: 1
-  m_ReceiveShadows: 1
-  m_DynamicOccludee: 1
-  m_MotionVectors: 1
-  m_LightProbeUsage: 1
-  m_ReflectionProbeUsage: 1
-  m_RayTracingMode: 2
-  m_RenderingLayerMask: 4294967295
-  m_RendererPriority: 0
-  m_Materials:
-  - {fileID: 2100000, guid: 977b2dcf25d56da459dbd3eb99524a94, type: 2}
-  m_StaticBatchInfo:
-    firstSubMesh: 0
-    subMeshCount: 0
-  m_StaticBatchRoot: {fileID: 0}
-  m_ProbeAnchor: {fileID: 0}
-  m_LightProbeVolumeOverride: {fileID: 0}
-  m_ScaleInLightmap: 1
-  m_ReceiveGI: 1
-  m_PreserveUVs: 0
-  m_IgnoreNormalsForChartDetection: 0
-  m_ImportantGI: 0
-  m_StitchLightmapSeams: 0
-  m_SelectedEditorRenderState: 3
-  m_MinimumChartSize: 4
-  m_AutoUVMaxDistance: 0.5
-  m_AutoUVMaxAngle: 89
-  m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 0
 --- !u!1 &2539428097810241857
 GameObject:
   m_ObjectHideFlags: 0
@@ -1453,7 +1294,6 @@ Transform:
   - {fileID: 7502396451731836790}
   - {fileID: 6837824493193219908}
   - {fileID: 3873141829460764873}
-  - {fileID: 297547071240225189}
   - {fileID: 1108407481012449085}
   - {fileID: 596692633}
   m_Father: {fileID: 0}
@@ -1474,12 +1314,8 @@ MonoBehaviour:
   storageHeight: 4
   storageWidth: 4
   useCustomMovement: 0
-  allowConstructionOnConstructables: 0
   waveScale: 1
-  replaceExistingModel: 0
   addBubbleAudio: 1
-  aquariumMesh: {fileID: 5845888427636876927}
-  aquariumGlassMesh: {fileID: 2556507337223790743}
   newAquariumModel: {fileID: 0}
   bubbles1Transform: {fileID: 2745073352445300877}
   bubbles2Transform: {fileID: 7643006858740329172}
@@ -1499,13 +1335,11 @@ MonoBehaviour:
   - {fileID: 7305589885922891700}
   - {fileID: 1337334052692010800}
   rocksObject: {fileID: 3873141829460764874}
-  colliderObject: {fileID: 7725545489830447490}
-  newNonGlassGameObjects:
-  - {fileID: 3873141829460764874}
-  newGlassGameObjects: []
-  constructableBoundsObject: {fileID: 596692632}
-  animator1: {fileID: 6859817472609089374}
-  animator2: {fileID: 6859817472609089372}
+  fishSettings: {fileID: 11400000, guid: c88806ab8db3ca94ea92c98cd8dabeb9, type: 2}
+  movementColliderObjects:
+  - {fileID: 7823344300792641806}
+  - {fileID: 1907248410631967972}
+  exclusionColliderObjects: []
   existingTrackObjects:
   - {fileID: 6725098605193803714}
   - {fileID: 7294264076435610025}
@@ -1542,10 +1376,17 @@ MonoBehaviour:
   - {fileID: 3873141829100546797}
   - {fileID: 3873141829897596661}
   - {fileID: 3873141830438006803}
-  fishSettings: {fileID: 11400000, guid: c88806ab8db3ca94ea92c98cd8dabeb9, type: 2}
-  movementColliderObjects:
-  - {fileID: 7823344300792641806}
-  - {fileID: 1907248410631967972}
+  newNonGlassGameObjects:
+  - {fileID: 3873141829460764874}
+  newGlassGameObjects: []
+  allowConstructionOnConstructables: 0
+  replaceExistingModel: 0
+  aquariumMesh: {fileID: 5845888427636876927}
+  aquariumGlassMesh: {fileID: 2556507337223790743}
+  colliderObject: {fileID: 7725545489830447490}
+  constructableBoundsObject: {fileID: 596692632}
+  animator1: {fileID: 6859817472609089374}
+  animator2: {fileID: 6859817472609089372}
 --- !u!1 &3524461457252134948
 GameObject:
   m_ObjectHideFlags: 0
@@ -3885,87 +3726,6 @@ MeshRenderer:
   m_RendererPriority: 0
   m_Materials:
   - {fileID: 2100000, guid: 0ec57e99c2528ef48a168f43143818d6, type: 2}
-  m_StaticBatchInfo:
-    firstSubMesh: 0
-    subMeshCount: 0
-  m_StaticBatchRoot: {fileID: 0}
-  m_ProbeAnchor: {fileID: 0}
-  m_LightProbeVolumeOverride: {fileID: 0}
-  m_ScaleInLightmap: 1
-  m_ReceiveGI: 1
-  m_PreserveUVs: 0
-  m_IgnoreNormalsForChartDetection: 0
-  m_ImportantGI: 0
-  m_StitchLightmapSeams: 0
-  m_SelectedEditorRenderState: 3
-  m_MinimumChartSize: 4
-  m_AutoUVMaxDistance: 0.5
-  m_AutoUVMaxAngle: 89
-  m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 0
---- !u!1 &9173182269756338313
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 5746652899223515940}
-  - component: {fileID: 8355768770988488994}
-  - component: {fileID: 7074750546758089169}
-  m_Layer: 0
-  m_Name: Aquarium_1
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 0
---- !u!4 &5746652899223515940
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 9173182269756338313}
-  m_LocalRotation: {x: -0.7071068, y: 0, z: -0, w: 0.7071068}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_Children: []
-  m_Father: {fileID: 297547071240225189}
-  m_RootOrder: 0
-  m_LocalEulerAnglesHint: {x: -90, y: -0, z: 0}
---- !u!33 &8355768770988488994
-MeshFilter:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 9173182269756338313}
-  m_Mesh: {fileID: 4300000, guid: 75262651030b18a45b83da67588911bc, type: 2}
---- !u!23 &7074750546758089169
-MeshRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 9173182269756338313}
-  m_Enabled: 1
-  m_CastShadows: 1
-  m_ReceiveShadows: 1
-  m_DynamicOccludee: 1
-  m_MotionVectors: 1
-  m_LightProbeUsage: 1
-  m_ReflectionProbeUsage: 1
-  m_RayTracingMode: 2
-  m_RenderingLayerMask: 4294967295
-  m_RendererPriority: 0
-  m_Materials:
-  - {fileID: 2100000, guid: b44105a79cfd2c44e81fda884f311eac, type: 2}
-  - {fileID: 2100000, guid: cd3fe3f6249bcf54494642c239866c4a, type: 2}
-  - {fileID: 2100000, guid: 977b2dcf25d56da459dbd3eb99524a94, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
