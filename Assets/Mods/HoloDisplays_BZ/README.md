@@ -2,7 +2,7 @@
 
 **You found it. You scanned it. Now put it on show.**
 
-![Holo Displays BZ](./media/CrashFishHolo.png)
+![Glow Whale hologram](./media/GlowWhaleHolo.png)
 
 Your PDA is full of remarkable things, and they deserve better than a databank entry. This mod adds a new interior item to your Habitat Builder, the **Holo Display**: a projector that shows a rotating, glowing 3D hologram of the things you've discovered on 4546B.
 
@@ -15,6 +15,8 @@ Show off your Seatruck, keep a Squidshark where it can't hurt you, or build a wh
 - **Flora, base pieces and alien artefacts.**
 
 Displays only offer what you've already discovered, so there are no spoilers, and the collection grows as you explore.
+
+![Snow Stalker hologram](./media/SnowStalkerHolo.png)
 
 ## How to use it
 

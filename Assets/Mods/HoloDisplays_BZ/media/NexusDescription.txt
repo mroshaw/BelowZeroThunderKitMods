@@ -19,6 +19,7 @@ Click the control panel and it rises up, ready to use. When you're finished, it 
 [*][b]Object:[/b] browse by category, then step through everything in it[/*]
 [*][b]Rotation:[/b] spin left or right, faster or slower, or stop it completely[/*]
 [*][b]Scale:[/b] shrink the hologram to half size, or grow it by half again[/*]
+[*][b]Colour, opacity and brightness:[/b] click the cog to choose from six colours, and to set how solid and how bright the hologram looks. [b]Apply to all[/b] copies these to every other display[/*]
 [/list]
 The control panel UI is available in [b]English, French, German and Spanish[/b], with more translations to come.
 

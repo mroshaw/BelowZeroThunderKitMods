@@ -121,6 +121,42 @@ MonoBehaviour:
       draft: 0
       prerelease: 0
       generateReleaseNotes: 0
+  - name: Holo Displays BZ
+    pluginScript: {fileID: 11500000, guid: 7bd867ddebe33774faee31a938bb8cc6, type: 3}
+    manifest: {fileID: 11400000, guid: 827650783cd96444ab2cbbc2b233836b, type: 2}
+    version:
+      major: 1
+      minor: 0
+      patch: 0
+    currentPublishedVersion:
+      major: 1
+      minor: 0
+      patch: 0
+    changeLogForNextPublish: 
+    publishingSites: -1
+    nexusMods:
+      fileGroupId: 11622181505345
+      gameScopedModId: 807
+      gameDomain: subnauticabelowzero
+      displayName: HoloDisplays_BZ
+      shortDescription: Adds a "Holo Display" constructible to the habitat builder.
+        Project holographic images of discovered creatures and vehicles anywhere
+        in your base!
+      descriptionFile: {fileID: 4900000, guid: 3c197068a3c19284d86a5520587c2e58, type: 3}
+      fileDescription: Main mod file
+      fileCategory: main
+      archiveExistingVersion: 1
+      updateModVersion: 1
+      primaryModManagerDownload: 1
+      allowModManagerDownload: 1
+      showRequirementsPopup: 1
+    gitHub:
+      tagNameTemplate: '{archiveName}-v{version}'
+      releaseTitleTemplate: '{displayName} v{version}'
+      targetCommitish: 
+      draft: 0
+      prerelease: 0
+      generateReleaseNotes: 0
   - name: More Aquariums BZ
     pluginScript: {fileID: 11500000, guid: fb5ed69f47c501b4fbb5ac7df2c07fc1, type: 3}
     manifest: {fileID: 11400000, guid: 87fefca873535b841bb06e2482f7d0a4, type: 2}
@@ -403,41 +439,6 @@ MonoBehaviour:
       draft: 0
       prerelease: 0
       generateReleaseNotes: 0
-  - name: Vehicle Enhancements BZ
-    pluginScript: {fileID: 11500000, guid: 1eb989db5a2597d4ebca880d8d7dad68, type: 3}
-    manifest: {fileID: 11400000, guid: ff5c67e383e435d439351b4fbd59b8bf, type: 2}
-    version:
-      major: 2
-      minor: 1
-      patch: 1
-    currentPublishedVersion:
-      major: 2
-      minor: 1
-      patch: 0
-    changeLogForNextPublish: 
-    publishingSites: -1
-    nexusMods:
-      fileGroupId: 7964424
-      gameScopedModId: 758
-      gameDomain: subnauticabelowzero
-      displayName: VehicleEnhancements_BZ
-      shortDescription: Adds loads of great new features to the base game vehicles
-        in Below Zero!
-      descriptionFile: {fileID: 4900000, guid: 389f8b99810b50b43b05ed93deab04f0, type: 3}
-      fileDescription: Main mod file
-      fileCategory: main
-      archiveExistingVersion: 1
-      updateModVersion: 1
-      primaryModManagerDownload: 1
-      allowModManagerDownload: 1
-      showRequirementsPopup: 1
-    gitHub:
-      tagNameTemplate: '{archiveName}-v{version}'
-      releaseTitleTemplate: '{displayName} v{version}'
-      targetCommitish: 
-      draft: 0
-      prerelease: 0
-      generateReleaseNotes: 0
   - name: Tame Creatures BZ
     pluginScript: {fileID: 11500000, guid: 6593b0ed1c7200e4d9c186a3ba356efa, type: 3}
     manifest: {fileID: 11400000, guid: b68049d16d1d6a04a8fca4cf75afe0f4, type: 2}
@@ -474,28 +475,27 @@ MonoBehaviour:
       draft: 0
       prerelease: 0
       generateReleaseNotes: 0
-  - name: Holo Displays BZ
-    pluginScript: {fileID: 11500000, guid: 7bd867ddebe33774faee31a938bb8cc6, type: 3}
-    manifest: {fileID: 11400000, guid: 827650783cd96444ab2cbbc2b233836b, type: 2}
+  - name: Vehicle Enhancements BZ
+    pluginScript: {fileID: 11500000, guid: 1eb989db5a2597d4ebca880d8d7dad68, type: 3}
+    manifest: {fileID: 11400000, guid: ff5c67e383e435d439351b4fbd59b8bf, type: 2}
     version:
-      major: 1
-      minor: 0
-      patch: 0
+      major: 2
+      minor: 1
+      patch: 1
     currentPublishedVersion:
-      major: 1
-      minor: 0
+      major: 2
+      minor: 1
       patch: 0
     changeLogForNextPublish: 
     publishingSites: -1
     nexusMods:
-      fileGroupId: 11622181505345
-      gameScopedModId: 807
+      fileGroupId: 7964424
+      gameScopedModId: 758
       gameDomain: subnauticabelowzero
-      displayName: HoloDisplays_BZ
-      shortDescription: Adds a "Holo Display" constructible to the habitat builder.
-        Project holographic images of discovered creatures and vehicles anywhere
-        in your base!
-      descriptionFile: {fileID: 4900000, guid: 3c197068a3c19284d86a5520587c2e58, type: 3}
+      displayName: VehicleEnhancements_BZ
+      shortDescription: Adds loads of great new features to the base game vehicles
+        in Below Zero!
+      descriptionFile: {fileID: 4900000, guid: 389f8b99810b50b43b05ed93deab04f0, type: 3}
       fileDescription: Main mod file
       fileCategory: main
       archiveExistingVersion: 1

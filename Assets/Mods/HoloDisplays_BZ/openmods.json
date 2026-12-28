@@ -19,7 +19,10 @@
     { "label": "Website", "url": "https://github.com/mroshaw/BelowZeroThunderKitMods" }
   ],
 
-  "media": [],
+  "media": [
+    { "type": "image", "url": "GlowWhaleHolo.png", "label": "Glow Whale hologram" },
+    { "type": "image", "url": "SnowStalkerHolo.png", "label": "Snow Stalker hologram" }
+  ],
 
   "faq": [
     { "question": "How do I install?", "answer": "Use the OpenMods Manager or extract the zip into the BepInEx folder in your game folder." }
