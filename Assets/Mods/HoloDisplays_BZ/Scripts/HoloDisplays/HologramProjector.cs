@@ -10,6 +10,11 @@ namespace DaftAppleGames.HoloDisplays
     /// </summary>
     public class HologramProjector : MonoBehaviour
     {
+        private static readonly int BodyColourProperty = Shader.PropertyToID("_BodyColor");
+        private static readonly int EdgeColourProperty = Shader.PropertyToID("_EdgeColor");
+        private static readonly int OpacityProperty = Shader.PropertyToID("_Opacity");
+        private static readonly int BrightnessProperty = Shader.PropertyToID("_Brightness");
+
         [BoxGroup("Display Size")] [Tooltip("Holograms are scaled to turn within this width, in metres")]
         [SerializeField] private float maxDiameter = 2.0f;
         [BoxGroup("Display Size")] [Tooltip("Holograms are scaled to fit within this height, in metres")]
@@ -19,6 +24,7 @@ namespace DaftAppleGames.HoloDisplays
         private int latestRequest;
         private float fittedScale;
         private float scale = 1f;
+        private MaterialPropertyBlock appearance;
 
         /// <summary>
         /// Raised when the requested entry turns out to have nothing to show
@@ -52,6 +58,24 @@ namespace DaftAppleGames.HoloDisplays
             {
                 transform.Rotate(Vector3.up * RotationSpeed * Time.deltaTime);
             }
+        }
+
+        /// <summary>
+        /// Changes how this display's holograms look. The opacity and brightness are percentages.
+        /// </summary>
+        internal void SetAppearance(Color bodyColour, Color edgeColour, int opacity, int brightness)
+        {
+            if (appearance is null)
+            {
+                appearance = new MaterialPropertyBlock();
+            }
+
+            // Set as vectors because SetColor would convert these HDR colours, which are already linear
+            appearance.SetVector(BodyColourProperty, bodyColour);
+            appearance.SetVector(EdgeColourProperty, edgeColour);
+            appearance.SetFloat(OpacityProperty, opacity / 100f);
+            appearance.SetFloat(BrightnessProperty, brightness / 100f);
+            ApplyAppearance();
         }
 
         /// <summary>
@@ -91,6 +115,7 @@ namespace DaftAppleGames.HoloDisplays
             hologram = Instantiate(template.Root, transform, false);
             fittedScale = GetFittedScale(template);
             ApplyScale();
+            ApplyAppearance();
             hologram.SetLayerByIndex(gameObject.layer, true);
         }
 
@@ -99,6 +124,20 @@ namespace DaftAppleGames.HoloDisplays
             if (hologram)
             {
                 hologram.transform.localScale = Vector3.one * (fittedScale * scale);
+            }
+        }
+
+        private void ApplyAppearance()
+        {
+            if (!hologram)
+            {
+                return;
+            }
+
+            // Every display's holograms share one material, so this display's look is set on its own renderers
+            foreach (Renderer hologramRenderer in hologram.GetComponentsInChildren<Renderer>(true))
+            {
+                hologramRenderer.SetPropertyBlock(appearance);
             }
         }
 

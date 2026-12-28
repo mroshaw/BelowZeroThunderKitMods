@@ -10,5 +10,8 @@ namespace DaftAppleGames.HoloDisplays
 
         // Displays saved before the scale was added keep this value
         public float Scale { get; set; } = 1f;
+
+        // Null for displays saved before the settings were added
+        public HologramSettings? Settings { get; set; }
     }
 }

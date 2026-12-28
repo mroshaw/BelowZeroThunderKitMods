@@ -1,3 +1,4 @@
+using System;
 using Sirenix.OdinInspector;
 using UnityEngine;
 using static DaftAppleGames.HoloDisplays.HoloDisplaysPlugin;
@@ -5,11 +6,12 @@ using static DaftAppleGames.HoloDisplays.HoloDisplaysPlugin;
 namespace DaftAppleGames.HoloDisplays
 {
     /// <summary>
-    /// Owns the selected object, rotation speed and scale of one Holo Display, and connects its console to its projector
+    /// Owns the selected object, rotation speed, scale and settings of one Holo Display, and connects its console to its projector
     /// </summary>
     public class HoloDisplay : MonoBehaviour, IConstructable
     {
         [BoxGroup("Components")] [Required] [SerializeField] private HologramConsole console;
+        [BoxGroup("Components")] [Required] [SerializeField] private HologramSettingsScreen settingsScreen;
         [BoxGroup("Components")] [Required] [SerializeField] private HologramConsoleLift consoleLift;
         [BoxGroup("Components")] [Required] [SerializeField] private HologramProjector projector;
         [BoxGroup("Components")] [Required] [SerializeField] private PowerConsumer powerConsumer;
@@ -25,10 +27,24 @@ namespace DaftAppleGames.HoloDisplays
         [BoxGroup("Scale Settings")] [SerializeField] private float minScale = 0.5f;
         [BoxGroup("Scale Settings")] [SerializeField] private float scaleStep = 0.1f;
 
+        // Opacity and brightness are percentages
+        [BoxGroup("Opacity Settings")] [SerializeField] private int defaultOpacity = 70;
+        [BoxGroup("Opacity Settings")] [SerializeField] private int maxOpacity = 100;
+        [BoxGroup("Opacity Settings")] [SerializeField] private int minOpacity = 0;
+        [BoxGroup("Opacity Settings")] [SerializeField] private int opacityStep = 5;
+
+        [BoxGroup("Brightness Settings")] [SerializeField] private int defaultBrightness = 70;
+        [BoxGroup("Brightness Settings")] [SerializeField] private int maxBrightness = 200;
+        [BoxGroup("Brightness Settings")] [SerializeField] private int minBrightness = 20;
+        [BoxGroup("Brightness Settings")] [SerializeField] private int brightnessStep = 5;
+
+        private static event Action<HologramSettings> AppliedToAll;
+
         private string selectedKey;
         private HologramEntry selectedEntry;
         private float rotationSpeed;
         private float scale;
+        private HologramSettings settings;
         private int catalogVersion;
         private int skipDirection = 1;
         private bool isInitialised;
@@ -37,6 +53,12 @@ namespace DaftAppleGames.HoloDisplays
         private void Awake()
         {
             console.SetScreenActive(false);
+            AppliedToAll += ReplaceSettings;
+        }
+
+        private void OnDestroy()
+        {
+            AppliedToAll -= ReplaceSettings;
         }
 
         private void OnEnable()
@@ -49,6 +71,12 @@ namespace DaftAppleGames.HoloDisplays
             console.IncreaseSpeedPressed += IncreaseRotationSpeed;
             console.DecreaseScalePressed += DecreaseScale;
             console.IncreaseScalePressed += IncreaseScale;
+            settingsScreen.ColourPressed += SelectColour;
+            settingsScreen.DecreaseOpacityPressed += DecreaseOpacity;
+            settingsScreen.IncreaseOpacityPressed += IncreaseOpacity;
+            settingsScreen.DecreaseBrightnessPressed += DecreaseBrightness;
+            settingsScreen.IncreaseBrightnessPressed += IncreaseBrightness;
+            settingsScreen.ApplyToAllPressed += ApplySettingsToAll;
             projector.HologramUnavailable += SkipUnavailable;
         }
 
@@ -63,6 +91,12 @@ namespace DaftAppleGames.HoloDisplays
             console.IncreaseSpeedPressed -= IncreaseRotationSpeed;
             console.DecreaseScalePressed -= DecreaseScale;
             console.IncreaseScalePressed -= IncreaseScale;
+            settingsScreen.ColourPressed -= SelectColour;
+            settingsScreen.DecreaseOpacityPressed -= DecreaseOpacity;
+            settingsScreen.IncreaseOpacityPressed -= IncreaseOpacity;
+            settingsScreen.DecreaseBrightnessPressed -= DecreaseBrightness;
+            settingsScreen.IncreaseBrightnessPressed -= IncreaseBrightness;
+            settingsScreen.ApplyToAllPressed -= ApplySettingsToAll;
             projector.HologramUnavailable -= SkipUnavailable;
             SetOn(false);
         }
@@ -128,16 +162,19 @@ namespace DaftAppleGames.HoloDisplays
             isInitialised = true;
             rotationSpeed = defaultRotationSpeed;
             scale = defaultScale;
+            settings = new HologramSettings { Opacity = defaultOpacity, Brightness = defaultBrightness };
             if (SaveData.Displays.TryGetValue(GetId(), out HoloDisplayState state))
             {
                 selectedKey = state.ObjectKey;
                 rotationSpeed = Mathf.Clamp(state.RotationSpeed, minRotationSpeed, maxRotationSpeed);
                 scale = Mathf.Clamp(state.Scale, minScale, maxScale);
+                settings = state.Settings ?? settings;
             }
 
             console.ApplyGameStyle();
             ApplyRotationSpeed();
             ApplyScale();
+            ApplySettings();
             RefreshSelection();
         }
 
@@ -275,6 +312,78 @@ namespace DaftAppleGames.HoloDisplays
             console.SetScaleButtons(scale > minScale, scale < maxScale);
         }
 
+        private void SelectColour(string colourKey)
+        {
+            settings.ColourKey = colourKey;
+            ApplySettings();
+            Save();
+        }
+
+        private void IncreaseOpacity()
+        {
+            ChangeOpacity(opacityStep);
+        }
+
+        private void DecreaseOpacity()
+        {
+            ChangeOpacity(-opacityStep);
+        }
+
+        private void ChangeOpacity(int change)
+        {
+            settings.Opacity = Mathf.Clamp(settings.Opacity + change, minOpacity, maxOpacity);
+            ApplySettings();
+            Save();
+        }
+
+        private void IncreaseBrightness()
+        {
+            ChangeBrightness(brightnessStep);
+        }
+
+        private void DecreaseBrightness()
+        {
+            ChangeBrightness(-brightnessStep);
+        }
+
+        private void ChangeBrightness(int change)
+        {
+            settings.Brightness = Mathf.Clamp(settings.Brightness + change, minBrightness, maxBrightness);
+            ApplySettings();
+            Save();
+        }
+
+        private void ApplySettings()
+        {
+            HologramColourButton colour = settingsScreen.GetColour(settings.ColourKey);
+            projector.SetAppearance(colour.BodyColour, colour.EdgeColour, settings.Opacity, settings.Brightness);
+            settingsScreen.ShowColour(colour);
+            settingsScreen.ShowOpacity(settings.Opacity, settings.Opacity > minOpacity, settings.Opacity < maxOpacity);
+            settingsScreen.ShowBrightness(settings.Brightness, settings.Brightness > minBrightness, settings.Brightness < maxBrightness);
+        }
+
+        /// <summary>
+        /// Copies this display's settings to every other display
+        /// </summary>
+        private void ApplySettingsToAll()
+        {
+            // The saved states are changed as well, for any display that hasn't read its own yet
+            foreach (HoloDisplayState state in SaveData.Displays.Values)
+            {
+                state.Settings = settings;
+            }
+            AppliedToAll?.Invoke(settings);
+        }
+
+        private void ReplaceSettings(HologramSettings newSettings)
+        {
+            if (isInitialised)
+            {
+                settings = newSettings;
+                ApplySettings();
+            }
+        }
+
         private void SetOn(bool on)
         {
             isOn = on;
@@ -304,7 +413,7 @@ namespace DaftAppleGames.HoloDisplays
 
         private void Save()
         {
-            SaveData.Displays[GetId()] = new HoloDisplayState { ObjectKey = selectedKey, RotationSpeed = rotationSpeed, Scale = scale };
+            SaveData.Displays[GetId()] = new HoloDisplayState { ObjectKey = selectedKey, RotationSpeed = rotationSpeed, Scale = scale, Settings = settings };
         }
 
         private string GetId()

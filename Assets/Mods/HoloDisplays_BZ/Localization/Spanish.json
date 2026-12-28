@@ -10,5 +10,10 @@
   "HoloDisplay_RotateLeft": "Girar a la izquierda",
   "HoloDisplay_RotateRight": "Girar a la derecha",
   "HoloDisplay_ScaleDown": "Reducir",
-  "HoloDisplay_ScaleUp": "Ampliar"
+  "HoloDisplay_ScaleUp": "Ampliar",
+  "HoloDisplay_Colour": "Color",
+  "HoloDisplay_Opacity": "Opacidad",
+  "HoloDisplay_Brightness": "Brillo",
+  "HoloDisplay_ApplyToAll": "Aplicar a todos",
+  "HoloDisplay_Okay": "Aceptar"
 }

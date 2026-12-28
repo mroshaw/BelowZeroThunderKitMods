@@ -10,5 +10,10 @@
   "HoloDisplay_RotateLeft": "Links drehen",
   "HoloDisplay_RotateRight": "Rechts drehen",
   "HoloDisplay_ScaleDown": "Kleiner",
-  "HoloDisplay_ScaleUp": "Größer"
+  "HoloDisplay_ScaleUp": "Größer",
+  "HoloDisplay_Colour": "Farbe",
+  "HoloDisplay_Opacity": "Deckkraft",
+  "HoloDisplay_Brightness": "Helligkeit",
+  "HoloDisplay_ApplyToAll": "Auf alle anwenden",
+  "HoloDisplay_Okay": "OK"
 }

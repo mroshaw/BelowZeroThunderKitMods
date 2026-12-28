@@ -10,5 +10,10 @@
   "HoloDisplay_RotateLeft": "Rotate Left",
   "HoloDisplay_RotateRight": "Rotate Right",
   "HoloDisplay_ScaleDown": "Scale Down",
-  "HoloDisplay_ScaleUp": "Scale Up"
+  "HoloDisplay_ScaleUp": "Scale Up",
+  "HoloDisplay_Colour": "Colour",
+  "HoloDisplay_Opacity": "Opacity",
+  "HoloDisplay_Brightness": "Brightness",
+  "HoloDisplay_ApplyToAll": "Apply to all",
+  "HoloDisplay_Okay": "OK"
 }

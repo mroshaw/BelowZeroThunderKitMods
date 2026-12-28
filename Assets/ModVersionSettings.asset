@@ -482,13 +482,13 @@ MonoBehaviour:
       minor: 0
       patch: 0
     currentPublishedVersion:
-      major: 0
+      major: 1
       minor: 0
       patch: 0
-    changeLogForNextPublish: Initial version
+    changeLogForNextPublish: 
     publishingSites: -1
     nexusMods:
-      fileGroupId: 
+      fileGroupId: 11622181505345
       gameScopedModId: 807
       gameDomain: subnauticabelowzero
       displayName: HoloDisplays_BZ
