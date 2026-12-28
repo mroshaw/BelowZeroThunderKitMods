@@ -1,0 +1,49 @@
+[center][size=6][color=#4DD8FF][b]Seatruck Fish Scoop BZ[/b][/color][/size]
+[size=4]Stop squishing innocent fish. Scoop them up instead![/size]
+[img]https://staticdelivery.nexusmods.com/mods/2706/images/217/217-1625257172-973630777.png[/img][/center]
+Do you regularly find yourself on a deadly rampage, mowing down innocent Hoopfish in your Seatruck? Feel bad? Well, you bloody well should do! Or maybe you just really need some fuel for that shiny new bioreactor?
+
+This mod adds a "Seatruck Fish Scoop" upgrade module that, when enabled, acts like an underwater vacuum, slurping up innocent fish and depositing them into any attached Seatruck aquariums. You can then collect fish from the aquariums as normal, purge the contents into open water, or even automatically refill base bioreactors! The module can also be configured to automatically eject scooped fish if attached aquariums are full.
+
+[size=5][color=#4DD8FF][b]Features[/b][/color][/size]
+[list]
+[*][b]A new Seatruck upgrade[/b] in the Upgrade Workbench: the "Seatruck Fish Scoop".[/*]
+[*][b]Scoop while you're away.[/b] The scoop can be tweaked to work even when you're not piloting the Seatruck.[/*]
+[*][b]Catch and release.[/b] Use your catch to top up nearby bioreactors, or just release the fish back into the wild.[/*]
+[/list]
+[size=5][color=#4DD8FF][b]How to use it[/b][/color][/size]
+Using the mod is easy, and follows the same process as existing Seatruck upgrades:
+[list=1]
+[*]Craft the Seatruck Fish Scoop upgrade in the Upgrade Workbench.[/*]
+[*]Install it in a Seatruck as you would any other upgrade.[/*]
+[*]Select it using the 1-4 key for the slot it's installed in.[/*]
+[*]Press the configured primary action once to toggle the scoop, or hold it to purge all aquariums.[/*]
+[/list]
+If you purge aquariums while close to base bioreactors, aquarium stock will be automatically transferred until they are at capacity.
+
+[size=5][color=#4DD8FF][b]Options[/b][/color][/size]
+Go into Options > Mods, where you can tweak some settings:
+[list]
+[*][b]Scoop While Static:[/b] if enabled, fish bumping into the Seatruck while it's static will be scooped. If disabled, the Seatruck must be moving to scoop.[/*]
+[*][b]Only Scoop While Piloting:[/b] if enabled, you must be inside and piloting the Seatruck for fish to be scooped. If disabled, and "Scoop While Static" is enabled, fish can be scooped while you are away from the Seatruck.[/*]
+[*][b]Release Failed Scoop Fish:[/b] if enabled, fish will be safely ejected if there is no room in attached aquariums. If disabled, fish will be damaged just as they are if you hit them without the scoop.[/*]
+[*][b]Bioreactor Range:[/b] bioreactors within this range when you purge the aquariums will receive the purged fish, until they are at capacity. Fish will be distributed across multiple bioreactors, if more than one is within range.[/*]
+[*][b]Show Alerts:[/b] show or hide the "Scoop enabled/disabled" alerts.[/*]
+[*][b]Detailed logging:[/b] only enable this if you have an issue and want to provide useful logging when reporting a bug.[/*]
+[/list]
+[size=5][color=#4DD8FF][b]Installation and Dependencies[/b][/color][/size]
+[quote][b][color=#FFB84D]IMPORTANT![/color][/b] This mod needs the latest versions of [url=https://www.nexusmods.com/subnauticabelowzero/mods/344]Tobey's BepInEx Pack[/url] and [url=https://www.nexusmods.com/subnauticabelowzero/mods/373]Nautilus BZ[/url], and only works with the 2025 patch and later game versions.[/quote]
+[list]
+[*][b]With Vortex:[/b] use the latest version of Vortex and the [url=https://www.nexusmods.com/site/mods/203]Subnautica Below Zero Support extension[/url], then let Vortex do its thing.[/*]
+[*][b]Manual installation:[/b] unzip the mod into <gamefolder>\BepInEx.[/*]
+[/list]
+You can see how to install and use the mod in this video:
+[youtube]k3IrTAR-9Kw[/youtube]
+[size=5][color=#4DD8FF][b]Source Code[/b][/color][/size]
+All of my mods are open source, and you can find the full source code in my [url=https://github.com/mroshaw/BelowZeroThunderKitMods]Below Zero Mods GitHub Repository[/url].
+
+[size=5][color=#4DD8FF][b]Attribution[/b][/color][/size]
+Full credit to DaWrecka for the idea!
+
+[size=5][color=#4DD8FF][b]Want to make your own mods for Subnautica?[/b][/color][/size]
+If you'd like to try making your own mods for the Subnautica games, why not start with my [url=https://mroshaw.github.io/Subnautica/]Beginner's Guide to Modding Subnautica[/url]? The guide covers all of the basics and includes a step-by-step walkthrough of your first mod!

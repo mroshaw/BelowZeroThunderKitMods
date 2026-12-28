@@ -1,0 +1,64 @@
+[center][size=6][color=#4DD8FF][b]Vehicle Enhancements BZ[/b][/color][/size]
+[size=4]Super-cool enhancements for your Seatruck, Prawn Suit and Snowfox.[/size]
+[img]https://staticdelivery.nexusmods.com/mods/2706/images/758/758-1789726475-1093356059.png[/img][/center]
+This mod adds some super-cool enhancements to the standard base game vehicles in Below Zero. The list of enhancements is growing, and will continue to grow with your feedback and suggestions!
+[quote][b][color=#FFB84D]IMPORTANT![/color][/b] This mod was previously published as 'Seatruck Enhancements BZ'. If you have the old mod installed, you must remove it before installing this new one! You'll get a warning displayed when you launch the game if this is the case, but the enhanced features won't be available until you remove the old mod.[/quote]
+[size=5][color=#4DD8FF][b]Features[/b][/color][/size]
+These features are available in all vehicles, with many more to come in future updates:
+[list]
+[*]A [b]speedometer[/b] in the in-game HUD, showing forward speed in metres per second.[/*]
+[*]A [b]Vertical Speed Indicator (VSI)[/b], showing the rate of ascent or descent in metres per second.[/*]
+[*]A [b]Horizontal Situation Indicator (HSI)[/b], showing the pitch and roll of the vehicle in degrees.[/*]
+[*]A configurable [b]reversing sound[/b], so that ocean inhabitants can get out of the way as you're backing up.[/*]
+[*]A [b]time-of-day indicator[/b] showing the passage of day into night, alongside a [b]digital clock[/b] showing the current game time.[/*]
+[*]A [b]weather indicator[/b] showing the current surface weather conditions. Useful if you're diving down into the depths and want to know what the weather's like on the surface![/*]
+[/list]
+These features are available in the Seatruck only:
+[list]
+[*]A [b]reversing camera[/b], so that you can back up the Seatruck safely.[/*]
+[*]An ability to [b]build anything anywhere[/b] within the Seatruck![/*]
+[/list]
+[size=5][color=#4DD8FF][b]Want more features?[/b][/color][/size]
+Let me know by creating a post, and I'll do my best to add them!
+
+[size=5][color=#4DD8FF][b]How to use it[/b][/color][/size]
+The mod works entirely based on the settings in mod options. There are no "in-game" controls or changes to worry about.
+
+[b]A note on "Build inside":[/b] if you build objects that consume power, such as a battery charger, inside the Seatruck, that object [i]will[/i] consume power from the Seatruck. If you subsequently toggle off the "Build inside" option, objects that you've built will remain where they are, but will no longer consume power from the Seatruck.
+
+[size=5][color=#4DD8FF][b]Options[/b][/color][/size]
+Go into Options > Mods, where you can turn features on or off for each vehicle:
+[list]
+[*][b]Speedometer:[/b] toggle on to enable the speedometer and VSI enhancement.[/*]
+[*][b]HSI:[/b] toggle on to enable the Horizontal Situation Indicator, showing the pitch and roll of the vehicle.[/*]
+[*][b]Time and weather:[/b] toggle on to enable the time of day and weather indicators on the left side of the HUD.[/*]
+[*][b]Reversing voice:[/b] select a spoken voice audio clip to play when the vehicle is reversing. Select "None" to disable reversing voice audio.[/*]
+[*][b]Reversing beeps:[/b] toggle on to enable a "beep beep beep" audio when the vehicle is reversing. Can be used in addition to the reversing voice option.[/*]
+[*][b]Reversing camera (Seatruck only):[/b] toggle on to enable the reversing camera on the Seatruck.[/*]
+[/list]
+There are also some global settings that affect all vehicles:
+[list]
+[*][b]Reversing audio volume:[/b] use to increase or decrease the volume of the reversing audio.[/*]
+[*][b]Detailed logging:[/b] only enable this if you have an issue and want to provide useful logging when reporting a bug.[/*]
+[/list]
+[size=5][color=#4DD8FF][b]Installation and Dependencies[/b][/color][/size]
+[quote][b][color=#FFB84D]IMPORTANT![/color][/b] This mod needs the latest versions of [url=https://www.nexusmods.com/subnauticabelowzero/mods/344]Tobey's BepInEx Pack[/url] and [url=https://www.nexusmods.com/subnauticabelowzero/mods/373]Nautilus BZ[/url], and only works with the 2025 patch and later game versions.[/quote]
+[list]
+[*][b]With Vortex:[/b] use the latest version of Vortex and the [url=https://www.nexusmods.com/site/mods/203]Subnautica Below Zero Support extension[/url], then let Vortex do its thing.[/*]
+[*][b]Manual installation:[/b] unzip the mod into <gamefolder>\BepInEx.[/*]
+[/list]
+[size=5][color=#4DD8FF][b]Playing Subnautica?[/b][/color][/size]
+Vehicle Enhancements is also available for [url=https://www.nexusmods.com/subnautica/mods/4194]Subnautica[/url]!
+
+[size=5][color=#4DD8FF][b]Source Code[/b][/color][/size]
+All of my mods are open source, and you can find the full source code in my [url=https://github.com/mroshaw/BelowZeroThunderKitMods]Below Zero Mods GitHub Repository[/url].
+
+[size=5][color=#4DD8FF][b]Attribution[/b][/color][/size]
+[list]
+[*]Speedometer graphics by Olusola Olaoye as part of [url=https://assetstore.unity.com/packages/2d/gui/icons/in-game-ui-251863]In Game UI[/url].[/*]
+[*]Thanks to Kallie for the amazing [url=https://github.com/32Kallies/SnPdaVoice]SnPdaVoice[/url] tool, used to generate the voice audio.[/*]
+[*]Beep audio provided by [url=https://pixabay.com/sound-effects/city-backing-up-beepwav-14889/]backing up beep[/url], by freesound_community.[/*]
+[*]Dials and HSI overlays by Oyedoyin from their [url=https://assetstore.unity.com/packages/tools/physics/silantro-helicopter-simulator-toolkit-142612]Silantro Helicopter Simulator Toolkit[/url] Unity asset.[/*]
+[/list]
+[size=5][color=#4DD8FF][b]Want to make your own mods for Subnautica?[/b][/color][/size]
+If you'd like to try making your own mods for the Subnautica games, why not start with my [url=https://mroshaw.github.io/Subnautica/]Beginner's Guide to Modding Subnautica[/url]? The guide covers all of the basics and includes a step-by-step walkthrough of your first mod!

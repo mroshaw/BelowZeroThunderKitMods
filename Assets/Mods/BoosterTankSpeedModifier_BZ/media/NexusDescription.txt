@@ -1,0 +1,34 @@
+[center][size=6][color=#4DD8FF][b]Booster Tank Speed Modifier BZ[/b][/color][/size]
+[size=4]Can't be bothered to get a Seatruck?[/size]
+[img]https://staticdelivery.nexusmods.com/mods/2706/images/202/202-1623261542-1306934845.png[/img][/center]
+Still want to careen around the oceans like a mad diver on speed? Want to rocket to the surface and beyond, like a rubber-suited rocket? Well, now you can achieve all of this and more with the Booster Tank Speed Modifier for Subnautica: Below Zero!
+[quote][b][color=#FFB84D]WARNING![/color][/b] Excessive speed can result in death as you plummet to your doom![/quote]
+[size=5][color=#4DD8FF][b]Features[/b][/color][/size]
+[list]
+[*][b]Configurable speed modifier[/b], to make your Booster Tank as fast as you like.[/*]
+[*][b]Configurable oxygen usage[/b], to balance the benefit of the speed boost.[/*]
+[*][b]Changes can be made "on the fly"[/b], to give you that extra boost when you need it.[/*]
+[/list]
+[size=5][color=#4DD8FF][b]Options[/b][/color][/size]
+Go into Options > Mods, where you can tweak some settings:
+[list]
+[*][b]Speed Multiplier:[/b] the larger the value, the faster the boost![/*]
+[*][b]Oxygen Consumption Multiplier:[/b] inject some realism by consuming oxygen while boosting. Set to zero to avoid oxygen consumption altogether.[/*]
+[*][b]Detailed logging:[/b] only enable this if you have an issue and want to provide useful logging when reporting a bug.[/*]
+[/list]
+[size=5][color=#4DD8FF][b]Installation and Dependencies[/b][/color][/size]
+[quote][b][color=#FFB84D]IMPORTANT![/color][/b] This mod needs the latest versions of [url=https://www.nexusmods.com/subnauticabelowzero/mods/344]Tobey's BepInEx Pack[/url] and [url=https://www.nexusmods.com/subnauticabelowzero/mods/373]Nautilus BZ[/url], and only works with the 2025 patch and later game versions.[/quote]
+[list]
+[*][b]With Vortex:[/b] use the latest version of Vortex and the [url=https://www.nexusmods.com/site/mods/203]Subnautica Below Zero Support extension[/url], then let Vortex do its thing.[/*]
+[*][b]Manual installation:[/b] unzip the mod into <gamefolder>\BepInEx.[/*]
+[/list]
+You can see how to install and use the mod in this video:
+[youtube]sDSAoc_o21A[/youtube]
+[size=5][color=#4DD8FF][b]Disclaimer[/b][/color][/size]
+No Arctic Peepers, Boomerang Fish or Hoopfish were crushed, embedded in windshields, battered senseless or otherwise harmed in the making of this mod. The author takes no responsibility whatsoever for criminal prosecution resulting from the use of this mod.
+
+[size=5][color=#4DD8FF][b]Source Code[/b][/color][/size]
+All of my mods are open source, and you can find the full source code in my [url=https://github.com/mroshaw/BelowZeroThunderKitMods]Below Zero Mods GitHub Repository[/url].
+
+[size=5][color=#4DD8FF][b]Want to make your own mods for Subnautica?[/b][/color][/size]
+If you'd like to try making your own mods for the Subnautica games, why not start with my [url=https://mroshaw.github.io/Subnautica/]Beginner's Guide to Modding Subnautica[/url]? The guide covers all of the basics and includes a step-by-step walkthrough of your first mod!

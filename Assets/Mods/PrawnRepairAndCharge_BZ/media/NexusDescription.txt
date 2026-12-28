@@ -1,0 +1,47 @@
+[center][size=6][color=#4DD8FF][b]Prawn Suit Repair and Charge BZ[/b][/color][/size]
+[size=4]Unlock the full value of your Moonpool and Seatruck Dock.[/size]
+[img]https://staticdelivery.nexusmods.com/mods/2706/images/180/180-1675070656-902567508.png[/img][/center]
+Ever wondered why the Moonpool and Seatruck docking facilities don't repair and recharge your Prawn Suit? It turns out, Alterra offer that functionality as an "added extra". You know, like how car manufacturers charge you for "unlocking" basic functionality like GPS, onboard media support, a steering wheel etc.
+
+We think you deserve the full value of your investment in your new Moonpool or Seatruck, so we're offering you this opportunity to unlock the full repair and recharge potential of these facilities at no extra cost to your good selves!
+[quote][b][color=#FFB84D]WARNING![/color][/b] Unauthorised modification of Alterra product firmware will void your warranty! Should you damage or destroy your Prawn Suit, Moonpool or Seatruck, we accept no liability. Please return the items to your nearest Alterra service centre, where they will be happy to charge you excessive amounts of money for repairs.[/quote]
+[size=5][color=#4DD8FF][b]Features[/b][/color][/size]
+[list]
+[*][b]Full charge and repair[/b] of your Prawn Suit when it docks, either to a Seatruck or in a Moonpool.[/*]
+[*][b]Optional power usage[/b], drawn from the Seatruck or base, with configurable costs for both charge and repair.[/*]
+[/list]
+[size=5][color=#4DD8FF][b]How to use it[/b][/color][/size]
+Dock your Prawn Suit in a Moonpool or to a Seatruck to repair and recharge it. Simple!
+
+Here's an example of how the power costs work, if your Prawn Suit is lacking 50 power and has 30 damage:
+[list]
+[*][b]Charging:[/b] the default modifier of 0.5 means a cost of 25 power to the Seatruck.[/*]
+[*][b]Repairs:[/b] the default modifier of 0.1 means a cost of 3 power to the Seatruck.[/*]
+[*][b]Total:[/b] docking costs the Seatruck 28 power.[/*]
+[/list]
+Set the modifiers to 0 for "free" repair and charge.
+
+[size=5][color=#4DD8FF][b]Options[/b][/color][/size]
+Go into Options > Mods, where you can tweak some settings:
+[list]
+[*][b]Enable In MoonPool:[/b] repair and charge when docking at a Moonpool.[/*]
+[*][b]Enable In SeaTruck:[/b] repair and charge when docking at a Seatruck.[/*]
+[*][b]Consume Base Power:[/b] draw proportionate power from the base when docking at a Moonpool.[/*]
+[*][b]Consume SeaTruck Power:[/b] draw proportionate power from the Seatruck when docking at a Seatruck.[/*]
+[*][b]Charge Power Cost Modifier:[/b] sets the energy cost per unit of charge added, for either docking location.[/*]
+[*][b]Repair Power Cost Modifier:[/b] sets the energy cost per unit of health restored, for either docking location.[/*]
+[*][b]Detailed logging:[/b] only enable this if you have an issue and want to provide useful logging when reporting a bug.[/*]
+[/list]
+[size=5][color=#4DD8FF][b]Installation and Dependencies[/b][/color][/size]
+[quote][b][color=#FFB84D]IMPORTANT![/color][/b] This mod needs the latest versions of [url=https://www.nexusmods.com/subnauticabelowzero/mods/344]Tobey's BepInEx Pack[/url] and [url=https://www.nexusmods.com/subnauticabelowzero/mods/373]Nautilus BZ[/url], and only works with the 2025 patch and later game versions.[/quote]
+[list]
+[*][b]With Vortex:[/b] use the latest version of Vortex and the [url=https://www.nexusmods.com/site/mods/203]Subnautica Below Zero Support extension[/url], then let Vortex do its thing.[/*]
+[*][b]Manual installation:[/b] unzip the mod into <gamefolder>\BepInEx.[/*]
+[/list]
+You can see how to install and use the mod in this video:
+[youtube]uiHEpM2MRYI[/youtube]
+[size=5][color=#4DD8FF][b]Source Code[/b][/color][/size]
+All of my mods are open source, and you can find the full source code in my [url=https://github.com/mroshaw/BelowZeroThunderKitMods]Below Zero Mods GitHub Repository[/url].
+
+[size=5][color=#4DD8FF][b]Want to make your own mods for Subnautica?[/b][/color][/size]
+If you'd like to try making your own mods for the Subnautica games, why not start with my [url=https://mroshaw.github.io/Subnautica/]Beginner's Guide to Modding Subnautica[/url]? The guide covers all of the basics and includes a step-by-step walkthrough of your first mod!

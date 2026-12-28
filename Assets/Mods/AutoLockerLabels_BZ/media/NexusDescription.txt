@@ -1,0 +1,67 @@
+[center][size=6][color=#4DD8FF][b]Auto Locker Labels BZ[/b][/color][/size]
+[size=4]Fill your lockers, and let the labels look after themselves.[/size]
+[img]https://staticdelivery.nexusmods.com/mods/2706/images/752/752-1788269675-1815755371.png[/img][/center]
+This mod automatically generates locker labels based on the items stored within. For example:
+[list]
+[*][b]All 'Copper' items:[/b] the locker label will be 'COPPER'.[/*]
+[*][b]'Copper' and 'Titanium' items:[/b] the locker label will be 'METALS'.[/*]
+[*][b]'Coffee' and 'Hoopfish':[/b] the locker label will be 'FOOD'.[/*]
+[*][b]Lots of different items:[/b] the locker label will be 'MIXED'.[/*]
+[/list]
+Categories are fully customisable, and support custom items added by other mods. You can find details of all the categories and item mappings in [url=https://github.com/mroshaw/BelowZeroThunderKitMods/blob/main/Assets/Mods/AutoLockerLabels_BZ/CATEGORIES.md]this document[/url].
+
+To make sure you get the most out of the mod, it also adds a customisable label to the larger, freestanding locker, with the same UI controls as the small locker, including the colour selector.
+
+Auto labelling is available on large freestanding lockers, wall lockers and waterproof lockers.
+[img]https://staticdelivery.nexusmods.com/mods/2706/images/752/752-1788269675-1523837895.png[/img]
+[size=5][color=#4DD8FF][b]Features[/b][/color][/size]
+[list]
+[*][b]Customisable labels[/b] on freestanding lockers, which work in the same way as the wall lockers.[/*]
+[*][b]A new toggle button[/b] within the existing locker UI, to turn automatic labelling on or off.[/*]
+[*][b]Labels and toggles are saved[/b] with your game.[/*]
+[*][b]Fully customisable categories[/b] and item mappings, including items added by other mods.[/*]
+[*][b]A mod option[/b] to tweak how the automatic naming works.[/*]
+[/list]
+[size=5][color=#4DD8FF][b]How to use it[/b][/color][/size]
+Interact with a locker label as you would normally, and use the new toggle control to turn automatic labelling on or off.
+
+[b]Large lockers[/b]
+[img]https://staticdelivery.nexusmods.com/mods/2706/images/752/752-1788972582-1733655665.png[/img]
+[b]Wall lockers[/b]
+[img]https://staticdelivery.nexusmods.com/mods/2706/images/752/752-1788972584-849656945.png[/img]
+[b]Waterproof lockers[/b]
+[img]https://staticdelivery.nexusmods.com/mods/2706/images/752/752-1788972578-1170965015.png[/img]
+[size=5][color=#4DD8FF][b]How to customise categories[/b][/color][/size]
+You can view, amend, add and remove categories, and change which items belong to them, via the Options > Mods menu. Under the "Auto Locker Labels" heading, you'll see a "Configure Categories" button. Click this to access the customisation UI.
+
+The UI itself is self-explanatory, but do create a post if you're unsure. When clicking the "Add TechType" button to add items to a category, you can use the "Custom Only" checkbox to show items added by other mods.
+
+This makes it really easy to categorise custom items from your other mods.
+
+If you'd like to see more categories, or change the ones that are there, please do leave a post and I'll do my best to accommodate!
+
+[size=5][color=#4DD8FF][b]Options[/b][/color][/size]
+Go into Options > Mods, where you can tweak some settings:
+[list]
+[*][b]Configure Categories:[/b] opens the customisation UI, as explained above.[/*]
+[*][b]Dominant item ratio:[/b] if the percentage of a single item in a locker exceeds this threshold, then the locker will be labelled according to that single item. So, if this value is 90, and 'Titanium' represents more than 90% of a locker's contents, it will be labelled 'TITANIUM'. This is to prevent the accidental addition of one or two items from forcing the label to 'MIXED'.[/*]
+[*][b]Detailed logging:[/b] only enable this if you have an issue and want to provide useful logging when reporting a bug.[/*]
+[/list]
+[size=5][color=#4DD8FF][b]Installation and Dependencies[/b][/color][/size]
+[quote][b][color=#FFB84D]IMPORTANT![/color][/b] This mod needs the latest versions of [url=https://www.nexusmods.com/subnauticabelowzero/mods/344]Tobey's BepInEx Pack[/url] and [url=https://www.nexusmods.com/subnauticabelowzero/mods/373]Nautilus BZ[/url], and only works with the 2025 patch and later game versions.[/quote]
+[list]
+[*][b]With Vortex:[/b] use the latest version of Vortex and the [url=https://www.nexusmods.com/site/mods/203]Subnautica Below Zero Support extension[/url], then let Vortex do its thing.[/*]
+[*][b]Manual installation:[/b] unzip the mod into <gamefolder>\BepInEx.[/*]
+[/list]
+[size=5][color=#4DD8FF][b]Playing Subnautica?[/b][/color][/size]
+Auto Locker Labels is also available for [url=https://www.nexusmods.com/subnautica/mods/4152]Subnautica[/url]!
+
+[size=5][color=#4DD8FF][b]Source Code[/b][/color][/size]
+All of my mods are open source, and you can find the full source code in my [url=https://github.com/mroshaw/BelowZeroThunderKitMods]Below Zero Mods GitHub Repository[/url].
+
+[size=5][color=#4DD8FF][b]Attribution[/b][/color][/size]
+Thank you to Discord user "[b].epanastatis.[/b]" for the idea! Here's the original idea info:
+[quote][b]Suggestion #3436[/b]
+Automatic locker labels. Place items in standing or wall lockers, and the label is automatically populated for you based on the contents. Could handle specific items (E.g. copper ore would set the locker label to Copper or Cu) and varieties of items (E.g. titanium and copper ore would set the locker label to Metals or Ore)[/quote]
+[size=5][color=#4DD8FF][b]Want to make your own mods for Subnautica?[/b][/color][/size]
+If you'd like to try making your own mods for the Subnautica games, why not start with my [url=https://mroshaw.github.io/Subnautica/]Beginner's Guide to Modding Subnautica[/url]? The guide covers all of the basics and includes a step-by-step walkthrough of your first mod!

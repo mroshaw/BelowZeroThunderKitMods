@@ -1,0 +1,37 @@
+[center][size=6][color=#4DD8FF][b]Aqua Eclipse Now BZ[/b][/color][/size]
+[size=4]Why wait for the next solar eclipse? Skip straight to it![/size]
+[img]https://staticdelivery.nexusmods.com/mods/1155/images/2795/2795-1763741416-533254882.png[/img][/center]
+This mod adds new console commands to accelerate time to the next solar eclipse event, or to let you know when it's due.
+[quote][b][color=#FFB84D]WARNING![/color][/b] Using the [b]eclipse now[/b] command skips actual game time. In doing so, you may miss or trigger in-game events that impact your playthrough![/quote]
+[size=5][color=#4DD8FF][b]How to use it[/b][/color][/size]
+Open the command prompt (usually via the tilde ~ key on your keyboard) and enter one of these commands:
+[list]
+[*][b]eclipse now:[/b] skips time to the next eclipse event in game time.[/*]
+[*][b]eclipse next:[/b] shows you when the next eclipse event is due to occur in game time.[/*]
+[/list]
+[size=5][color=#4DD8FF][b]Options[/b][/color][/size]
+Go into Options > Mods, where you can tweak some settings:
+[list]
+[*][b]Time Before Eclipse:[/b] the "eclipse now" command will forward game time to this many seconds before the next eclipse.[/*]
+[*][b]Time Skip Duration:[/b] the time taken to smoothly transition from the current time to the time of the next eclipse.[/*]
+[/list]
+The mod works by running a simulation of the game time and sky managers to find the point where an eclipse occurs. The results depend on the accuracy of the simulation, which you can tinker with using these options:
+[list]
+[*][b]Simulation Iterations:[/b] the higher the number, the longer the mod will look for an eclipse.[/*]
+[*][b]Simulation Time Step:[/b] the lower the number, the more checks the mod will do at shorter time intervals, to find a more accurate time for the eclipse.[/*]
+[*][b]Simulation Threshold:[/b] an eclipse occurs when the planet obscures the sun. Each iteration calculates how much of the sun is obscured, as a value between 0 and 1, and the simulation ends when this value reaches the threshold. The closer the threshold is to 1, the more likely you'll get a "total eclipse" rather than a partial one.[/*]
+[/list]
+[size=5][color=#4DD8FF][b]Installation and Dependencies[/b][/color][/size]
+[quote][b][color=#FFB84D]IMPORTANT![/color][/b] This mod needs the latest versions of [url=https://www.nexusmods.com/subnauticabelowzero/mods/344]Tobey's BepInEx Pack[/url] and [url=https://www.nexusmods.com/subnauticabelowzero/mods/373]Nautilus BZ[/url], and only works with the 2025 patch and later game versions.[/quote]
+[list]
+[*][b]With Vortex:[/b] use the latest version of Vortex and the [url=https://www.nexusmods.com/site/mods/203]Subnautica Below Zero Support extension[/url], then let Vortex do its thing.[/*]
+[*][b]Manual installation:[/b] unzip the mod into <gamefolder>\BepInEx.[/*]
+[/list]
+[size=5][color=#4DD8FF][b]Playing Subnautica?[/b][/color][/size]
+Aqua Eclipse Now is also available for [url=https://www.nexusmods.com/subnautica/mods/2795]Subnautica[/url]!
+
+[size=5][color=#4DD8FF][b]Source Code[/b][/color][/size]
+All of my mods are open source, and you can find the full source code in my [url=https://github.com/mroshaw/BelowZeroThunderKitMods]Below Zero Mods GitHub Repository[/url].
+
+[size=5][color=#4DD8FF][b]Want to make your own mods for Subnautica?[/b][/color][/size]
+If you'd like to try making your own mods for the Subnautica games, why not start with my [url=https://mroshaw.github.io/Subnautica/]Beginner's Guide to Modding Subnautica[/url]? The guide covers all of the basics and includes a step-by-step walkthrough of your first mod!

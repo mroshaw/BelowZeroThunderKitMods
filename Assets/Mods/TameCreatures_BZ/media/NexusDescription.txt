@@ -1,0 +1,38 @@
+[center][size=6][color=#4DD8FF][b]Tame Creatures BZ[/b][/color][/size]
+[size=4]Tired of being harassed by pesky Squidsharks?[/size]
+[img]https://staticdelivery.nexusmods.com/mods/2706/images/775/775-1792426941-1341362082.png[/img][/center]
+Cryptosuchus driving you crazy? Too scared to face a Leviathan? Then this is the mod for you!
+
+[size=5][color=#4DD8FF][b]Features[/b][/color][/size]
+With this mod you can toggle aggression towards the player on or off for most of the aggressive creatures in the game. Bored of being bothered by Brinewings? Touch the tame toggle and you're as good as gold!
+
+[size=5][color=#4DD8FF][b]Options[/b][/color][/size]
+All functionality for the mod is provided through mod options. Go into Options > Mods and find the section labelled "Tame Creatures", where you can choose which of these creatures to tame:
+[list]
+[*]Alien Robots[/*]
+[*]Brinewings[/*]
+[*]Brute Sharks[/*]
+[*]Chelicerates[/*]
+[*]Cryptosuchus[/*]
+[*]Ice Worm (scripted events will still trigger)[/*]
+[*]Lily Paddlers[/*]
+[*]Rock Punchers[/*]
+[*]Shadow Leviathans[/*]
+[*]Snow Stalkers[/*]
+[*]Squidsharks[/*]
+[*]Symbiotes[/*]
+[/list]
+[size=5][color=#4DD8FF][b]Installation and Dependencies[/b][/color][/size]
+[quote][b][color=#FFB84D]IMPORTANT![/color][/b] This mod needs the latest versions of [url=https://www.nexusmods.com/subnauticabelowzero/mods/344]Tobey's BepInEx Pack[/url] and [url=https://www.nexusmods.com/subnauticabelowzero/mods/373]Nautilus BZ[/url], and only works with the 2025 patch and later game versions.[/quote]
+[list]
+[*][b]With Vortex:[/b] use the latest version of Vortex and the [url=https://www.nexusmods.com/site/mods/203]Subnautica Below Zero Support extension[/url], then let Vortex do its thing.[/*]
+[*][b]Manual installation:[/b] unzip the mod into <gamefolder>\BepInEx.[/*]
+[/list]
+[size=5][color=#4DD8FF][b]Playing Subnautica?[/b][/color][/size]
+Tame Creatures is also available for [url=https://www.nexusmods.com/subnautica/mods/4218]Subnautica[/url]!
+
+[size=5][color=#4DD8FF][b]Source Code[/b][/color][/size]
+All of my mods are open source, and you can find the full source code in my [url=https://github.com/mroshaw/BelowZeroThunderKitMods]Below Zero Mods GitHub Repository[/url].
+
+[size=5][color=#4DD8FF][b]Want to make your own mods for Subnautica?[/b][/color][/size]
+If you'd like to try making your own mods for the Subnautica games, why not start with my [url=https://mroshaw.github.io/Subnautica/]Beginner's Guide to Modding Subnautica[/url]? The guide covers all of the basics and includes a step-by-step walkthrough of your first mod!

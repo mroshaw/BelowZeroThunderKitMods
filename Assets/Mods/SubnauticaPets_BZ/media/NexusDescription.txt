@@ -1,0 +1,101 @@
+[center][size=6][color=#4DD8FF][b]Subnautica Pets BZ[/b][/color][/size]
+[size=4]A companion for life in your Below Zero base.[/size]
+[img]https://staticdelivery.nexusmods.com/mods/2706/images/228/228-1739634947-1789809781.png[/img][/center]
+[quote]The Alterra Corporation may be known for their monopoly of the weapons trade during The Expansion, but what they desire more than profit is control. Control of the weapons markets, control of their devoted employees, control of the very environments in which they operate.
+
+Ever on the lookout for an opportunity, Alterra executives devised a secret mission: the scientific crew of the Aurora were to tame and weaponize the native creatures of 4546B. These innocent beasts were to be transformed into formidable weapons, ready to march into battle as foot soldiers of the highest bidder.
+
+However, fate had different plans. The Aurora met a tragic demise, thwarting the realisation of this ambitious goal. In the explosive aftermath, strewn across the forsaken planet, cloning equipment lies broken, the mission unfulfilled.
+
+Ever enterprising, you see not waste but untapped potential. While these creatures may be useless as weapons to you, they hold the promise of companionship and hope in troubled times.[/quote]
+Welcome to Subnautica Pets BZ! This mod adds a whole host of new features to the base game, letting you collect, create and care for your very own pets.
+
+[size=5][color=#4DD8FF][b]New in v2.13[/b][/color][/size]
+The latest version comes with these new features:
+[list]
+[*]New Rock Puncher pet![/*]
+[*]Loads of bug fixes and enhancements. See the change log for details.[/*]
+[/list]
+[size=5][color=#4DD8FF][b]Features[/b][/color][/size]
+[list]
+[*][b]A whole new mechanism for spawning and managing pets![/b] Use the Pet Fabricator to spawn your chosen pet, and the Pet Console to manage, rename, and, if you're really callous, kill the beasties keeping your bases warm while you're away.[/*]
+[*][b]"Adventure" mode[/b], as featured in the [url=https://www.nexusmods.com/subnautica/mods/1373]Subnautica Pets 2 mod[/url], with lore-friendly gameplay![/*]
+[*][b]Pets that live in your base.[/b] Spawn them in any indoor location, above ground or underwater, and watch the little critters scurry around, walking, jumping and sleeping.[/*]
+[*][b]Pets that react to you.[/b] Approach your pet to interact and watch its reaction. Left-click a pet to play a random animation.[/*]
+[*][b]Pets that stay with you.[/b] Pet names and locations are saved when you save your game, so they'll always be there to welcome you back at base![/*]
+[/list]
+[size=5][color=#4DD8FF][b]Which pets can you have?[/b][/color][/size]
+[list]
+[*][b]Seven snuggly pets:[/b] Snowstalker Baby, Pengling Adult, Pengling Baby, Blue Trivalve, Gold Trivalve, Pinnacarid and Rock Puncher.[/*]
+[*][b]Six NEW bonus pets:[/b] Cat, Dog, Rabbit, Snow Fox, Walrus and Seal. Enable these with the "Bonus Pets" mod option.[/*]
+[/list]
+[size=5][color=#4DD8FF][b]How to play[/b][/color][/size]
+With this new Subnautica Pets mod, I've rebuilt from the ground up, introducing "lore-friendly" gameplay around the "Pets" concept. The mod is ideally played "as is", with discovery playing a part in getting the most out of it. As such, I recommend you play the mod in "Adventure" mode! When it comes to collecting resources, don't forget the Scanner Room and Scanner Room Chip. Scanning for resources is your friend!
+
+That said, if you're in the endgame and just want to enjoy having some beasties running around your base, you can enable "Creative" mode in the mod options to unlock everything. All you need then is titanium, and you can explore all the mod has to offer.
+
+Note that the bonus pets don't require DNA, and are not a part of the "Adventure" lore-friendly experience.
+
+Unlike previous versions, there are no keyboard shortcuts. All mod functionality is built into the game.
+
+Some important information before you start playing:
+[list]
+[*]A Subnautica Pet is for life, not just for Christmas![/*]
+[*]Pets are clumsy and may get stuck. Right-click a pet to "beckon" them, and immediately move backwards. The pet will move to your position.[/*]
+[/list]
+[size=5][color=#4DD8FF][b]Spoilers[/b][/color][/size]
+[spoiler]This new version of the Pets mod has been created to make the experience more "organic", with discovery and task/reward-focused gameplay, rather than "instant access" to pets. If you want to get straight to spawning pets, simply enable "Creative" mode, save, quit, reload, and enjoy!
+
+You can also spawn DNA via the console using the standard "item" command. Just use these item names in your command:
+[list]
+[*]PengwingAdultPetDna[/*]
+[*]PenglingBabyPetDna[/*]
+[*]SnowstalkerBabyPetDna[/*]
+[*]TrivalveBluePetDna[/*]
+[*]TrivalveYellowPetDna[/*]
+[*]PinnacaridPetDna[/*]
+[*]RockPuncherPetDna[/*]
+[/list][/spoiler]
+[size=5][color=#4DD8FF][b]Installation and Dependencies[/b][/color][/size]
+[quote][b][color=#FFB84D]IMPORTANT![/color][/b] This mod needs the latest versions of [url=https://www.nexusmods.com/subnauticabelowzero/mods/344]Tobey's BepInEx Pack[/url] and [url=https://www.nexusmods.com/subnauticabelowzero/mods/373]Nautilus BZ[/url], and only works with the 2025 patch and later game versions.[/quote]
+[list]
+[*][b]With Vortex:[/b] use the latest version of Vortex and the [url=https://www.nexusmods.com/site/mods/203]Subnautica Below Zero Support extension[/url], then let Vortex do its thing.[/*]
+[*][b]Manual installation:[/b] unzip the mod into <gamefolder>\BepInEx.[/*]
+[/list]
+[quote][b][color=#FFB84D]UPGRADING?[/color][/b] Please delete any old versions of the mod before installing this one![/quote]
+You can see the manual installation steps, and how to play, in this video:
+[youtube]vfi2Wnj1iE8[/youtube]
+[size=5][color=#4DD8FF][b]Options[/b][/color][/size]
+Go into Options > Mods, where you can tweak some settings:
+[list]
+[*][b]Mod Mode:[/b] choose "Adventure" to discover everything as you play, or "Creative" to unlock everything straight away. Switching modes requires a restart of the game, but can be done mid-save.[/*]
+[*][b]Enable Bonus Pets:[/b] adds the Cat, Dog, Rabbit, Snow Fox, Walrus and Seal to the pets you can choose from. Changing this requires a restart of the game.[/*]
+[*][b]Detailed logging:[/b] only enable this if you have an issue and want to provide useful logging when reporting a bug.[/*]
+[/list]
+[size=5][color=#4DD8FF][b]Help and Feedback[/b][/color][/size]
+If you have trouble with the mod, or have questions, thoughts or feedback regarding gameplay, please get in touch! The best way to do this is via the [url=https://discord.gg/UpWuWwq]Subnautica modding Discord[/url], which has two "help-and-support" channels that you can use. Tag me, MrOshaw-DaftAppleGames, with any request, and I'll try to respond as soon as I can. Alternatively, you can raise issues on my [url=https://github.com/mroshaw/BelowZeroThunderKitMods/issues]GitHub repository[/url].
+
+If you can provide a log file, that helps immensely! You can do so by following these steps:
+[list=1]
+[*]In the main menu, click Options > Mods.[/*]
+[*]Under the Subnautica Pets menu, check the "Detailed logging" option.[/*]
+[*]Start the game and reproduce the issue.[/*]
+[*]Close the game.[/*]
+[*]Open Windows Explorer and navigate to: %LOCALAPPDATA%low\Unknown Worlds\Subnautica Below Zero[/*]
+[*]Send me the Player.log file that you find there.[/*]
+[/list]
+[size=5][color=#4DD8FF][b]Playing Subnautica?[/b][/color][/size]
+Subnautica Pets is also available for [url=https://www.nexusmods.com/subnautica/mods/1373]Subnautica[/url]!
+
+[size=5][color=#4DD8FF][b]Source Code[/b][/color][/size]
+All of my mods are open source, and you can find the full source code in my [url=https://github.com/mroshaw/BelowZeroThunderKitMods]Below Zero Mods GitHub Repository[/url].
+
+[size=5][color=#4DD8FF][b]Attribution[/b][/color][/size]
+[list]
+[*]Custom pet models and animation by [url=https://assetstore.unity.com/publishers/19311]Omabuarts Studio[/url]. You too can buy these awesome models here: [url=https://assetstore.unity.com/packages/3d/characters/animals/quirky-series-animals-mega-pack-vol-1-137259]Quirky Series - Animals Mega Pack Vol 1[/url].[/*]
+[*]Rabbit Squeaking and Sneezing (RabbitSqueak.wav) by kessir, from [url=https://freesound.org/s/385849/]freesound.org[/url]. License: Attribution 4.0.[/*]
+[*]alienbabycry.wav (PetDeath.wav) by xpoki, from [url=https://freesound.org/s/432735/]freesound.org[/url]. License: Attribution 3.0.[/*]
+[*]Generative AI (ChatGPT) was used to create the pet icon textures used in the mod.[/*]
+[/list]
+[size=5][color=#4DD8FF][b]Want to make your own mods for Subnautica?[/b][/color][/size]
+If you'd like to try making your own mods for the Subnautica games, why not start with my [url=https://mroshaw.github.io/Subnautica/]Beginner's Guide to Modding Subnautica[/url]? The guide covers all of the basics and includes a step-by-step walkthrough of your first mod!

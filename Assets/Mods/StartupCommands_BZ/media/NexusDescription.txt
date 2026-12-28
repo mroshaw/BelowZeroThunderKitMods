@@ -1,0 +1,38 @@
+[center][size=6][color=#4DD8FF][b]Startup Commands BZ[/b][/color][/size]
+[size=4]Your favourite console commands, run for you every time you play.[/size]
+[img]https://staticdelivery.nexusmods.com/mods/2706/images/603/603-1764088344-559816878.png[/img][/center]
+This mod allows you to configure a list of console commands that will be executed every time the game is started or a game is loaded.
+
+[size=5][color=#4DD8FF][b]How to use it[/b][/color][/size]
+Set the command list via Options > Mods, separating each command with a new line. You can find a list of supported console commands on this [url=https://subnautica.fandom.com/wiki/Console_Commands_(Below_Zero)]Below Zero Fandom Wiki page[/url].
+
+For example, you could use this list to cheat:
+[code]fastbuild
+fastgrow
+fasthatch
+fastscan
+fastswim
+noblueprints
+nodamage
+oxygen[/code]
+[size=5][color=#4DD8FF][b]Options[/b][/color][/size]
+Go into Options > Mods, where you can tweak some settings:
+[list]
+[*][b]Start Delay:[/b] the number of seconds after the Player is initialised before the commands are executed.[/*]
+[*][b]Delay Between Commands:[/b] the number of seconds to wait between executing each command.[/*]
+[*][b]Disable Alerts:[/b] check this to suppress the alerts that are displayed when commands are executed. Details will still be written to the Player log.[/*]
+[/list]
+[size=5][color=#4DD8FF][b]Installation and Dependencies[/b][/color][/size]
+[quote][b][color=#FFB84D]IMPORTANT![/color][/b] This mod needs the latest versions of [url=https://www.nexusmods.com/subnauticabelowzero/mods/344]Tobey's BepInEx Pack[/url] and [url=https://www.nexusmods.com/subnauticabelowzero/mods/373]Nautilus BZ[/url], and only works with the 2025 patch and later game versions.[/quote]
+[list]
+[*][b]With Vortex:[/b] use the latest version of Vortex and the [url=https://www.nexusmods.com/site/mods/203]Subnautica Below Zero Support extension[/url], then let Vortex do its thing.[/*]
+[*][b]Manual installation:[/b] unzip the mod into <gamefolder>\BepInEx.[/*]
+[/list]
+[size=5][color=#4DD8FF][b]Playing Subnautica?[/b][/color][/size]
+Startup Commands is also available for [url=https://www.nexusmods.com/subnautica/mods/2807]Subnautica[/url]!
+
+[size=5][color=#4DD8FF][b]Source Code[/b][/color][/size]
+All of my mods are open source, and you can find the full source code in my [url=https://github.com/mroshaw/BelowZeroThunderKitMods]Below Zero Mods GitHub Repository[/url].
+
+[size=5][color=#4DD8FF][b]Want to make your own mods for Subnautica?[/b][/color][/size]
+If you'd like to try making your own mods for the Subnautica games, why not start with my [url=https://mroshaw.github.io/Subnautica/]Beginner's Guide to Modding Subnautica[/url]? The guide covers all of the basics and includes a step-by-step walkthrough of your first mod!

@@ -1,0 +1,49 @@
+[center][size=6][color=#4DD8FF][b]Holo Displays BZ[/b][/color][/size]
+[size=4]You found it. You scanned it. Now put it on show.[/size]
+[img]https://staticdelivery.nexusmods.com/mods/2706/images/807/807-1798465231-856217974.png[/img][/center]
+Your PDA is full of remarkable things, and they deserve better than a databank entry. This mod adds a new interior item to your Habitat Builder, the [b]Holo Display[/b]: a projector that shows a rotating, glowing 3D hologram of the things you've discovered on 4546B.
+
+Show off your Seatruck, keep a Squidshark where it can't hurt you, or build a whole museum. You can have as many displays as you like.
+
+[size=5][color=#4DD8FF][b]What can it show?[/b][/color][/size]
+[list]
+[*][b]Creatures[/b], from the friendly to the not-so-friendly.[/*]
+[*][b]Vehicles[/b], including the Seatruck and its modules, the Prawn Suit and the Snowfox.[/*]
+[*][b]Flora, base pieces and alien artefacts.[/b][/*]
+[/list]
+Displays only offer what you've already discovered, so there are no spoilers, and the collection grows as you explore.
+
+[size=5][color=#4DD8FF][b]How to use it[/b][/color][/size]
+Click the control panel and it rises up, ready to use. When you're finished, it folds itself neatly out of the way. Each display has its own settings, and remembers them in your save:
+[list]
+[*][b]Object:[/b] browse by category, then step through everything in it[/*]
+[*][b]Rotation:[/b] spin left or right, faster or slower, or stop it completely[/*]
+[*][b]Scale:[/b] shrink the hologram to half size, or grow it by half again[/*]
+[/list]
+The control panel UI is available in [b]English, French, German and Spanish[/b], with more translations to come.
+
+[size=5][color=#4DD8FF][b]How to build a Holo Display[/b][/color][/size]
+The Holo Display is unlocked from the start, and you can build it anywhere in a base. It needs a powered base to run.
+
+[size=5][color=#4DD8FF][b]Installation and Dependencies[/b][/color][/size]
+[quote][b][color=#FFB84D]IMPORTANT![/color][/b] This mod needs the latest versions of [url=https://www.nexusmods.com/subnauticabelowzero/mods/344]Tobey's BepInEx Pack[/url] and [url=https://www.nexusmods.com/subnauticabelowzero/mods/373]Nautilus BZ[/url], and only works with the 2025 patch and later game versions.[/quote]
+[list]
+[*][b]With Vortex:[/b] use the latest version of Vortex and the [url=https://www.nexusmods.com/site/mods/203]Subnautica Below Zero Support extension[/url], then let Vortex do its thing.[/*]
+[*][b]Manual installation:[/b] unzip the mod into <gamefolder>\BepInEx.[/*]
+[/list]
+[size=5][color=#4DD8FF][b]Options[/b][/color][/size]
+Go into Options > Mods, where you can tweak some settings:
+[list]
+[*][b]Detailed logging:[/b] only enable this if you have an issue and want to provide useful logging when reporting a bug.[/*]
+[/list]
+[size=5][color=#4DD8FF][b]Playing Subnautica?[/b][/color][/size]
+Holo Displays is also available for [url=https://www.nexusmods.com/subnautica/mods/4660]Subnautica[/url]!
+
+[size=5][color=#4DD8FF][b]Source Code[/b][/color][/size]
+All of my mods are open source, and you can find the full source code in my [url=https://github.com/mroshaw/BelowZeroThunderKitMods]Below Zero Mods GitHub Repository[/url].
+
+[size=5][color=#4DD8FF][b]Attribution[/b][/color][/size]
+The hologram shader is from the [url=https://assetstore.unity.com/packages/vfx/shaders/sci-fi-shader-pack-164287]Sci-Fi Shader Pack[/url] by [url=https://assetstore.unity.com/publishers/45423]SomeOneWhoCares[/url], purchased from the Unity Asset Store.
+
+[size=5][color=#4DD8FF][b]Want to make your own mods for Subnautica?[/b][/color][/size]
+If you'd like to try making your own mods for the Subnautica games, why not start with my [url=https://mroshaw.github.io/Subnautica/]Beginner's Guide to Modding Subnautica[/url]? The guide covers all of the basics and includes a step-by-step walkthrough of your first mod!
