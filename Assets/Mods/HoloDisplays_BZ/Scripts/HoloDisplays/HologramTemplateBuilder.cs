@@ -11,7 +11,11 @@ namespace DaftAppleGames.HoloDisplays
     /// </summary>
     internal static class HologramTemplateBuilder
     {
-        private const string DepthClearerName = "DepthClearer";
+        // The game's name for its effect meshes, such as light cones
+        private const string EffectNamePrefix = "x_";
+
+        // Effect meshes that don't use the prefix: the box around the Sea Truck and its modules, and the tube around fast vehicles
+        private static readonly HashSet<string> EffectNames = new HashSet<string> { "DepthClearer", "ScreenSpeedFX" };
 
         /// <summary>
         /// Creates a template under the given parent, or returns null if the prefab can't be shown.
@@ -32,7 +36,7 @@ namespace DaftAppleGames.HoloDisplays
             GameObject model = Object.Instantiate(source.gameObject, root.transform, false);
             model.SetActive(true);
 
-            HideDepthClearer(model);
+            HideEffectMeshes(model);
             HideLowerDetailLevels(model);
             if (!TryRemoveComponents(model))
             {
@@ -54,14 +58,17 @@ namespace DaftAppleGames.HoloDisplays
         }
 
         /// <summary>
-        /// Hides the invisible box that the game puts around the Sea Truck and its modules, which would show as a hologram
+        /// Hides meshes that are invisible or see-through in the game, which would show as solid parts of the hologram
         /// </summary>
-        private static void HideDepthClearer(GameObject model)
+        private static void HideEffectMeshes(GameObject model)
         {
-            Transform depthClearer = model.transform.Find(DepthClearerName);
-            if (depthClearer)
+            foreach (Renderer renderer in model.GetComponentsInChildren<Renderer>(true))
             {
-                depthClearer.gameObject.SetActive(false);
+                string rendererName = renderer.name;
+                if (rendererName.StartsWith(EffectNamePrefix, StringComparison.Ordinal) || EffectNames.Contains(rendererName))
+                {
+                    renderer.enabled = false;
+                }
             }
         }
 
