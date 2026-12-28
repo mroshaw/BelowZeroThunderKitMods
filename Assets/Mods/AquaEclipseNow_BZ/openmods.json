@@ -25,7 +25,7 @@
   ],
 
   "faq": [
-    { "question": "How do I install?", "answer": "Use the OpenMods Manager or extract the zip into your game folder." }
+    { "question": "How do I install?", "answer": "Use the OpenMods Manager or extract the zip into the BepInEx folder in your game folder." }
   ],
 
   "dependencies": {
@@ -33,13 +33,5 @@
       { "modId": 30, "release": "1.0.0-pre.50" },
       { "modId": 31, "release": "5.4.23.5" }
     ]
-  },
-
-  "install": {
-    "path": "BepInEx/plugins",
-    "custom-path": {
-      "src/plugin.dll": "BepInEx/plugins/",
-      "config/":       "BepInEx/config/"
-    }
   }
 }

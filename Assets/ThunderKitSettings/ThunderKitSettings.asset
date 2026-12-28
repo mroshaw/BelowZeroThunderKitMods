@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f9057f7f601990a4883b2cb295c4f43e, type: 3}
   m_Name: ThunderKitSettings
   m_EditorClassIdentifier: 
-  FirstLoad: 1
+  FirstLoad: 0
   ShowOnStartup: 1
   GameExecutable: SubnauticaZero.exe
   GamePath: E:\Games\Steam\steamapps\common\SubnauticaZero
@@ -28,7 +28,7 @@ MonoBehaviour:
   CacheSize: 0
   MarkdownOpenMode: 1
   SelectedPipeline: {fileID: 11400000, guid: baa304199acd2bb459c22d83e77ff9a1, type: 2}
-  SelectedManifest: {fileID: 11400000, guid: 42ffa0a8edefbbc41a1ac46eb9d80d44, type: 2}
+  SelectedManifest: {fileID: 11400000, guid: 827650783cd96444ab2cbbc2b233836b, type: 2}
   QuickAccessPipelines:
   - {fileID: 11400000, guid: a05485124c9bcc8499390566dff3c258, type: 2}
   - {fileID: 11400000, guid: baa304199acd2bb459c22d83e77ff9a1, type: 2}
@@ -40,6 +40,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 2902aab298b6abf48bd6fddb3e14f092, type: 2}
   - {fileID: 11400000, guid: cd4f87d00905059449c19d50b129df10, type: 2}
   - {fileID: 11400000, guid: 4a8c87bb1d52fad48a5bce85fe2ece58, type: 2}
+  - {fileID: 11400000, guid: 827650783cd96444ab2cbbc2b233836b, type: 2}
   - {fileID: 11400000, guid: 87fefca873535b841bb06e2482f7d0a4, type: 2}
   - {fileID: 11400000, guid: 7df9d204f07547b44bfc68609f911564, type: 2}
   - {fileID: 11400000, guid: 0b1140e9772cef749a158373c6da463f, type: 2}

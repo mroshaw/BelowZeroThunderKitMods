@@ -134,7 +134,7 @@ namespace DaftAppleGames.SubnauticaPets.Pets
 
                     MaterialUtils.ApplySNShaders(newModel);
                     PrefabUtils.AddBasicComponents(prefab, customPrefab.Info.ClassID, customPrefab.Info.TechType,
-                        LargeWorldEntity.CellLevel.VeryFar);
+                        LargeWorldEntity.CellLevel.Near);
                     PrefabUtils.AddResourceTracker(prefab, TechType.None);
                     PetPrefabConfigUtils.SetMeshRenderersColor(newModel, "Ends", color);
                     PetPrefabConfigUtils.ConfigureRotateModel(newModel, "DNA");
@@ -148,7 +148,7 @@ namespace DaftAppleGames.SubnauticaPets.Pets
                 classId = customPrefab.Info.ClassID,
                 techType = customPrefab.Info.TechType,
                 localScale = Vector3.one,
-                cellLevel = LargeWorldEntity.CellLevel.VeryFar,
+                cellLevel = LargeWorldEntity.CellLevel.Near,
                 slotType = EntitySlot.Type.Small
             };
 
@@ -339,18 +339,18 @@ namespace DaftAppleGames.SubnauticaPets.Pets
             {
                 Info = RegisterDnaPrefab(ClassId, TextureAssetName, Color.grey, dnaModelPrefab,
                     NestDistribution.All,
-                    Spawn(BiomeType.TwistyBridges_Shallow_Ground, 0.08f),
-                    Spawn(BiomeType.TwistyBridges_Ground, 0.08f),
-                    Spawn(BiomeType.ArcticKelp_Grass, 0.12f),
-                    Spawn(BiomeType.ArcticKelp_Rock, 0.12f),
-                    Spawn(BiomeType.SparseArctic_Ground, 0.12f),
-                    Spawn(BiomeType.EastArctic_Ground, 0.12f),
-                    Spawn(BiomeType.WestArctic_Ground, 0.12f),
-                    Spawn(BiomeType.GlacialBay, 0.08f),
-                    Spawn(BiomeType.GlacialBasin_Generic, 0.08f),
-                    Spawn(BiomeType.GlacialBasin_BikeCrashSite, 0.08f),
-                    Spawn(BiomeType.LilyPads_ShipWreck_Ground, 0.08f),
-                    Spawn(BiomeType.LilyPads_ShipWreck_Grass, 0.08f));
+                    Spawn(BiomeType.TwistyBridges_Shallow_Ground, 0.04f),
+                    Spawn(BiomeType.TwistyBridges_Ground, 0.04f),
+                    Spawn(BiomeType.ArcticKelp_Grass, 0.06f),
+                    Spawn(BiomeType.ArcticKelp_Rock, 0.06f),
+                    Spawn(BiomeType.SparseArctic_Ground, 0.06f),
+                    Spawn(BiomeType.EastArctic_Ground, 0.06f),
+                    Spawn(BiomeType.WestArctic_Ground, 0.06f),
+                    Spawn(BiomeType.GlacialBay, 0.04f),
+                    Spawn(BiomeType.GlacialBasin_Generic, 0.04f),
+                    Spawn(BiomeType.GlacialBasin_BikeCrashSite, 0.04f),
+                    Spawn(BiomeType.LilyPads_ShipWreck_Ground, 0.04f),
+                    Spawn(BiomeType.LilyPads_ShipWreck_Grass, 0.04f));
             }
         }
 
@@ -364,20 +364,20 @@ namespace DaftAppleGames.SubnauticaPets.Pets
             {
                 Info = RegisterDnaPrefab(ClassId, TextureAssetName, Color.magenta, dnaModelPrefab,
                     NestDistribution.All,
-                    Spawn(BiomeType.TwistyBridges_Shallow_Ground, 0.12f),
-                    Spawn(BiomeType.TwistyBridges_Shallow_Coral, 0.12f),
-                    Spawn(BiomeType.TwistyBridges_Ground, 0.10f),
-                    Spawn(BiomeType.ArcticKelp_Grass, 0.10f),
-                    Spawn(BiomeType.ArcticKelp_Rock, 0.10f),
-                    Spawn(BiomeType.SparseArctic_Ground, 0.10f),
-                    Spawn(BiomeType.EastArctic_Ground, 0.10f),
-                    Spawn(BiomeType.WestArctic_Ground, 0.10f),
-                    Spawn(BiomeType.GlacialBay, 0.08f),
-                    Spawn(BiomeType.GlacialBasin_Generic, 0.10f),
-                    Spawn(BiomeType.GlacialBasin_BikeCrashSite, 0.08f),
-                    Spawn(BiomeType.GlacialBasin_SpyPenguin, 0.10f),
-                    Spawn(BiomeType.LilyPads_ShipWreck_Ground, 0.06f),
-                    Spawn(BiomeType.LilyPads_ShipWreck_Grass, 0.06f));
+                    Spawn(BiomeType.TwistyBridges_Shallow_Ground, 0.06f),
+                    Spawn(BiomeType.TwistyBridges_Shallow_Coral, 0.06f),
+                    Spawn(BiomeType.TwistyBridges_Ground, 0.05f),
+                    Spawn(BiomeType.ArcticKelp_Grass, 0.05f),
+                    Spawn(BiomeType.ArcticKelp_Rock, 0.05f),
+                    Spawn(BiomeType.SparseArctic_Ground, 0.05f),
+                    Spawn(BiomeType.EastArctic_Ground, 0.05f),
+                    Spawn(BiomeType.WestArctic_Ground, 0.05f),
+                    Spawn(BiomeType.GlacialBay, 0.04f),
+                    Spawn(BiomeType.GlacialBasin_Generic, 0.05f),
+                    Spawn(BiomeType.GlacialBasin_BikeCrashSite, 0.04f),
+                    Spawn(BiomeType.GlacialBasin_SpyPenguin, 0.05f),
+                    Spawn(BiomeType.LilyPads_ShipWreck_Ground, 0.03f),
+                    Spawn(BiomeType.LilyPads_ShipWreck_Grass, 0.03f));
             }
         }
 
@@ -391,16 +391,16 @@ namespace DaftAppleGames.SubnauticaPets.Pets
             {
                 Info = RegisterDnaPrefab(ClassId, TextureAssetName, Color.white, dnaModelPrefab,
                     NestDistribution.ArcticKelp,
-                    Spawn(BiomeType.EastArctic_Ground, 0.06f),
-                    Spawn(BiomeType.WestArctic_Ground, 0.06f),
-                    Spawn(BiomeType.GlacialBay, 0.10f),
-                    Spawn(BiomeType.GlacialBasin_Generic, 0.12f),
-                    Spawn(BiomeType.GlacialBasin_BikeCrashSite, 0.12f),
-                    Spawn(BiomeType.GlacialBasin_SpyPenguin, 0.12f),
-                    Spawn(BiomeType.ArcticSpires_Generic, 0.12f),
-                    Spawn(BiomeType.ArcticSpires_Cave, 0.12f),
-                    Spawn(BiomeType.LilyPads_ShipWreck_Ground, 0.08f),
-                    Spawn(BiomeType.LilyPads_ShipWreck_Grass, 0.08f));
+                    Spawn(BiomeType.EastArctic_Ground, 0.03f),
+                    Spawn(BiomeType.WestArctic_Ground, 0.03f),
+                    Spawn(BiomeType.GlacialBay, 0.05f),
+                    Spawn(BiomeType.GlacialBasin_Generic, 0.06f),
+                    Spawn(BiomeType.GlacialBasin_BikeCrashSite, 0.06f),
+                    Spawn(BiomeType.GlacialBasin_SpyPenguin, 0.06f),
+                    Spawn(BiomeType.ArcticSpires_Generic, 0.06f),
+                    Spawn(BiomeType.ArcticSpires_Cave, 0.06f),
+                    Spawn(BiomeType.LilyPads_ShipWreck_Ground, 0.04f),
+                    Spawn(BiomeType.LilyPads_ShipWreck_Grass, 0.04f));
             }
         }
 
@@ -414,23 +414,23 @@ namespace DaftAppleGames.SubnauticaPets.Pets
             {
                 Info = RegisterDnaPrefab(ClassId, TextureAssetName, Color.blue, dnaModelPrefab,
                     NestDistribution.LilyPads,
-                    Spawn(BiomeType.WestArctic_Ground, 0.12f),
-                    Spawn(BiomeType.ArcticSpires_Generic, 0.12f),
-                    Spawn(BiomeType.ArcticSpires_Cave, 0.12f),
-                    Spawn(BiomeType.PurpleVents_Crevice_Ground, 0.06f),
-                    Spawn(BiomeType.LilyPads_Crevice_Ground, 0.08f),
-                    Spawn(BiomeType.LilyPads_Deep_Grass, 0.08f),
-                    Spawn(BiomeType.LilyPads_Deep_Ground, 0.08f),
-                    Spawn(BiomeType.TreeSpires_BigFissure_Ground, 0.06f),
-                    Spawn(BiomeType.TreeSpires_BigTree_Ground, 0.06f),
-                    Spawn(BiomeType.CrystalCave_Castle_Ground, 0.05f),
-                    Spawn(BiomeType.CrystalCave_Ground, 0.05f),
-                    Spawn(BiomeType.CrystalCave_Inner_Ground, 0.05f),
-                    Spawn(BiomeType.LilyPads_ShipWreck_Ground, 0.08f),
-                    Spawn(BiomeType.LilyPads_ShipWreck_Grass, 0.08f),
-                    Spawn(BiomeType.PurpleVents_ShipWreck_Ground, 0.08f),
-                    Spawn(BiomeType.MiningSite_Ground, 0.06f),
-                    Spawn(BiomeType.MargArea_BaseGround, 0.06f));
+                    Spawn(BiomeType.WestArctic_Ground, 0.06f),
+                    Spawn(BiomeType.ArcticSpires_Generic, 0.06f),
+                    Spawn(BiomeType.ArcticSpires_Cave, 0.06f),
+                    Spawn(BiomeType.PurpleVents_Crevice_Ground, 0.03f),
+                    Spawn(BiomeType.LilyPads_Crevice_Ground, 0.04f),
+                    Spawn(BiomeType.LilyPads_Deep_Grass, 0.04f),
+                    Spawn(BiomeType.LilyPads_Deep_Ground, 0.04f),
+                    Spawn(BiomeType.TreeSpires_BigFissure_Ground, 0.03f),
+                    Spawn(BiomeType.TreeSpires_BigTree_Ground, 0.03f),
+                    Spawn(BiomeType.CrystalCave_Castle_Ground, 0.03f),
+                    Spawn(BiomeType.CrystalCave_Ground, 0.03f),
+                    Spawn(BiomeType.CrystalCave_Inner_Ground, 0.03f),
+                    Spawn(BiomeType.LilyPads_ShipWreck_Ground, 0.04f),
+                    Spawn(BiomeType.LilyPads_ShipWreck_Grass, 0.04f),
+                    Spawn(BiomeType.PurpleVents_ShipWreck_Ground, 0.04f),
+                    Spawn(BiomeType.MiningSite_Ground, 0.03f),
+                    Spawn(BiomeType.MargArea_BaseGround, 0.03f));
             }
         }
 
@@ -444,21 +444,21 @@ namespace DaftAppleGames.SubnauticaPets.Pets
             {
                 Info = RegisterDnaPrefab(ClassId, TextureAssetName, Color.yellow, dnaModelPrefab,
                     NestDistribution.LilyPads,
-                    Spawn(BiomeType.LilyPads_Crevice_Ground, 0.10f),
-                    Spawn(BiomeType.LilyPads_Deep_Grass, 0.12f),
-                    Spawn(BiomeType.LilyPads_Deep_Ground, 0.12f),
-                    Spawn(BiomeType.LilyPads_Islands_Cave_Ground, 0.12f),
-                    Spawn(BiomeType.TreeSpires_BigFissure_Ground, 0.06f),
-                    Spawn(BiomeType.CrystalCave_Castle_Ground, 0.06f),
-                    Spawn(BiomeType.CrystalCave_Ground, 0.06f),
-                    Spawn(BiomeType.CrystalCave_Inner_Ground, 0.06f),
-                    Spawn(BiomeType.FabricatorCavern_Ground, 0.05f),
-                    Spawn(BiomeType.FabricatorCavern_Grass, 0.05f),
-                    Spawn(BiomeType.LilyPads_ShipWreck_Ground, 0.08f),
-                    Spawn(BiomeType.LilyPads_ShipWreck_Grass, 0.08f),
-                    Spawn(BiomeType.PurpleVents_ShipWreck_Ground, 0.08f),
-                    Spawn(BiomeType.MiningSite_Ground, 0.06f),
-                    Spawn(BiomeType.MargArea_BaseGround, 0.06f));
+                    Spawn(BiomeType.LilyPads_Crevice_Ground, 0.05f),
+                    Spawn(BiomeType.LilyPads_Deep_Grass, 0.06f),
+                    Spawn(BiomeType.LilyPads_Deep_Ground, 0.06f),
+                    Spawn(BiomeType.LilyPads_Islands_Cave_Ground, 0.06f),
+                    Spawn(BiomeType.TreeSpires_BigFissure_Ground, 0.03f),
+                    Spawn(BiomeType.CrystalCave_Castle_Ground, 0.03f),
+                    Spawn(BiomeType.CrystalCave_Ground, 0.03f),
+                    Spawn(BiomeType.CrystalCave_Inner_Ground, 0.03f),
+                    Spawn(BiomeType.FabricatorCavern_Ground, 0.03f),
+                    Spawn(BiomeType.FabricatorCavern_Grass, 0.03f),
+                    Spawn(BiomeType.LilyPads_ShipWreck_Ground, 0.04f),
+                    Spawn(BiomeType.LilyPads_ShipWreck_Grass, 0.04f),
+                    Spawn(BiomeType.PurpleVents_ShipWreck_Ground, 0.04f),
+                    Spawn(BiomeType.MiningSite_Ground, 0.03f),
+                    Spawn(BiomeType.MargArea_BaseGround, 0.03f));
             }
         }
 
@@ -472,29 +472,29 @@ namespace DaftAppleGames.SubnauticaPets.Pets
             {
                 Info = RegisterDnaPrefab(ClassId, TextureAssetName, Color.blue, dnaModelPrefab,
                     NestDistribution.All,
-                    Spawn(BiomeType.ArcticKelp_Grass, 0.12f),
-                    Spawn(BiomeType.ArcticKelp_Rock, 0.12f),
-                    Spawn(BiomeType.SparseArctic_Ground, 0.10f),
-                    Spawn(BiomeType.EastArctic_Ground, 0.12f),
-                    Spawn(BiomeType.WestArctic_Ground, 0.12f),
-                    Spawn(BiomeType.PurpleVents_Ground, 0.06f),
-                    Spawn(BiomeType.PurpleVents_Crevice_Ground, 0.06f),
-                    Spawn(BiomeType.ThermalSpires_Ground, 0.06f),
-                    Spawn(BiomeType.ThermalSpires_Cave_Ground, 0.06f),
-                    Spawn(BiomeType.LilyPads_Crevice_Ground, 0.06f),
-                    Spawn(BiomeType.LilyPads_Deep_Grass, 0.06f),
-                    Spawn(BiomeType.LilyPads_Deep_Ground, 0.06f),
-                    Spawn(BiomeType.LilyPads_Islands_Cave_Ground, 0.06f),
-                    Spawn(BiomeType.TreeSpires_BigFissure_Ground, 0.06f),
-                    Spawn(BiomeType.TreeSpires_BigTree_Ground, 0.06f),
-                    Spawn(BiomeType.CrystalCave_Castle_Ground, 0.04f),
-                    Spawn(BiomeType.CrystalCave_Ground, 0.04f),
-                    Spawn(BiomeType.CrystalCave_Inner_Ground, 0.04f),
-                    Spawn(BiomeType.LilyPads_ShipWreck_Ground, 0.08f),
-                    Spawn(BiomeType.LilyPads_ShipWreck_Grass, 0.08f),
-                    Spawn(BiomeType.PurpleVents_ShipWreck_Ground, 0.08f),
-                    Spawn(BiomeType.MiningSite_Ground, 0.06f),
-                    Spawn(BiomeType.MargArea_BaseGround, 0.06f));
+                    Spawn(BiomeType.ArcticKelp_Grass, 0.06f),
+                    Spawn(BiomeType.ArcticKelp_Rock, 0.06f),
+                    Spawn(BiomeType.SparseArctic_Ground, 0.05f),
+                    Spawn(BiomeType.EastArctic_Ground, 0.06f),
+                    Spawn(BiomeType.WestArctic_Ground, 0.06f),
+                    Spawn(BiomeType.PurpleVents_Ground, 0.03f),
+                    Spawn(BiomeType.PurpleVents_Crevice_Ground, 0.03f),
+                    Spawn(BiomeType.ThermalSpires_Ground, 0.03f),
+                    Spawn(BiomeType.ThermalSpires_Cave_Ground, 0.03f),
+                    Spawn(BiomeType.LilyPads_Crevice_Ground, 0.03f),
+                    Spawn(BiomeType.LilyPads_Deep_Grass, 0.03f),
+                    Spawn(BiomeType.LilyPads_Deep_Ground, 0.03f),
+                    Spawn(BiomeType.LilyPads_Islands_Cave_Ground, 0.03f),
+                    Spawn(BiomeType.TreeSpires_BigFissure_Ground, 0.03f),
+                    Spawn(BiomeType.TreeSpires_BigTree_Ground, 0.03f),
+                    Spawn(BiomeType.CrystalCave_Castle_Ground, 0.02f),
+                    Spawn(BiomeType.CrystalCave_Ground, 0.02f),
+                    Spawn(BiomeType.CrystalCave_Inner_Ground, 0.02f),
+                    Spawn(BiomeType.LilyPads_ShipWreck_Ground, 0.04f),
+                    Spawn(BiomeType.LilyPads_ShipWreck_Grass, 0.04f),
+                    Spawn(BiomeType.PurpleVents_ShipWreck_Ground, 0.04f),
+                    Spawn(BiomeType.MiningSite_Ground, 0.03f),
+                    Spawn(BiomeType.MargArea_BaseGround, 0.03f));
             }
         }
         
@@ -508,16 +508,16 @@ namespace DaftAppleGames.SubnauticaPets.Pets
             {
                 Info = RegisterDnaPrefab(ClassId, TextureAssetName, Color.red, dnaModelPrefab,
                     NestDistribution.None,
-                    Spawn(BiomeType.PurpleVents_Ground, 0.06f),
-                    Spawn(BiomeType.PurpleVents_Crevice_Ground, 0.06f),
-                    Spawn(BiomeType.ThermalSpires_Ground, 0.06f),
-                    Spawn(BiomeType.ThermalSpires_Cave_Ground, 0.06f),
-                    Spawn(BiomeType.MiningSite_Ground, 0.06f),
-                    Spawn(BiomeType.TreeSpires_BigFissure_Ground, 0.05f),
-                    Spawn(BiomeType.TreeSpires_BigTree_Ground, 0.05f),
-                    Spawn(BiomeType.CrystalCave_Castle_Ground, 0.04f),
-                    Spawn(BiomeType.CrystalCave_Ground, 0.04f),
-                    Spawn(BiomeType.CrystalCave_Inner_Ground, 0.04f));
+                    Spawn(BiomeType.PurpleVents_Ground, 0.03f),
+                    Spawn(BiomeType.PurpleVents_Crevice_Ground, 0.03f),
+                    Spawn(BiomeType.ThermalSpires_Ground, 0.03f),
+                    Spawn(BiomeType.ThermalSpires_Cave_Ground, 0.03f),
+                    Spawn(BiomeType.MiningSite_Ground, 0.03f),
+                    Spawn(BiomeType.TreeSpires_BigFissure_Ground, 0.03f),
+                    Spawn(BiomeType.TreeSpires_BigTree_Ground, 0.03f),
+                    Spawn(BiomeType.CrystalCave_Castle_Ground, 0.02f),
+                    Spawn(BiomeType.CrystalCave_Ground, 0.02f),
+                    Spawn(BiomeType.CrystalCave_Inner_Ground, 0.02f));
             }
         }
     }

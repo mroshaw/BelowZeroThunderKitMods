@@ -24,13 +24,17 @@ MonoBehaviour:
       major: 1
       minor: 0
       patch: 1
+    changeLogForNextPublish: 
     publishingSites: -1
     nexusMods:
       fileGroupId: 1461580
       gameScopedModId: 601
       gameDomain: subnauticabelowzero
       displayName: AquaEclipseNow_BZ
-      description: Main mod file
+      shortDescription: Adds an "eclipse now" command that accelerates game time
+        to the next solar eclipse.
+      descriptionFile: {fileID: 4900000, guid: 0a4785f64a484fd4cb2df068d01cef4b, type: 3}
+      fileDescription: Main mod file
       fileCategory: main
       archiveExistingVersion: 1
       updateModVersion: 1
@@ -49,19 +53,24 @@ MonoBehaviour:
     manifest: {fileID: 11400000, guid: 2902aab298b6abf48bd6fddb3e14f092, type: 2}
     version:
       major: 1
-      minor: 0
-      patch: 5
+      minor: 1
+      patch: 0
     currentPublishedVersion:
       major: 1
-      minor: 0
-      patch: 5
+      minor: 1
+      patch: 0
+    changeLogForNextPublish: 
     publishingSites: -1
     nexusMods:
       fileGroupId: 7895328
       gameScopedModId: 752
       gameDomain: subnauticabelowzero
       displayName: AutoLockerLabels_BZ
-      description: Main mod file
+      shortDescription: Adds editable labels to freestanding lockers and adds a toggleable
+        "auto" mode that automatically sets the labels on both freestanding and small
+        lockers, based on their contents.
+      descriptionFile: {fileID: 4900000, guid: 15ad1e9124f6b394983eab3c6d57054a, type: 3}
+      fileDescription: Main mod file
       fileCategory: main
       archiveExistingVersion: 1
       updateModVersion: 1
@@ -86,13 +95,19 @@ MonoBehaviour:
       major: 2
       minor: 1
       patch: 1
-    publishingSites: 2
+    changeLogForNextPublish: 
+    publishingSites: -1
     nexusMods:
       fileGroupId: 1005124
       gameScopedModId: 202
       gameDomain: subnauticabelowzero
       displayName: BoosterTankSpeedMod_BZ
-      description: Main mod file
+      shortDescription: Allows you to configure a speed modifier to increase the
+        top speed of the Booster Tank. To keep the mod from being OP, you can also
+        mod the oxygen consumption so that there is a penalty for increasing the
+        speed.
+      descriptionFile: {fileID: 4900000, guid: 78379d564173e02498cf9850514c4345, type: 3}
+      fileDescription: Main mod file
       fileCategory: main
       archiveExistingVersion: 1
       updateModVersion: 1
@@ -111,19 +126,22 @@ MonoBehaviour:
     manifest: {fileID: 11400000, guid: 87fefca873535b841bb06e2482f7d0a4, type: 2}
     version:
       major: 1
-      minor: 6
-      patch: 3
+      minor: 7
+      patch: 0
     currentPublishedVersion:
       major: 1
-      minor: 6
-      patch: 3
+      minor: 7
+      patch: 0
+    changeLogForNextPublish: 
     publishingSites: -1
     nexusMods:
       fileGroupId: 1459612
       gameScopedModId: 596
       gameDomain: subnauticabelowzero
       displayName: BiggerAquariums_BZ
-      description: Main mod file
+      shortDescription: Adds new buildable aquariums to the habitat builder.
+      descriptionFile: {fileID: 4900000, guid: f3415e71f8a145f4dadbb73694977ec3, type: 3}
+      fileDescription: Main mod file
       fileCategory: main
       archiveExistingVersion: 1
       updateModVersion: 1
@@ -148,13 +166,17 @@ MonoBehaviour:
       major: 2
       minor: 3
       patch: 1
+    changeLogForNextPublish: 
     publishingSites: -1
     nexusMods:
       fileGroupId: 950233
       gameScopedModId: 180
       gameDomain: subnauticabelowzero
       displayName: PrawnRepairAndCharge_BZ
-      description: Main mod file
+      shortDescription: Automatic recharge and repair of your Prawnsuit when docking
+        in a Moonpool or onto the Seatruck Docking Module.
+      descriptionFile: {fileID: 4900000, guid: cde6528690843a5478b3473305803470, type: 3}
+      fileDescription: Main mod file
       fileCategory: main
       archiveExistingVersion: 1
       updateModVersion: 1
@@ -179,13 +201,16 @@ MonoBehaviour:
       major: 0
       minor: 0
       patch: 0
+    changeLogForNextPublish: 
     publishingSites: -1
     nexusMods:
       fileGroupId: 
       gameScopedModId: 
       gameDomain: subnauticabelowzero
       displayName: 
-      description: Main mod file
+      shortDescription: 
+      descriptionFile: {fileID: 0}
+      fileDescription: Main mod file
       fileCategory: main
       archiveExistingVersion: 1
       updateModVersion: 1
@@ -210,13 +235,19 @@ MonoBehaviour:
       major: 3
       minor: 2
       patch: 2
-    publishingSites: 1
+    changeLogForNextPublish: 
+    publishingSites: -1
     nexusMods:
       fileGroupId: 1035610
       gameScopedModId: 217
       gameDomain: subnauticabelowzero
       displayName: SeatruckFishScoop_BZ
-      description: Main mod file
+      shortDescription: 'Adds a new craftable Sea Truck upgrade module to the workbench:
+        the "SeaTruck Fish Scoop"! When enabled, hitting small fish will automatically
+        add them to any attached aquarium modules, instead of killing them. Aquariums
+        can also be fully'
+      descriptionFile: {fileID: 4900000, guid: 38aafd1e20960324bb02a0b4863b4abc, type: 3}
+      fileDescription: Main mod file
       fileCategory: main
       archiveExistingVersion: 1
       updateModVersion: 1
@@ -241,13 +272,18 @@ MonoBehaviour:
       major: 1
       minor: 2
       patch: 1
+    changeLogForNextPublish: 
     publishingSites: -1
     nexusMods:
       fileGroupId: 1238917
       gameScopedModId: 381
       gameDomain: subnauticabelowzero
       displayName: SeaTruckDockRecall_BZ
-      description: Main mod file
+      shortDescription: "Lost your Seatruck? Can\u2019t be bothered swimming out
+        in the cold, dark ocean from the comfort of your base? Well, we\u2019re here
+        to help!"
+      descriptionFile: {fileID: 4900000, guid: d2b33c4ca0f6f53449e833573e12c248, type: 3}
+      fileDescription: Main mod file
       fileCategory: main
       archiveExistingVersion: 1
       updateModVersion: 1
@@ -272,13 +308,17 @@ MonoBehaviour:
       major: 2
       minor: 2
       patch: 2
+    changeLogForNextPublish: 
     publishingSites: -1
     nexusMods:
       fileGroupId: 948877
       gameScopedModId: 179
       gameDomain: subnauticabelowzero
       displayName: SeatruckSpeedMod_BZ
-      description: Main mod file
+      shortDescription: Allows you to configure a speed modifier to increase the
+        top speed of the Seatruck.
+      descriptionFile: {fileID: 4900000, guid: ae77ab2b0a0baa2419f1277ab0f9643d, type: 3}
+      fileDescription: Main mod file
       fileCategory: main
       archiveExistingVersion: 1
       updateModVersion: 1
@@ -303,13 +343,17 @@ MonoBehaviour:
       major: 1
       minor: 2
       patch: 2
+    changeLogForNextPublish: 
     publishingSites: -1
     nexusMods:
       fileGroupId: 1462246
       gameScopedModId: 603
       gameDomain: subnauticabelowzero
       displayName: StartupCommands_BZ
-      description: Main mod file
+      shortDescription: Allows you to configure a list of console commands that are
+        executed every time the game is started or a game is loaded.
+      descriptionFile: {fileID: 4900000, guid: e85a806fb75209c418fbe5a44b22a86f, type: 3}
+      fileDescription: Main mod file
       fileCategory: main
       archiveExistingVersion: 1
       updateModVersion: 1
@@ -328,19 +372,24 @@ MonoBehaviour:
     manifest: {fileID: 11400000, guid: 1046126c490d7384799f2de26323218c, type: 2}
     version:
       major: 2
-      minor: 13
-      patch: 3
+      minor: 14
+      patch: 0
     currentPublishedVersion:
       major: 2
-      minor: 13
-      patch: 3
+      minor: 14
+      patch: 0
+    changeLogForNextPublish: 
     publishingSites: -1
     nexusMods:
       fileGroupId: 1058311
       gameScopedModId: 228
       gameDomain: subnauticabelowzero
       displayName: SubnauticaPets_BZ
-      description: Main mod file
+      shortDescription: 'A failed experiment to tame and weaponise the creatures
+        of 4546B presents an opportunity: to use the tech for good, and bring companionship
+        and hope in your struggle to survive!'
+      descriptionFile: {fileID: 4900000, guid: 4e0110689d5602844ab666ef04ac4aa3, type: 3}
+      fileDescription: Main mod file
       fileCategory: main
       archiveExistingVersion: 1
       updateModVersion: 1
@@ -365,13 +414,17 @@ MonoBehaviour:
       major: 2
       minor: 1
       patch: 0
+    changeLogForNextPublish: 
     publishingSites: -1
     nexusMods:
       fileGroupId: 7964424
       gameScopedModId: 758
       gameDomain: subnauticabelowzero
       displayName: VehicleEnhancements_BZ
-      description: Main mod file
+      shortDescription: Adds loads of great new features to the base game vehicles
+        in Below Zero!
+      descriptionFile: {fileID: 4900000, guid: 389f8b99810b50b43b05ed93deab04f0, type: 3}
+      fileDescription: Main mod file
       fileCategory: main
       archiveExistingVersion: 1
       updateModVersion: 1
@@ -396,13 +449,54 @@ MonoBehaviour:
       major: 1
       minor: 0
       patch: 0
+    changeLogForNextPublish: 
     publishingSites: -1
     nexusMods:
       fileGroupId: 11622181505274
       gameScopedModId: 775
       gameDomain: subnauticabelowzero
       displayName: TameCreatures_BZ
-      description: Main mod file
+      shortDescription: Tired of being harassed by pesky Squid Sharks? Cryptosuchus
+        driving you crazy? Too scared to face a Leviathan? Then this is the mod for
+        you!
+      descriptionFile: {fileID: 4900000, guid: af87910429c690d48b798512aba05e62, type: 3}
+      fileDescription: Main mod file
+      fileCategory: main
+      archiveExistingVersion: 1
+      updateModVersion: 1
+      primaryModManagerDownload: 1
+      allowModManagerDownload: 1
+      showRequirementsPopup: 1
+    gitHub:
+      tagNameTemplate: '{archiveName}-v{version}'
+      releaseTitleTemplate: '{displayName} v{version}'
+      targetCommitish: 
+      draft: 0
+      prerelease: 0
+      generateReleaseNotes: 0
+  - name: Holo Displays BZ
+    pluginScript: {fileID: 11500000, guid: 7bd867ddebe33774faee31a938bb8cc6, type: 3}
+    manifest: {fileID: 11400000, guid: 827650783cd96444ab2cbbc2b233836b, type: 2}
+    version:
+      major: 1
+      minor: 0
+      patch: 0
+    currentPublishedVersion:
+      major: 0
+      minor: 0
+      patch: 0
+    changeLogForNextPublish: 
+    publishingSites: -1
+    nexusMods:
+      fileGroupId: 
+      gameScopedModId: 807
+      gameDomain: subnauticabelowzero
+      displayName: HoloDisplays_BZ
+      shortDescription: Adds a "Holo Display" constructible to the habitat builder.
+        Project holographic images of discovered creatures and vehicles anywhere
+        in your base!
+      descriptionFile: {fileID: 4900000, guid: 3c197068a3c19284d86a5520587c2e58, type: 3}
+      fileDescription: Main mod file
       fileCategory: main
       archiveExistingVersion: 1
       updateModVersion: 1
