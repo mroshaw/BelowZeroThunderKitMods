@@ -1,0 +1,14 @@
+{
+  "HoloDisplay": "Projecteur holographique",
+  "Tooltip_HoloDisplay": "Projette l'hologramme rotatif d'un objet de votre banque de données.",
+  "HoloDisplay_NoObjects": "Aucun objet découvert",
+  "HoloDisplay_AlienArtefacts": "Artefacts aliens",
+  "HoloDisplay_PreviousCategory": "Préc.",
+  "HoloDisplay_NextCategory": "Suiv.",
+  "HoloDisplay_PreviousObject": "Précédent",
+  "HoloDisplay_NextObject": "Suivant",
+  "HoloDisplay_RotateLeft": "Pivoter à gauche",
+  "HoloDisplay_RotateRight": "Pivoter à droite",
+  "HoloDisplay_ScaleDown": "Réduire",
+  "HoloDisplay_ScaleUp": "Agrandir"
+}

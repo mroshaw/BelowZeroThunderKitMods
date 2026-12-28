@@ -1,0 +1,34 @@
+{
+  "$schema": "https://openmods.net/manifest.schema.json",
+  "schemaVersion": 2,
+
+  "slug": "holo-displays-bz",
+  "name": "Holo Displays BZ",
+  "description" : "Adds a holographic projector constructible to your base.",
+  "supportedGameId": "subnautica-below-zero",
+
+  "releaseAssets": ["HoloDisplays_BZ*.zip"],
+  "primaryAsset": "HoloDisplays_BZ*.zip",
+
+  "readme": "README.md",
+
+  "thumbnail": "thumbnail.png",
+  
+  "links": [
+    { "label": "Discord", "icon": "chat", "url": "https://discord.gg/BJtGSdnRm" },
+    { "label": "Website", "url": "https://github.com/mroshaw/BelowZeroThunderKitMods" }
+  ],
+
+  "media": [],
+
+  "faq": [
+    { "question": "How do I install?", "answer": "Use the OpenMods Manager or extract the zip into the BepInEx folder in your game folder." }
+  ],
+
+  "dependencies": {
+    "1.0.0": [
+      { "modId": 30, "release": "1.0.0-pre.50" },
+      { "modId": 31, "release": "5.4.23.5" }
+    ]
+  }
+}

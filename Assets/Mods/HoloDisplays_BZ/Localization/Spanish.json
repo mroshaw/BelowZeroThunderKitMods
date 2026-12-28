@@ -1,0 +1,14 @@
+{
+  "HoloDisplay": "Proyector holográfico",
+  "Tooltip_HoloDisplay": "Proyecta un holograma giratorio de un objeto de tu base de datos.",
+  "HoloDisplay_NoObjects": "Ningún objeto descubierto",
+  "HoloDisplay_AlienArtefacts": "Artefactos alienígenas",
+  "HoloDisplay_PreviousCategory": "Anterior",
+  "HoloDisplay_NextCategory": "Siguiente",
+  "HoloDisplay_PreviousObject": "Anterior",
+  "HoloDisplay_NextObject": "Siguiente",
+  "HoloDisplay_RotateLeft": "Girar a la izquierda",
+  "HoloDisplay_RotateRight": "Girar a la derecha",
+  "HoloDisplay_ScaleDown": "Reducir",
+  "HoloDisplay_ScaleUp": "Ampliar"
+}

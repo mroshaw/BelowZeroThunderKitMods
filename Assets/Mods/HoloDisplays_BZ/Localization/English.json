@@ -1,0 +1,14 @@
+{
+  "HoloDisplay": "Holo Display",
+  "Tooltip_HoloDisplay": "Projects a rotating hologram of an object in your databank.",
+  "HoloDisplay_NoObjects": "No objects discovered",
+  "HoloDisplay_AlienArtefacts": "Alien Artefacts",
+  "HoloDisplay_PreviousCategory": "Prev",
+  "HoloDisplay_NextCategory": "Next",
+  "HoloDisplay_PreviousObject": "Previous",
+  "HoloDisplay_NextObject": "Next",
+  "HoloDisplay_RotateLeft": "Rotate Left",
+  "HoloDisplay_RotateRight": "Rotate Right",
+  "HoloDisplay_ScaleDown": "Scale Down",
+  "HoloDisplay_ScaleUp": "Scale Up"
+}

@@ -1,0 +1,14 @@
+{
+  "HoloDisplay": "Holo-Display",
+  "Tooltip_HoloDisplay": "Projiziert ein rotierendes Hologramm eines Objekts aus deiner Datenbank.",
+  "HoloDisplay_NoObjects": "Keine Objekte entdeckt",
+  "HoloDisplay_AlienArtefacts": "Alien-Artefakte",
+  "HoloDisplay_PreviousCategory": "Zurück",
+  "HoloDisplay_NextCategory": "Weiter",
+  "HoloDisplay_PreviousObject": "Zurück",
+  "HoloDisplay_NextObject": "Weiter",
+  "HoloDisplay_RotateLeft": "Links drehen",
+  "HoloDisplay_RotateRight": "Rechts drehen",
+  "HoloDisplay_ScaleDown": "Kleiner",
+  "HoloDisplay_ScaleUp": "Größer"
+}
