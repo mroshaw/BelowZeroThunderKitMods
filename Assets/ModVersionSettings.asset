@@ -485,7 +485,7 @@ MonoBehaviour:
       major: 0
       minor: 0
       patch: 0
-    changeLogForNextPublish: 
+    changeLogForNextPublish: Initial version
     publishingSites: -1
     nexusMods:
       fileGroupId: 

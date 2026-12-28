@@ -14,6 +14,7 @@ namespace DaftAppleGames.HoloDisplays
         private const string PowerPath = "Tech/Power";
         private const string HabitatsPath = "Tech/Habitats";
         private const string AlienDataPath = "Research/Precursor";
+        private const string SamPath = "DownloadedData/Sam";
         private const string AlienArtefactsNameKey = "HoloDisplay_AlienArtefacts";
 
         private readonly List<HologramEntry> entries = new List<HologramEntry>();
@@ -192,6 +193,12 @@ namespace DaftAppleGames.HoloDisplays
             Dictionary<string, TechType> scannerTechTypes, out HologramEntry entry)
         {
             entry = null;
+
+            // Sam's items are left out, because they don't make good holograms
+            if (string.Equals(entryData.path, SamPath, StringComparison.OrdinalIgnoreCase))
+            {
+                return false;
+            }
 
             // Some objects can't be scanned, but their entry has the same name as their TechType
             if (!scannerTechTypes.TryGetValue(entryData.key, out TechType techType) &&
