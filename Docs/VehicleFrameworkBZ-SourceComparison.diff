@@ -1,0 +1,2186 @@
+--- SN/Admin/ConsoleCommands.cs
++++ BZ/Admin/ConsoleCommands.cs
+@@ -11,17 +11,18 @@
+ 		internal static bool isUndockConsoleCommand = false; // hacky
+ 		public void Awake()
+         {
+-            DevConsole.RegisterConsoleCommand("vfhelp", OnConsoleCommand_vfhelp, false, false);
+-			DevConsole.RegisterConsoleCommand("givevfupgrades", OnConsoleCommand_givevfupgrades, false, false);
+-			DevConsole.RegisterConsoleCommand("givevfseamothupgrades", OnConsoleCommand_givevfseamothupgrades, false, false);
+-			DevConsole.RegisterConsoleCommand("givevfprawnupgrades", OnConsoleCommand_givevfprawnupgrades, false, false);
+-			DevConsole.RegisterConsoleCommand("givevfcyclopsupgrades", OnConsoleCommand_givevfcyclopsupgrades, false, false);
+-			DevConsole.RegisterConsoleCommand("logvfupgrades", OnConsoleCommand_logvfupgrades, false, false);
+-			DevConsole.RegisterConsoleCommand("logvfvehicles", OnConsoleCommand_logvfvehicles, false, false);
+-			DevConsole.RegisterConsoleCommand("logvfvoices", OnConsoleCommand_logvfvoices, false, false);
+-			DevConsole.RegisterConsoleCommand("vfspawncodes", OnConsoleCommand_vfspawncodes, false, false);
+-			DevConsole.RegisterConsoleCommand("undockclosest", OnConsoleCommand_undockclosest, false, false);
+-			DevConsole.RegisterConsoleCommand("vfdestroy", OnConsoleCommand_vfdestroy, false, false);
++            // BZ compatibility: the installed BZ assembly only exposes component-based registration; the exported DevConsole source is newer.
++            DevConsole.RegisterConsoleCommand(this, "vfhelp", false, false);
++			DevConsole.RegisterConsoleCommand(this, "givevfupgrades", false, false);
++			DevConsole.RegisterConsoleCommand(this, "givevfseamothupgrades", false, false);
++			DevConsole.RegisterConsoleCommand(this, "givevfprawnupgrades", false, false);
++			DevConsole.RegisterConsoleCommand(this, "givevfcyclopsupgrades", false, false);
++			DevConsole.RegisterConsoleCommand(this, "logvfupgrades", false, false);
++			DevConsole.RegisterConsoleCommand(this, "logvfvehicles", false, false);
++			DevConsole.RegisterConsoleCommand(this, "logvfvoices", false, false);
++			DevConsole.RegisterConsoleCommand(this, "vfspawncodes", false, false);
++			DevConsole.RegisterConsoleCommand(this, "undockclosest", false, false);
++			DevConsole.RegisterConsoleCommand(this, "vfdestroy", false, false);
+ 		}
+ 		public void OnConsoleCommand_vfhelp(NotificationCenter.Notification _)
+ 		{
+@@ -96,11 +97,12 @@
+ 		{
+             static void MaybeUndock(VehicleDockingBay dock)
+ 			{
+-				if (dock.dockedVehicle != null)
++				// BZ compatibility: BZ bays expose a Dockable instead of the SN dockedVehicle field.
++				if (dock.GetDockedObject() != null && dock.GetDockedObject().vehicle != null)
+ 				{
+-					Logger.PDANote($"{Language.main.Get("VFUndockHint1")} {dock.dockedVehicle.GetName()}");
++					Logger.PDANote($"{Language.main.Get("VFUndockHint1")} {dock.GetDockedObject().vehicle.GetName()}");
+ 					isUndockConsoleCommand = true;
+-					dock.dockedVehicle.Undock();
++					dock.GetDockedObject().vehicle.Undock();
+ 					isUndockConsoleCommand = false;
+ 				}
+ 				else
+--- SN/Admin/UpgradeRegistrar.cs
++++ BZ/Admin/UpgradeRegistrar.cs
+@@ -47,6 +47,9 @@
+         internal static List<Tuple<Vehicle, int, Coroutine>> toggledActions = new();
+         public static UpgradeTechTypes RegisterUpgrade(ModVehicleUpgrade upgrade, UpgradeCompat compat = default)
+         {
++            // Below Zero has no supported vanilla Seamoth or Cyclops upgrade targets.
++            compat.skipSeamoth = true;
++            compat.skipCyclops = true;
+             Logger.Log("Registering ModVehicleUpgrade " + upgrade.ClassId + " : " + upgrade.DisplayName);
+             bool result = ValidateModVehicleUpgrade(upgrade, compat);
+             if(result)
+@@ -113,7 +116,8 @@
+                 .WithTechType(upgrade.ClassId, upgrade.DisplayName, upgrade.Description, unlockAtStart: upgrade.UnlockAtStart)
+                 .WithIcon(upgrade.Icon);
+             Nautilus.Assets.CustomPrefab module_CustomPrefab = new(module_info);
+-            Nautilus.Assets.PrefabTemplates.PrefabTemplate moduleTemplate = new Nautilus.Assets.PrefabTemplates.CloneTemplate(module_info, TechType.SeamothElectricalDefense)
++            // BZ compatibility: BZ has no supported Seamoth module donor; clone the native Seatruck module shell.
++            Nautilus.Assets.PrefabTemplates.PrefabTemplate moduleTemplate = new Nautilus.Assets.PrefabTemplates.CloneTemplate(module_info, TechType.SeaTruckUpgradePerimeterDefense)
+             {
+                 ModifyPrefab = prefab => prefab.GetComponentsInChildren<Renderer>().ForEach(r => r.materials.ForEach(m => m.color = upgrade.Color))
+             };
+--- SN/Admin/VanillaUpgradeMaker.cs
++++ BZ/Admin/VanillaUpgradeMaker.cs
+@@ -10,7 +10,8 @@
+         internal static Nautilus.Assets.CustomPrefab CreateModuleVanilla(ModVehicleUpgrade upgrade, bool isPdaSetup, Nautilus.Assets.PrefabInfo info)
+         {
+             Nautilus.Assets.CustomPrefab prefab = new(info);
+-            var clone = new Nautilus.Assets.PrefabTemplates.CloneTemplate(info, TechType.SeamothElectricalDefense);
++            // BZ compatibility: BZ module shells come from the native Seatruck perimeter-defense upgrade.
++            var clone = new Nautilus.Assets.PrefabTemplates.CloneTemplate(info, TechType.SeaTruckUpgradePerimeterDefense);
+             prefab.SetGameObject(clone);
+             if (!isPdaSetup)
+             {
+@@ -241,28 +242,8 @@
+         }
+         internal static void CreatePassiveModuleCyclops(ModVehicleUpgrade upgrade, ref UpgradeTechTypes utt, bool isPdaSetup)
+         {
+-            var prefabInfo = Nautilus.Assets.PrefabInfo.WithTechType(upgrade.ClassId + "Cyclops", "Cyclops " + upgrade.DisplayName, "An upgrade for the Cyclops. " + upgrade.Description, unlockAtStart: upgrade.UnlockAtStart)
+-                .WithIcon(upgrade.Icon);
+-            utt.forCyclops = prefabInfo.TechType;
+-            Nautilus.Assets.CustomPrefab prefab = new(prefabInfo);
+-            var clone = new Nautilus.Assets.PrefabTemplates.CloneTemplate(prefabInfo, TechType.SeamothElectricalDefense);
+-            prefab.SetGameObject(clone);
+-            if (!isPdaSetup)
+-            {
+-                prefab.SetPdaGroupCategory(TechGroup.Cyclops, TechCategory.CyclopsUpgrades);
+-            }
+-            if (!upgrade.UnlockAtStart)
+-            {
+-                ScanningGadget scanGadge = prefab.SetUnlock(upgrade.UnlockWith);
+-                if (upgrade.UnlockedSprite != null)
+-                {
+-                    scanGadge.WithAnalysisTech(upgrade.UnlockedSprite, unlockMessage: upgrade.UnlockedMessage);
+-                }
+-            }
+-            prefab.AddRecipe(upgrade, VehicleType.Cyclops);
+-            prefab.SetEquipment(EquipmentType.CyclopsModule);
+-            prefab.Register();
+-            CyclopsUpgradeTechTypes.Add(prefabInfo.TechType);
++            // BZ compatibility: BZ has no Cyclops upgrade category; keep the entry point without registering an unusable variant.
++            Logger.Warn("Cyclops upgrade variants are not available in Below Zero.");
+         }
+         #endregion
+ 
+--- SN/Extensions/ExtensionMethods.cs
++++ BZ/Extensions/ExtensionMethods.cs
+@@ -13,6 +13,16 @@
+ {
+     public static class ExtensionMethods
+     {
++        // BZ compatibility: BZ Vehicle lacks GetName; preserve custom hull names while supporting native vehicle names.
++        /// <summary>
++        /// Gets a display name for native and framework vehicles in Below Zero.
++        /// </summary>
++        public static string GetName(this Vehicle vehicle)
++        {
++            ModVehicle customVehicle = vehicle as ModVehicle;
++            return customVehicle != null ? customVehicle.GetName() : vehicle.vehicleName;
++        }
++
+         public static ModVehicle? GetModVehicle(this Player player)
+         {
+             return 
+@@ -38,43 +48,31 @@
+         {
+             return FreezeTimePatcher.Register(source);
+         }
++        // BZ compatibility: BZ docking state belongs to Dockable/IDockingBay; the SN bay fields and Cyclops collision path are unavailable.
++        /// <summary>
++        /// Releases a vehicle through Below Zero's dockable state transitions.
++        /// </summary>
+         public static void Undock(this Vehicle vehicle)
+         {
+-            void UndockModVehicle(Vehicle thisVehicle)
++            Dockable dockable = vehicle.GetComponent<Dockable>();
++            if (dockable == null || !dockable.isDocked)
+             {
+-                if (vehicle is ModVehicle mv)
+-                {
+-                    mv.OnVehicleUndocked();
+-                    vehicle.useRigidbody.detectCollisions = true;
+-                }
+-            }
+-            var theseBays = vehicle.transform.parent?.gameObject?.GetComponentsInChildren<VehicleDockingBay>()?.Where(x => x.dockedVehicle == vehicle);
+-            if(theseBays == null || !theseBays.Any())
+-            {
+-                UndockModVehicle(vehicle);
+                 return;
+             }
+-            VehicleDockingBay thisBay = theseBays.First();
+-            SessionManager.StartCoroutine(thisBay.MaybeToggleCyclopsCollision());
+-            thisBay.vehicle_docked_param = false;
+-            Player? toUndock = vehicle.liveMixin.IsAlive() && !ConsoleCommands.isUndockConsoleCommand ? Player.main : null;
+-            SessionManager.StartCoroutine(vehicle.Undock(toUndock, thisBay.transform.position.y));
+-#pragma warning disable CS8600 // Converting null literal or possible null value to non-nullable type.
+-            SkyEnvironmentChanged.Broadcast(vehicle.gameObject, (GameObject)null);
+-#pragma warning restore CS8600 // Converting null literal or possible null value to non-nullable type.
+-            thisBay.dockedVehicle = null;
+-            UndockModVehicle(vehicle);
++            foreach (VehicleDockingBay bay in Patches.VehicleDockingBayPatch.dockingBays)
++            {
++                if (bay == null || bay.GetDockedObject() != dockable)
++                {
++                    continue;
++                }
++                bay.OnUndockingStart();
++                bay.SetVehicleUndocked();
++                ((IDockingBay)bay).EjectDocked();
++                dockable.OnUndockingComplete(null);
++                return;
++            }
+         }
+-        public static IEnumerator MaybeToggleCyclopsCollision(this VehicleDockingBay bay)
+-        {
+-            if (bay.subRoot.name.ToLower().Contains("cyclops"))
+-            {
+-                bay.transform.parent.parent.parent.Find("CyclopsCollision").gameObject.SetActive(false);
+-                yield return new WaitForSeconds(2f);
+-                bay.transform.parent.parent.parent.Find("CyclopsCollision").gameObject.SetActive(true);
+-            }
+-            yield break;
+-        }
++
+         public static bool IsPilotingCyclops(this Player player)
+         {
+             return player.IsInCyclops() && player.mode == Player.Mode.Piloting;
+--- SN/LightControllers/HeadLightsController.cs
++++ BZ/LightControllers/HeadLightsController.cs
+@@ -46,7 +46,8 @@
+ 
+         protected virtual void Update()
+         {
+-            bool isHeadlightsButtonPressed = GameInput.GetButtonDown(MainPatcher.Instance.HeadlightsKey);
++            // BZ compatibility: BZ Nautilus lacks custom GameInput buttons; poll the configured key through the shared input guard.
++            bool isHeadlightsButtonPressed = MainPatcher.GetKeyDown(MainPatcher.Instance.HeadlightsKey);
+             if (MV.IsPlayerControlling() && isHeadlightsButtonPressed && !Player.main.GetPDA().isInUse)
+             {
+                 Toggle();
+--- SN/MiscComponents/VFArm.cs
++++ BZ/MiscComponents/VFArm.cs
+@@ -44,6 +44,11 @@
+             return armDeclaration?.GetInteractableRoot(gameObject, Vehicle, target);
+         }
+             
++        // BZ compatibility: BZ adds SetArmEffects to IExosuitArm; its native arms also leave this hook empty.
++        void IExosuitArm.SetArmEffects(Exosuit.Arm arm)
++        {
++        }
++
+         void IExosuitArm.SetSide(Exosuit.Arm arm)
+         {
+             if (arm == Exosuit.Arm.Right)
+--- SN/ModVehicle/ModVehicle.cs
++++ BZ/ModVehicle/ModVehicle.cs
+@@ -35,6 +35,44 @@
+         #endregion
+ 
+         #region vehicle_overrides
++        // BZ compatibility: BZ removed SN inherited fields and virtual Undock; retain vehicle-facing contracts and bypass the native cockpit cinematic.
++        public SubName subName;
++        public VFXConstructing vfxConstructing;
++        protected bool constructionFallOverride;
++
++        /// <summary>
++        /// Gets the configured hull name, falling back to the vehicle's display name.
++        /// </summary>
++        public string GetName() => subName != null ? subName.GetName() : vehicleName;
++
++        /// <summary>
++        /// Releases the vehicle from its dock while preserving the framework's player-entry lifecycle.
++        /// </summary>
++        public new virtual IEnumerator Undock(Player player, float yUndockedPosition)
++        {
++            docked = false;
++            UWE.Utils.SetIsKinematicAndUpdateInterpolation(useRigidbody, true, false);
++            Vector3 start = transform.position;
++            Vector3 end = new Vector3(start.x, yUndockedPosition, start.z);
++            float duration = (start.y - yUndockedPosition) / 5f;
++            float elapsed = 0f;
++            while (elapsed < duration)
++            {
++                if (this == null)
++                {
++                    yield break;
++                }
++                transform.position = Vector3.Lerp(start, end, elapsed / duration);
++                elapsed += Time.deltaTime;
++                yield return null;
++            }
++            if (this != null)
++            {
++                UWE.Utils.SetIsKinematicAndUpdateInterpolation(useRigidbody, false, false);
++                useRigidbody.AddForce(Vector3.down * 5f, ForceMode.VelocityChange);
++            }
++        }
++
+         public override void Awake()
+         {
+             energyInterface = GetComponent<EnergyInterface>();
+@@ -179,8 +217,10 @@
+             depth = Mathf.FloorToInt(GetComponent<CrushDamage>().GetDepth());
+             crushDepth = Mathf.FloorToInt(GetComponent<CrushDamage>().crushDepth);
+         }
+-        public override void SubConstructionComplete()
+-        {
++        // BZ compatibility: BZ Vehicle lacks SubConstructionComplete; maintain the construction completion callback and fall state locally.
++        public virtual void SubConstructionComplete()
++        {
++            constructionFallOverride = true;
+             Logger.DebugLog("ModVehicle SubConstructionComplete");
+             if(GetComponent<PingInstance>() != null)
+             {
+@@ -278,9 +318,10 @@
+             NotifyStatus(PlayerStatus.OnPilotBegin);
+             if (gameObject.GetComponentInChildren<MVCameraController>() != null)
+             {
+-                string NextButton = HandReticle.main.GetText("", false, MainPatcher.Instance.NextCameraKey);
+-                string PrevButton = HandReticle.main.GetText("", false, MainPatcher.Instance.PreviousCameraKey);
+-                string ExitButton = HandReticle.main.GetText("", false, MainPatcher.Instance.ExitCameraKey);
++                // BZ compatibility: BZ shortcuts use KeyCode rather than registered GameInput buttons, so display their configured names.
++                string NextButton = MainPatcher.Instance.NextCameraKey.ToString();
++                string PrevButton = MainPatcher.Instance.PreviousCameraKey.ToString();
++                string ExitButton = MainPatcher.Instance.ExitCameraKey.ToString();
+                 Logger.PDANote($"{Language.main.Get("VFCameraHint")} {NextButton}, {PrevButton}, and {ExitButton}");
+             }
+         }
+@@ -307,7 +348,8 @@
+                 if ((this as Drone) == null)
+                 {
+                     Player.main.lastValidSub = GetComponent<SubRoot>();
+-                    Player.main.SetCurrentSub(GetComponent<SubRoot>(), true);
++                    // BZ compatibility: BZ SetCurrentSub has no second argument.
++                    Player.main.SetCurrentSub(GetComponent<SubRoot>());
+                     NotifyStatus(PlayerStatus.OnPlayerEntry);
+                 }
+                 if (GetComponent<PingInstance>() != null)
+@@ -370,7 +412,8 @@
+         public virtual bool GetIsUnderwater()
+         {
+             bool isBeneathSurface = !worldForces.IsAboveWater();
+-            return isBeneathSurface && !precursorOutOfWater;
++            // BZ compatibility: BZ replaces precursorOutOfWater with forceWalkMotorMode.
++            return isBeneathSurface && !forceWalkMotorMode;
+         }
+         public virtual void OnCraftEnd(TechType techType)
+         {
+@@ -476,7 +519,8 @@
+             // AnimateMoonPoolArms is called in VehicleDockingBay.LateUpdate when a ModVehicle is docked in a moonpool.
+             // This line sets the arms of the moonpool to do exactly as they do for the seamoth
+             // There is also "exosuit_docked"
+-            SafeAnimator.SetBool(moonpool.animator, "seamoth_docked", moonpool.vehicle_docked_param && moonpool.dockedVehicle != null);
++            // BZ compatibility: BZ VehicleDockingBay exposes docked_param instead of the SN vehicle/docked parameter fields.
++            SafeAnimator.SetBool(moonpool.animator, "seamoth_docked", moonpool.docked_param);
+         }
+         public virtual void DestroyMV()
+         {
+@@ -856,7 +900,8 @@
+                 StabilizeRoll();
+             }
+             prevVelocity = useRigidbody.velocity;
+-            bool shouldSetKinematic = teleporting || !constructionFallOverride && !GetPilotingMode() && (!GameStateWatcher.IsWorldSettled || docked || !vfxConstructing.IsConstructed());
++            // BZ compatibility: BZ construction completion is tracked by the framework because Vehicle no longer supplies the SN construction lifecycle.
++            bool shouldSetKinematic = teleporting || !constructionFallOverride && !GetPilotingMode() && (!GameStateWatcher.IsWorldSettled || docked || !IsConstructed);
+             UWE.Utils.SetIsKinematicAndUpdateInterpolation(useRigidbody, shouldSetKinematic, true);
+         }
+         internal void HandlePilotingAnimations()
+@@ -1212,7 +1257,8 @@
+         {
+             ModVehicle? mv = Player.main.GetModVehicle();
+             UWE.Utils.EnterPhysicsSyncSection();
+-            Player.main.SetCurrentSub(null, true);
++            // BZ compatibility: BZ SetCurrentSub has no second argument.
++            Player.main.SetCurrentSub(null);
+             Player.main.playerController.SetEnabled(false);
+             IEnumerator waitForTeleport()
+             {
+@@ -1229,7 +1275,8 @@
+                     yield break;
+                 }
+                 Player.main.SetPosition(destination);
+-                Player.main.SetCurrentSub(mv?.GetComponent<SubRoot>(), true);
++                // BZ compatibility: BZ SetCurrentSub has no second argument.
++                Player.main.SetCurrentSub(mv?.GetComponent<SubRoot>());
+                 Player.main.playerController.SetEnabled(true);
+                 yield return null;
+                 if (Player.main == null || mv?.GetComponent<SubRoot>() == null)
+--- SN/NautilusConfig.cs
++++ BZ/NautilusConfig.cs
+@@ -14,6 +14,22 @@
+         {
+             ErrorMessage.AddMessage(Language.main.Get("VFConfigManagerPrintInfo"));
+         }
++        // BZ compatibility: BZ Nautilus has no SN GameInputHandler; expose the same shortcuts through its keybind settings.
++
++        [Keybind(LabelLanguageId = "OptionVFNextCameraButton")]
++        public KeyCode NextCameraKey { get; set; } = KeyCode.F;
++
++        [Keybind(LabelLanguageId = "OptionVFPrevCameraButton")]
++        public KeyCode PreviousCameraKey { get; set; } = KeyCode.T;
++
++        [Keybind(LabelLanguageId = "OptionVFExitCameraButton")]
++        public KeyCode ExitCameraKey { get; set; } = KeyCode.V;
++
++        [Keybind(LabelLanguageId = "OptionVFHeadlightsButton")]
++        public KeyCode HeadlightsKey { get; set; } = KeyCode.Mouse0;
++
++        [Keybind(LabelLanguageId = "OptionVFMagBootsButton")]
++        public KeyCode MagnetBootsKey { get; set; } = KeyCode.G;
+ 
+         #region accessibility
+         [Toggle(LabelLanguageId = "VFFlashingLightsLabel", TooltipLanguageId = "VFFlashingLightsTooltip")]
+--- SN/NautilusInputConfig.cs
++++ BZ/NautilusInputConfig.cs
+@@ -1,48 +1,20 @@
+-using Nautilus.Handlers;
++// BZ compatibility: BZ Nautilus lacks the SN input-registration API; shortcuts use Unity KeyCode bindings.
++using UnityEngine;
+ 
+ namespace VehicleFramework
+ {
+     public partial class MainPatcher
+     {
+-        const string nextCameraButton = "VFNextCameraButton";
+-        const string previousCameraButton = "VFPrevCameraButton";
+-        const string exitCameraButton = "VFExitCameraButton";
+-        const string headlightsButton = "VFHeadlightsButton";
+-        const string magnetBootsButton = "VFMagBootsButton";
++        // BZ compatibility: BZ Nautilus lacks custom GameInput buttons; respect BZ input suppression when polling the configured keys.
++        internal KeyCode NextCameraKey => NautilusConfig.NextCameraKey;
++        internal KeyCode PreviousCameraKey => NautilusConfig.PreviousCameraKey;
++        internal KeyCode ExitCameraKey => NautilusConfig.ExitCameraKey;
++        internal KeyCode HeadlightsKey => NautilusConfig.HeadlightsKey;
++        internal KeyCode MagnetBootsKey => NautilusConfig.MagnetBootsKey;
+ 
+-        internal GameInput.Button NextCameraKey = EnumHandler.AddEntry<GameInput.Button>(nextCameraButton)
+-            .CreateInput()
+-            .SetBindable()
+-            .WithKeyboardBinding(GameInputHandler.Paths.Keyboard.F)
+-            .AvoidConflicts(GameInput.Device.Keyboard)
+-            .WithCategory("Vehicle Framework");
+-
+-        internal GameInput.Button PreviousCameraKey = EnumHandler.AddEntry<GameInput.Button>(previousCameraButton)
+-            .CreateInput()
+-            .SetBindable()
+-            .WithKeyboardBinding(GameInputHandler.Paths.Keyboard.T)
+-            .AvoidConflicts(GameInput.Device.Keyboard)
+-            .WithCategory("Vehicle Framework");
+-
+-        internal GameInput.Button ExitCameraKey = EnumHandler.AddEntry<GameInput.Button>(exitCameraButton)
+-            .CreateInput()
+-            .SetBindable()
+-            .WithKeyboardBinding(GameInputHandler.Paths.Keyboard.V)
+-            .AvoidConflicts(GameInput.Device.Keyboard)
+-            .WithCategory("Vehicle Framework");
+-
+-        internal GameInput.Button HeadlightsKey = EnumHandler.AddEntry<GameInput.Button>(headlightsButton)
+-            .CreateInput()
+-            .SetBindable()
+-            .WithKeyboardBinding(GameInputHandler.Paths.Mouse.LeftButton)
+-            .AvoidConflicts(GameInput.Device.Keyboard)
+-            .WithCategory("Vehicle Framework");
+-
+-        internal GameInput.Button MagnetBootsKey = EnumHandler.AddEntry<GameInput.Button>(magnetBootsButton)
+-            .CreateInput()
+-            .SetBindable()
+-            .WithKeyboardBinding(GameInputHandler.Paths.Keyboard.G)
+-            .AvoidConflicts(GameInput.Device.Keyboard)
+-            .WithCategory("Vehicle Framework");
++        internal static bool GetKeyDown(KeyCode key)
++        {
++            return !GameInput.clearInput && !GameInput.scanningInput && Input.GetKeyDown(key);
++        }
+     }
+ }
+--- SN/Patches/DockedVehicleHandTargetPatcher.cs
++++ BZ/Patches/DockedVehicleHandTargetPatcher.cs
+@@ -1,68 +1,21 @@
+-using System;
+-using System.Collections.Generic;
+-using System.Collections;
+ using System.Linq;
+ using HarmonyLib;
++using VehicleFramework.Extensions;
+ using UnityEngine;
+-using System.Reflection.Emit;
+ using VehicleFramework.VehicleTypes;
+-
+-// PURPOSE: allow docked vehicles to be hovered and clicked in the expected ways
+-// VALUE: High.
+ 
+ namespace VehicleFramework.Patches
+ {
+     [HarmonyPatch(typeof(DockedVehicleHandTarget))]
+     public static class DockedVehicleHandTargetPatch
+     {
+-        /* This transpiler makes one part of OnHandHover more generic
+-         * Optionally change GetComponent to GetComponentInChildren
+-         * Simple as
+-        [HarmonyPatch(nameof(DockedVehicleHandTarget.OnHandHover))]
+-        static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions)
+-        {
+-            List<CodeInstruction> codes = new(instructions);
+-            List<CodeInstruction> newCodes = new(codes.Count);
+-            CodeInstruction myNOP = new(OpCodes.Nop);
+-            for (int i = 0; i < codes.Count; i++)
+-            {
+-                newCodes.Add(myNOP);
+-            }
+-            for (int i = 0; i < codes.Count; i++)
+-            {
+-                if (codes[i].opcode == OpCodes.Callvirt && codes[i].operand.ToString().ToLower().Contains("energymixin"))
+-                {
+-                    newCodes[i] = CodeInstruction.Call(typeof(ModVehicle), nameof(ModVehicle.GetEnergyMixinFromVehicle));
+-                }
+-                else
+-                {
+-                    newCodes[i] = codes[i];
+-                }
+-            }
+-            return newCodes.AsEnumerable();
+-        }
+-         */
+-
+-        [HarmonyTranspiler]
+-        [HarmonyPatch(nameof(DockedVehicleHandTarget.OnHandHover))]
+-        public static IEnumerable<CodeInstruction> DockedVehicleHandTargetOnHandHoverTranspiler(IEnumerable<CodeInstruction> instructions)
+-        {
+-            CodeMatch GetEnergyMixinMatch = new(i => i.opcode == OpCodes.Callvirt && i.operand.ToString().Contains("EnergyMixin"));
+-
+-            CodeMatcher newInstructions = new CodeMatcher(instructions)
+-                .MatchForward(true, GetEnergyMixinMatch)
+-                .Advance(1)
+-                .InsertAndAdvance(new CodeInstruction(OpCodes.Ldloc_0))
+-                .Insert(Transpilers.EmitDelegate<Func<EnergyMixin, Vehicle, EnergyMixin?>>(ModVehicle.GetLeastChargedModVehicleEnergyMixinIfNull));
+-
+-            return newInstructions.InstructionEnumeration();
+-        }
+-
+         [HarmonyPostfix]
+         [HarmonyPatch(nameof(DockedVehicleHandTarget.OnHandHover))]
+         public static void OnHandHoverPostfix(DockedVehicleHandTarget __instance)
+         {
+-            ModVehicle? mv = __instance.dockingBay.GetDockedVehicle() as ModVehicle;
++            // BZ compatibility: bays expose a Dockable instead of GetDockedVehicle; retain the original framework hover text.
++            Dockable dockable = __instance.dockingBay.GetDockedObject();
++            ModVehicle? mv = dockable != null ? dockable.vehicle as ModVehicle : null;
+             if (mv != null)
+             {
+                 string text = mv.HullName;
+@@ -72,7 +25,7 @@
+                 }
+                 float energyActual = 0;
+                 float energyMax = 0;
+-                foreach (var battery in mv.energyInterface.sources)
++                foreach (EnergyMixin battery in mv.energyInterface.sources)
+                 {
+                     energyActual += battery.charge;
+                     energyMax += battery.capacity;
+@@ -99,98 +52,16 @@
+         [HarmonyPatch(nameof(DockedVehicleHandTarget.OnHandClick))]
+         public static bool OnHandClickPrefix(DockedVehicleHandTarget __instance)
+         {
+-            Drone? thisDrone = __instance.dockingBay.GetDockedVehicle() as Drone;
+-            if (thisDrone != null)
+-            {
+-                return false;
+-            }
+-
+-            ModVehicle? mv = __instance.dockingBay.GetDockedVehicle() as ModVehicle;
+-            if(mv == null)
++                Dockable dockable = __instance.dockingBay.GetDockedObject();
++            ModVehicle vehicle = dockable != null ? dockable.vehicle as ModVehicle : null;
++            if (vehicle == null)
+             {
+                 return true;
+             }
+-
+-            if (!__instance.dockingBay.HasUndockingClearance())
++            if (!(vehicle is Drone) && __instance.isValidHandTarget && !dockable.isInTransition)
+             {
+-                return false;
++                vehicle.Undock();
+             }
+-
+-            __instance.dockingBay.OnUndockingStart();
+-            __instance.dockingBay.subRoot.BroadcastMessage("OnLaunchBayOpening", SendMessageOptions.DontRequireReceiver);
+-
+-            mv.IsUndockingAnimating = true;
+-            string subRootName = __instance.dockingBay.subRoot.name.ToLower();
+-            Transform? moonpoolMaybe = __instance.dockingBay.transform.parent?.parent;
+-            if (subRootName.Contains("cyclops"))
+-            {
+-                Transform? cyclopsCollisionParent = (__instance.dockingBay.transform.parent?.parent?.parent) ?? throw Admin.SessionManager.Fatal("CyclopsCollisionParent == null in DockedVehicleHandTargetPatch.OnHandClickPrefix!");
+-                cyclopsCollisionParent.Find("CyclopsCollision").gameObject.SetActive(false);
+-            }
+-            else
+-            {
+-                if(moonpoolMaybe != null && moonpoolMaybe.name.Equals("BaseMoonpool(Clone)", StringComparison.OrdinalIgnoreCase))
+-                {
+-                    moonpoolMaybe.Find("Collisions").gameObject.SetActive(false);
+-                }
+-            }
+-            Player.main.SetCurrentSub(null, false);
+-            if (__instance.dockingBay.dockedVehicle != null)
+-            {
+-                Admin.SessionManager.StartCoroutine(__instance.dockingBay.dockedVehicle.Undock(Player.main, __instance.dockingBay.transform.position.y));
+-#pragma warning disable CS8600 // Converting null literal or possible null value to non-nullable type.
+-                SkyEnvironmentChanged.Broadcast(__instance.dockingBay.dockedVehicle.gameObject, (GameObject)null);
+-#pragma warning restore CS8600 // Converting null literal or possible null value to non-nullable type.
+-            }
+-            __instance.dockingBay.dockedVehicle = null;
+-
+-            mv.IsUndockingAnimating = false;
+-            if (subRootName.Contains("cyclops"))
+-            {
+-                Transform? cyclopsCollisionParent = (__instance.dockingBay.transform.parent?.parent?.parent) ?? throw Admin.SessionManager.Fatal("CyclopsCollisionParent == null in DockedVehicleHandTargetPatch.OnHandClickPrefix!");
+-                IEnumerator ReEnableCollisionsInAMoment()
+-                {
+-                    yield return new WaitForSeconds(5);
+-                    cyclopsCollisionParent.Find("CyclopsCollision").gameObject.SetActive(true);
+-                    mv.useRigidbody.detectCollisions = true;
+-                }
+-                Admin.SessionManager.StartCoroutine(ReEnableCollisionsInAMoment());
+-            }
+-            else
+-            {
+-                float GetVehicleTop()
+-                {
+-                    if(mv.BoundingBoxCollider == null)
+-                    {
+-                        throw Admin.SessionManager.Fatal("mv.BoundingBoxCollider == null in DockedVehicleHandTargetPatch.OnHandClickPrefix!");
+-                    }
+-                    Vector3 worldCenter = mv.BoundingBoxCollider.transform.TransformPoint(mv.BoundingBoxCollider.center);
+-                    return worldCenter.y + (mv.BoundingBoxCollider.size.y * 0.5f * mv.BoundingBoxCollider.transform.lossyScale.y);
+-                }
+-                float GetMoonPoolPlane()
+-                {
+-                    return moonpoolMaybe.Find("Flood_BaseMoonPool/x_BaseWaterPlane").transform.position.y;
+-                }
+-                IEnumerator ReEnableCollisionsInAMoment()
+-                {
+-                    while (GetMoonPoolPlane() < GetVehicleTop())
+-                    {
+-                        yield return new WaitForEndOfFrame();
+-                    }
+-                    moonpoolMaybe.Find("Collisions").gameObject.SetActive(true);
+-                    mv.useRigidbody.detectCollisions = true;
+-                }
+-                if (moonpoolMaybe != null && moonpoolMaybe.name.Equals("BaseMoonpool(Clone)", StringComparison.OrdinalIgnoreCase))
+-                {
+-                    Admin.SessionManager.StartCoroutine(ReEnableCollisionsInAMoment());
+-                }
+-            }
+-#pragma warning disable CS8600 // Converting null literal or possible null value to non-nullable type.
+-            SkyEnvironmentChanged.Broadcast(mv.gameObject, (GameObject)null);
+-#pragma warning restore CS8600 // Converting null literal or possible null value to non-nullable type.
+-            mv.OnVehicleUndocked();
+-
+-
+             return false;
+         }
+     }
+--- SN/Patches/ExosuitPatcher.cs
++++ BZ/Patches/ExosuitPatcher.cs
+@@ -90,7 +90,8 @@
+             int slotIDToTest = isJank ? slotID - 2 : slotID;
+             bool GetQuickSlotKeyDown(int inputSlotID)
+             {
+-                return inputSlotID >= 0 && inputSlotID < uGUI_QuickSlots.quickSlotButtons.Length && GameInput.GetButtonDown(uGUI_QuickSlots.quickSlotButtons[slotID]);
++                // BZ compatibility: BZ quickslot input is exposed by Player rather than the SN uGUI_QuickSlots button array.
++                return Player.main != null && Player.main.GetQuickSlotKeyDown(inputSlotID);
+             }
+             if (!GetQuickSlotKeyDown(slotIDToTest) && !GameInput.GetButtonDown(GameInput.Button.LeftHand))
+             {
+--- SN/Patches/FabricatorPatcher.cs
++++ BZ/Patches/FabricatorPatcher.cs
+@@ -15,7 +15,8 @@
+ 		public static bool HasEnoughPowerPrefix(GhostCrafter __instance, ref bool __result)
+ 		{
+ 			ModVehicle mv = __instance.GetComponentInParent<ModVehicle>();
+-			if (mv == null || !GameModeUtils.RequiresPower())
++			// BZ compatibility: BZ replaces RequiresPower with the TechnologyRequiresPower game option.
++			if (mv == null || !GameModeManager.GetOption<bool>(GameOption.TechnologyRequiresPower))
+ 			{
+ 				return true;
+ 			}
+@@ -36,7 +37,8 @@
+ 		[HarmonyPatch(nameof(CrafterLogic.ConsumeEnergy))]
+ 		public static bool ConsumeEnergyPrefix(ref bool __result, PowerRelay powerRelay)
+ 		{
+-			if (!GameModeUtils.RequiresPower())
++			// BZ compatibility: BZ replaces RequiresPower with the TechnologyRequiresPower game option.
++			if (!GameModeManager.GetOption<bool>(GameOption.TechnologyRequiresPower))
+ 			{
+ 				// If this is Creative or something, don't even bother
+ 				return true;
+--- SN/Patches/KnownTechPatcher.cs
++++ BZ/Patches/KnownTechPatcher.cs
+@@ -12,7 +12,8 @@
+         [HarmonyPatch(nameof(KnownTech.UnlockAll))]
+         public static void KnownTechUnlockAllHarmonyPostfix()
+         {
+-            Admin.VehicleManager.vehicleTypes.ForEach(x => PDAEncyclopedia.Add(x.name, false));
++            // BZ compatibility: BZ PDAEncyclopedia.Add requires the separate notification argument.
++            Admin.VehicleManager.vehicleTypes.ForEach(x => PDAEncyclopedia.Add(x.name, false, false));
+         }
+     }
+ }
+--- SN/Patches/PlayerControllerPatcher.cs
++++ BZ/Patches/PlayerControllerPatcher.cs
+@@ -27,7 +27,8 @@
+                 __instance.activeController = __instance.groundController;
+                 __instance.desiredControllerHeight = __instance.standheight - __instance.cameraOffset;
+                 __instance.activeController.SetControllerHeight(__instance.currentControllerHeight, __instance.cameraOffset);
+-                __instance.activeController.SetEnabled(true);
++                // BZ compatibility: BZ drives seated camera poses through its controller; preserve its native enabled/knockback guard during resizing.
++                __instance.activeController.SetEnabled(__instance.enabled && !__instance.knockback);
+                 return false;
+             }
+             return true;
+--- SN/Patches/PowerRelayPatcher.cs
++++ BZ/Patches/PowerRelayPatcher.cs
+@@ -88,7 +88,8 @@
+                 __result = false;
+                 return false;
+             }
+-            if (!GameModeUtils.RequiresPower())
++            // BZ compatibility: BZ replaces RequiresPower with the TechnologyRequiresPower game option.
++            if (!GameModeManager.GetOption<bool>(GameOption.TechnologyRequiresPower))
+             {
+                 modified = 0f;
+                 __result = true;
+--- SN/Patches/SpawnConsoleCommandPatcher.cs
++++ BZ/Patches/SpawnConsoleCommandPatcher.cs
+@@ -1,3 +1,5 @@
++// BZ compatibility: BZ resolves TaskResult through UWE rather than the SN namespace imports.
++using UWE;
+ using System.Collections;
+ using System.Linq;
+ using HarmonyLib;
+--- SN/Patches/SubRootPatcher.cs
++++ BZ/Patches/SubRootPatcher.cs
+@@ -153,16 +153,8 @@
+ 			}
+ 			return true;
+ 		}
+-		[HarmonyPrefix]
+-		[HarmonyPatch(nameof(SubRoot.GetTemperature))]
+-		public static bool GetTemperaturePrefix(SubRoot __instance)
+-		{
+-			if (__instance.GetComponent<ModVehicle>())
+-			{
+-				return false;
+-			}
+-			return true;
+-		}
++		// BZ compatibility: BZ SubRoot has no GetTemperature method to patch; the other framework overrides remain.
++
+ 		[HarmonyPrefix]
+ 		[HarmonyPatch(nameof(SubRoot.UpdateThermalReactorCharge))]
+ 		public static bool UpdateThermalReactorChargePrefix(SubRoot __instance)
+--- SN/Patches/TeleportConsoleCommandPatcher.cs
++++ BZ/Patches/TeleportConsoleCommandPatcher.cs
+@@ -99,14 +99,5 @@
+             return TeleportUtils.GetDroneInUse();
+         }
+     }
+-    [HarmonyPatch(typeof(EscapePod))]
+-    public class EscapePodConsoleCommandPatcher
+-    {
+-        [HarmonyPrefix]
+-        [HarmonyPatch(nameof(EscapePod.OnConsoleCommand_randomstart))]
+-        public static bool EscapePodOnConsoleCommand_randomstartPrefix()
+-        {
+-            return TeleportUtils.GetDroneInUse();
+-        }
+-    }
++// BZ compatibility: BZ has no EscapePod randomstart command, so the SN EscapePod patch is omitted.
+ }
+--- SN/Patches/VehicleDockingBayPatch.cs
++++ BZ/Patches/VehicleDockingBayPatch.cs
+@@ -1,27 +1,16 @@
++// BZ compatibility: BZ bays use Dockable/IDockingBay, including their own interpolation and cockpit cinematics.
++using System.Collections.Generic;
+ using HarmonyLib;
+-using System;
+-using System.Collections.Generic;
+-using System.Linq;
+-using System.Reflection.Emit;
+ using UnityEngine;
+ using VehicleFramework.MiscComponents;
+ 
+-// PURPOSE: allow ModVehicles to use in-game docking bays
+-// VALUE: High.
+-
+ namespace VehicleFramework.Patches
+ {
+-    // This set of patches modulates the moonpool docking bay behavior
+-    // It governs:
+-    // - accepting a ModVehicle for docking
+-    // - animating the docking bay arms
+-    // - alerting the vehicle it has been docked
+-    // See DockedVehicleHandTargetPatcher for undocking actions
++    [HarmonyPatch(typeof(VehicleDockingBay))]
++    public static class VehicleDockingBayPatch
++    {
++        public static List<VehicleDockingBay> dockingBays = new List<VehicleDockingBay>();
+ 
+-
+-    [HarmonyPatch(typeof(VehicleDockingBay))]
+-    class VehicleDockingBayPatch
+-    {
+         public static bool IsThisDockable(VehicleDockingBay bay, GameObject nearby)
+         {
+             return
+@@ -50,249 +39,130 @@
+             if (bounds == null) return false;
+             return bounds.IsVehicleSmallEnough(bay, mv);
+         }
+-        private static void HandleMVDocked(Vehicle vehicle, VehicleDockingBay dock)
+-        {
+-            ModVehicle? mv = vehicle as ModVehicle;
+-            if (mv != null)
+-            {
+-                Moonpool moonpool = dock.GetComponentInParent<Moonpool>();
+-                CyclopsMotorMode cmm = dock.GetComponentInParent<CyclopsMotorMode>();
+-                if (mv.IsUnderCommand)
+-                {
+-                    Player.main.SetCurrentSub(dock.GetSubRoot(), true);
+-                    Player.main.ToNormalMode(false);
+-                }
+-                if (moonpool != null || cmm != null)
+-                {
+-                    Transform playerSpawn = dock.transform.Find("playerSpawn");
+-                    mv.OnVehicleDocked(playerSpawn.position);
+-                }
+-                else
+-                {
+-                    Logger.Warn("Vehicle Framework is not aware of this dock. The player is probably in a weird position now.");
+-                    mv.OnVehicleDocked(Vector3.zero);
+-                }
+-            }
+-        }
+-
+-        [HarmonyPostfix]
+-        [HarmonyPatch(nameof(VehicleDockingBay.LateUpdate))]
+-        // This patch animates the docking bay arms as if a seamoth is docked
+-        public static void LateUpdatePostfix(VehicleDockingBay __instance)
+-        {
+-            ModVehicle? mv = __instance.dockedVehicle as ModVehicle;
+-            mv?.AnimateMoonPoolArms(__instance);
+-        }
+-
+-        [HarmonyPostfix]
+-        [HarmonyPatch(nameof(VehicleDockingBay.DockVehicle))]
+-        // This patch ensures a modvehicle docks correctly
+-        public static void DockVehiclePostfix(VehicleDockingBay __instance, Vehicle vehicle)
+-        {
+-            HandleMVDocked(vehicle, __instance);
+-        }
+-
+-        [HarmonyPostfix]
+-        [HarmonyPatch(nameof(VehicleDockingBay.SetVehicleDocked))]
+-        // This patch ensures a modvehicle docks correctly
+-        public static void SetVehicleDockedPostfix(VehicleDockingBay __instance, Vehicle vehicle)
+-        {
+-            HandleMVDocked(vehicle, __instance);
+-        }
++        // BZ compatibility: BZ admission, docking pose and player exit require Dockable hooks; reject the unsupported Seatruck Dock expansion.
+ 
+         [HarmonyPrefix]
+-        [HarmonyPatch(nameof(VehicleDockingBay.OnTriggerEnter))]
+-        // This patch controls whether to dock a ModVehicle. Only small ModVehicles are accepted.
+-        public static bool OnTriggerEnterPrefix(VehicleDockingBay __instance, Collider other)
++        [HarmonyPatch("IDockingBay.AllowedToDock")]
++        private static bool AllowedToDockPrefix(VehicleDockingBay __instance, Dockable dockable,
++            Dockable ___interpolatingDockable, bool ___fullyConstructed, ref bool __result)
+         {
+-            return IsThisDockable(__instance, other.gameObject);
+-        }
+-
+-        [HarmonyPrefix]
+-        [HarmonyPatch(nameof(VehicleDockingBay.UpdateDockedPosition))]
+-        public static bool UpdateDockedPositionPrefix(VehicleDockingBay __instance, Vehicle vehicle, float interpfraction)
+-        {
+-            ModVehicle? mv = vehicle as ModVehicle;
+-            if (mv == null)
++            ModVehicle vehicle = dockable != null ? dockable.vehicle as ModVehicle : null;
++            if (vehicle == null)
+             {
+                 return true;
+             }
+-            Transform endingTransform;
+-            string subRootName = __instance.subRoot.name.ToLower();
+-            if (subRootName.Contains("base"))
+-            {
+-                endingTransform = __instance.dockingEndPos.parent.parent;
+-            }
+-            else if (subRootName.Contains("cyclops"))
+-            {
+-                endingTransform = __instance.dockingEndPos;
+-            }
+-            else
+-            {
+-                Logger.Warn("Trying to dock in something that is neither a moonpool nor a cyclops. What is this?");
+-                return true;
+-            }
+-            if (!mv.IsUndockingAnimating)
+-            {
+-                vehicle.transform.position = Vector3.Lerp(__instance.startPosition, endingTransform.position, interpfraction) - mv.GetDifferenceFromCenter();
+-                //vehicle.transform.rotation = Quaternion.Lerp(__instance.startRotation, mv.CyclopsDockRotation * endingTransform.rotation, interpfraction);
+-                vehicle.transform.rotation = Quaternion.Lerp(__instance.startRotation, endingTransform.rotation, interpfraction);
+-            }
++            // The Seatruck Dock expansion has a different pose/cinematic contract.
++            __result = !__instance.MoonpoolExpansionEnabled() && ___fullyConstructed
++                && !dockable.isDocked && !dockable.GetRecentlyUndocked()
++                && ___interpolatingDockable == null && __instance.GetDockedObject() == null
++                && IsThisDockable(__instance, vehicle.gameObject);
+             return false;
+         }
+ 
+         [HarmonyPrefix]
+-        [HarmonyPatch(nameof(VehicleDockingBay.LaunchbayAreaEnter))]
+-        public static bool LaunchbayAreaEnterPrefix(VehicleDockingBay __instance, GameObject nearby)
++        [HarmonyPatch("UpdateDocking")]
++        private static bool UpdateDockingPrefix(VehicleDockingBay __instance)
+         {
+-            return IsThisDockable(__instance, nearby);
+-        }
+-
+-        [HarmonyPrefix]
+-        [HarmonyPatch(nameof(VehicleDockingBay.LaunchbayAreaExit))]
+-        public static bool LaunchbayAreaExitPrefix(VehicleDockingBay __instance, GameObject nearby)
+-        {
+-            return IsThisDockable(__instance, nearby);
++            Dockable dockable = __instance.interpolatingDockable != null
++                ? __instance.interpolatingDockable : __instance.GetDockedObject();
++            ModVehicle vehicle = dockable != null ? dockable.vehicle as ModVehicle : null;
++            if (vehicle == null)
++            {
++                return true;
++            }
++            float fraction = __instance.interpolationTime > 0f
++                ? Mathf.Clamp01((Time.time - __instance.timeDockingStarted) / __instance.interpolationTime) : 1f;
++            UpdateDockedPositionPrefix(__instance, dockable, fraction);
++            if (fraction == 1f)
++            {
++                Player.allowSaving = true;
++                if (__instance.interpolatingDockable != null)
++                {
++                    __instance.Dock(dockable);
++                    __instance.interpolatingDockable = null;
++                    // Custom vehicles supply their own player exit; no Seamoth cinematic.
++                    if (__instance.dockPlayer)
++                    {
++                        Player.main.SetCurrentSub(__instance.GetSubRoot());
++                    }
++                    dockable.OnDockingComplete();
++                }
++            }
++            bool nearby = (__instance.nearbyDockable != null || __instance.interpolatingDockable != null)
++                && __instance.powerConsumer.IsPowered();
++            SafeAnimator.SetBool(__instance.animator, "vehicle_nearby", nearby);
++            SafeAnimator.SetBool(__instance.animator, "exosuit_docked", false);
++            vehicle.AnimateMoonPoolArms(__instance);
++            return false;
+         }
+ 
+         [HarmonyPostfix]
+         [HarmonyPatch(nameof(VehicleDockingBay.Start))]
+         public static void VehicleDockingBayStartPostfix(VehicleDockingBay __instance)
+         {
+-            dockingBays.Add(__instance);
++            // BZ compatibility: Track BZ bays for Dockable undocking and retain the original framework moonpool size limits.
++            if (!dockingBays.Contains(__instance))
++            {
++                dockingBays.Add(__instance);
++            }
++            __instance.gameObject.EnsureComponent<DockingBayBounds>()
++                .WithX(8.6f).WithY(8.6f).WithZ(12f);
++        }
+ 
+-            string subRootName = __instance.subRoot.name.ToLower();
+-            if (string.Equals(subRootName, "base(clone)", StringComparison.OrdinalIgnoreCase))
++        [HarmonyPostfix]
++        [HarmonyPatch(nameof(VehicleDockingBay.OnDestroy))]
++        public static void VehicleDockingBayOnDestroyPostfix(VehicleDockingBay __instance) => dockingBays.Remove(__instance);
++
++        [HarmonyPostfix]
++        [HarmonyPatch(nameof(VehicleDockingBay.Dock))]
++        private static void DockPostfix(VehicleDockingBay __instance, Dockable dockable) => NotifyDocked(__instance, dockable);
++
++        [HarmonyPostfix]
++        [HarmonyPatch(nameof(VehicleDockingBay.SetVehicleDocked))]
++        private static void SetVehicleDockedPostfix(VehicleDockingBay __instance, Dockable dockable) => NotifyDocked(__instance, dockable);
++
++        private static void NotifyDocked(VehicleDockingBay bay, Dockable dockable)
++        {
++            ModVehicle vehicle = dockable != null ? dockable.vehicle as ModVehicle : null;
++            if (vehicle != null && !vehicle.IsDocked)
+             {
+-                __instance.gameObject.EnsureComponent<DockingBayBounds>()
+-                   .WithX(8.6f)
+-                   .WithY(8.6f)
+-                   .WithZ(12.0f);
+-            }
+-            else if (string.Equals(subRootName, "cyclops-mainprefab(clone)", StringComparison.OrdinalIgnoreCase))
+-            {
+-                __instance.gameObject.EnsureComponent<DockingBayBounds>()
+-                   .WithX(4.5f)
+-                   .WithY(6.0f)
+-                   .WithZ(4.5f);
++                if (vehicle.IsUnderCommand)
++                {
++                    Player.main.SetCurrentSub(bay.GetSubRoot());
++                    Player.main.ToNormalMode(false);
++                }
++                // Verified BZ BaseMoonpool/Launchbay_cinematic/DockBottom/playerSpawn.
++                Transform playerSpawn = bay.transform.Find("playerSpawn");
++                vehicle.OnVehicleDocked(playerSpawn != null ? playerSpawn.position : Vector3.zero);
+             }
+         }
+-        [HarmonyPostfix]
+-        [HarmonyPatch(nameof(VehicleDockingBay.OnDestroy))]
+-        public static void VehicleDockingBayOnDestroyPostfix(VehicleDockingBay __instance)
++
++        [HarmonyPrefix]
++        [HarmonyPatch("UpdateDockedPosition")]
++        private static bool UpdateDockedPositionPrefix(VehicleDockingBay __instance, Dockable dockable, float interpfraction)
+         {
+-            dockingBays.Remove(__instance);
+-        }
+-        public static List<VehicleDockingBay> dockingBays = new();
+-    }
+-
+-
+-    [HarmonyPatch(typeof(VehicleDockingBay))]
+-    public static class VehicleDockingBayTranspiler
+-    {
+-        // This transpiler ensures that StartCinematicMode is not called for newly docked ModVehicles.
+-        // This way, we can skip the animation that almost always makes the player jump through the vehicle wall.
+-        // To accomplish this, we make the following edit to the original code:
+-        /*
+-         * 
+-			if (dockedVehicle is Exosuit)
+-			{
+-				this.exosuitDockPlayerCinematic.StartCinematicMode(player);
+-			}
+-			else
+-			{
+-				this.dockPlayerCinematic.StartCinematicMode(player);
+-			}
+-         */
+-        // Becomes this:
+-        /*
+-			if (dockedVehicle is ModVehicle)
+-			{
+-			}
+-			else if (dockedVehicle is Exosuit)
+-			{
+-				this.exosuitDockPlayerCinematic.StartCinematicMode(player);
+-			}
+-			else
+-			{
+-				this.dockPlayerCinematic.StartCinematicMode(player);
+-			}
+-         */
+-        // But more accurately, this IL code:
+-        /*
+-         *  //If is Exosuit...
+-       One  IL_00B7: ldloc.0
+-       two  IL_00B8: isinst    Exosuit
+-            IL_00BD: brfalse.s IL_00CD // If not an exosuit, jump to "otherwise, do these actions"
+-            
+-            // do Exosuit actions
+-            IL_00BF: ldarg.0
+-            IL_00C0: ldfld     class PlayerCinematicController VehicleDockingBay::exosuitDockPlayerCinematic
+-            IL_00C5: ldloc.3
+-            IL_00C6: callvirt  instance void PlayerCinematicController::StartCinematicMode(class Player)
+-      eight IL_00CB: br.s      IL_00D9 // Exit the conditional block
+-
+-            // otherwise, do these actions
+-            IL_00CD: ldarg.0
+-            IL_00CE: ldfld     class PlayerCinematicController VehicleDockingBay::dockPlayerCinematic
+-            IL_00D3: ldloc.3
+-            IL_00D4: callvirt  instance void PlayerCinematicController::StartCinematicMode(class Player)
+-
+-            // this is the first line after the conditional block
+-            IL_00D9: ldarg.0
+-         */
+-        // becomes this IL code. The rest is preserved, but the Exosuit check is scooted down to make room for this check.
+-        // This check skips the whole conditional branch when the vehicle is a ModVehicle, so it does not call StartCinematicMode.
+-        /*
+-            IL_00B7: ldloc.0
+-            IL_00B8: isinst    ModVehicle
+-            IL_00BD: brfalse.s IL_00D9  // If is a ModVehicle, Exit the conditional block
+-         */
+-
+-
+-        private static (bool, object?) FindMatchingPattern(CodeInstruction one, CodeInstruction two, CodeInstruction eight)
+-        {
+-            bool oneRight = one.opcode == OpCodes.Ldloc_0;
+-            if(!oneRight) return (false, null);
+-
+-            bool twoRight = two.opcode == OpCodes.Isinst && two.operand.ToString().Contains("exosuit");
+-            if (!twoRight) return (false, null);
+-
+-            bool eightRight = eight.opcode == OpCodes.Br_S;
+-            if(!eightRight) return (false, null);
+-
+-            return (true, eight.operand);
++            ModVehicle vehicle = dockable != null ? dockable.vehicle as ModVehicle : null;
++            if (vehicle == null)
++            {
++                return true;
++            }
++            Vector3 position = __instance.dockingEndPos.position - vehicle.GetDifferenceFromCenter();
++            dockable.transform.position = Vector3.Lerp(__instance.startPosition, position, interpfraction);
++            dockable.transform.rotation = Quaternion.Lerp(__instance.startRotation,
++                __instance.dockingEndPos.rotation, interpfraction);
++            return false;
+         }
+ 
+-        [HarmonyTranspiler]
++        [HarmonyPostfix]
+         [HarmonyPatch(nameof(VehicleDockingBay.LateUpdate))]
+-        public static IEnumerable<CodeInstruction> VehicleDockingBayLateUpdateTranspiler(IEnumerable<CodeInstruction> instructions)
++        public static void LateUpdatePostfix(VehicleDockingBay __instance)
+         {
+-            List<CodeInstruction> codes = new(instructions);
+-            List<CodeInstruction> newCodes = new();// = new(codes.Count + 2);
+-            /*
+-            CodeInstruction myNOP = new(OpCodes.Nop);
+-            for (int i = 0; i < codes.Count; i++)
++            Dockable dockable = __instance.GetDockedObject();
++            ModVehicle vehicle = dockable != null ? dockable.vehicle as ModVehicle : null;
++            if (vehicle != null)
+             {
+-                newCodes.Add(myNOP);
++                vehicle.AnimateMoonPoolArms(__instance);
+             }
+-            */
+-            int endOfMatching = codes.Count - 8;
+-
+-            for (int i = 0; i < codes.Count; i++)
+-            {
+-                if(i < endOfMatching)
+-                {
+-                    if (FindMatchingPattern(codes[i], codes[i + 1], codes[i + 7]) is (true, object operand))
+-                    {
+-                        newCodes.Add(new CodeInstruction(OpCodes.Ldloc_0));
+-                        newCodes.Add(new CodeInstruction(OpCodes.Isinst, typeof(ModVehicle)));
+-                        newCodes.Add(new CodeInstruction(OpCodes.Brfalse_S, operand));
+-                    }
+-                }
+-                newCodes.Add(codes[i]);
+-            }
+-            return newCodes.AsEnumerable();
+         }
+     }
+ }
+--- SN/Patches/VehiclePatcher.cs
++++ BZ/Patches/VehiclePatcher.cs
+@@ -18,6 +18,22 @@
+          * This collection of patches generally ensures our ModVehicles behave like normal Vehicles.
+          * Each will be commented if necessary
+          */
++        // BZ compatibility: BZ Vehicle.Undock is nonvirtual and enters the native cockpit; dispatch framework vehicles to their virtual compatibility path.
++
++        [HarmonyPrefix]
++        [HarmonyPatch(nameof(Vehicle.Undock))]
++        private static bool UndockPrefix(Vehicle __instance, Player player, float yUndockedPosition, ref IEnumerator __result)
++        {
++            ModVehicle vehicle = __instance as ModVehicle;
++            if (vehicle == null)
++            {
++                return true;
++            }
++            __result = vehicle.Undock(player, yUndockedPosition);
++            return false;
++        }
++
++
+ 
+         [HarmonyPrefix]
+         [HarmonyPatch(nameof(Vehicle.OnHandClick))]
+@@ -164,44 +180,8 @@
+             return false;
+         }
+ 
+-        [HarmonyPrefix]
+-        [HarmonyPatch(nameof(Vehicle.ReAttach))]
+-        public static bool VehicleReAttachPrefix(Vehicle __instance)
+-        {
+-            if(__instance?.transform?.parent == null)
+-            {
+-                return true;
+-            }
+-            IEnumerator NotifyDockingBay(Transform baseCell)
+-            {
+-                Transform parentObj = null!;
+-                while (parentObj == null)
+-                {
+-                    if(baseCell == null)
+-                    {
+-                        yield break;
+-                    }
+-                    parentObj = baseCell.Find("BaseMoonpool(Clone)");
+-                    yield return null;
+-                }
+-                yield return null;
+-                VehicleDockingBay[]? thisBasesBays = baseCell?.GetAllComponentsInChildren<VehicleDockingBay>();
+-                const float expectedMaxDistance = 5f;
+-                if(thisBasesBays == null)
+-                {
+-                    yield break;
+-                }
+-                foreach (VehicleDockingBay bay in thisBasesBays.Where(x => x != null))
+-                {
+-                    if(Vector3.Distance(__instance.transform.position, bay.transform.position) < expectedMaxDistance)
+-                    {
+-                        bay?.DockVehicle(__instance, false);
+-                    }
+-                }
+-            }
+-            Admin.SessionManager.StartCoroutine(NotifyDockingBay(__instance.transform.parent.Find("BaseCell(Clone)")));
+-            return true;
+-        }
++        // BZ compatibility: BZ reattachment is handled by Dockable; Vehicle has no SN ReAttach callback.
++
+ 
+         [HarmonyPostfix]
+         [HarmonyPatch(nameof(Vehicle.Awake))]
+@@ -210,42 +190,7 @@
+             Admin.GameObjectManager<Vehicle>.Register(__instance);
+         }
+ 
+-        [HarmonyPrefix]
+-        [HarmonyPatch(nameof(Vehicle.UpdateEnergyRecharge))]
+-        public static bool VehicleUpdateEnergyRechargePrefix(Vehicle __instance)
+-        {
+-            ModVehicle? mv = __instance as ModVehicle;
+-            if (mv == null)
+-            {
+-                return true;
++    // BZ compatibility: BZ Dockable.UpdateEnergyRecharge handles charging through its assigned EnergyInterface; the SN Vehicle hook is absent.
+ 
+-            }
+-            bool flag = false;
+-            mv.energyInterface.GetValues(out float num, out float num2);
+-            if (mv.docked && mv.timeDocked + 4f < Time.time && num < num2)
+-            {
+-                float amount = Mathf.Min(num2 - num, num2 * 0.0025f);
+-                // Can't check mv for GetComponentInParent<PowerRelay> because mv itself has a PowerRelay component
+-                // We need to make sure we draw power from the PowerRelay above us
+-                PowerRelay componentInParent = mv.transform.parent.GetComponentInParent<PowerRelay>();
+-                if (componentInParent == null)
+-                {
+-                    Debug.LogError("vehicle is docked but can't access PowerRelay component");
+-                }
+-                componentInParent.ConsumeEnergy(amount, out float num3);
+-                if (!GameModeUtils.RequiresPower() || num3 > 0f)
+-                {
+-                    mv.energyInterface.AddEnergy(num3);
+-                    flag = true;
+-                }
+-            }
+-            if (flag)
+-            {
+-                mv.chargingSound.Play();
+-                return false;
+-            }
+-            mv.chargingSound.Stop(FMOD.Studio.STOP_MODE.ALLOWFADEOUT);
+-            return false;
+-        }
+     }
+ }
+--- SN/PluginInfo.cs
++++ BZ/PluginInfo.cs
+@@ -4,6 +4,7 @@
+     {
+         public const string PLUGIN_GUID = "com.mikjaw.subnautica.vehicleframework.mod";
+         public const string PLUGIN_NAME = "VehicleFramework";
+-        public const string PLUGIN_VERSION = $"2.0.7.{BuildInfo.BuildVersion}";
++        // BZ compatibility: ThunderKit does not run the SN csproj build-counter generator; retain a stable plugin version.
++        public const string PLUGIN_VERSION = "2.0.7.0";
+     }
+ }
+--- SN/Properties/AssemblyInfo.cs
++++ BZ/Properties/AssemblyInfo.cs
+@@ -17,3 +17,7 @@
+ // The following GUID is for the ID of the typelib if this project is exposed to COM
+ [assembly: Guid("e7b01366-4fe5-472b-a299-52f37e95ad79")]
+ 
++// BZ compatibility: ThunderKit does not apply the SN SDK project assembly defaults; explicitly preserve the consumer assembly identity.
++
++// Preserve the assembly identity expected by existing vehicle plugins.
++[assembly: AssemblyVersion("1.0.0.0")]
+--- SN/UpgradeTypes/ModVehicleArm.cs
++++ BZ/UpgradeTypes/ModVehicleArm.cs
+@@ -38,25 +38,29 @@
+         public abstract IEnumerator GetArmPrefab(IOut<GameObject> arm);
+         public virtual bool OnArmDown(ArmActionParams param, out float cooldown) // return true OnUseSuccess (false if you refuse to do the action)
+         {
+-            Logger.DebugLog("Selecting arm: " + ClassId + " on ModVehicle: " + param.vehicle.subName.name + " in slotID: " + param.slotID.ToString());
++            // BZ compatibility: BZ Vehicle lacks the inherited SN subName field; retain subName.name for framework vehicles and use vehicleName for native BZ vehicles.
++            Logger.DebugLog("Selecting arm: " + ClassId + " on ModVehicle: " + (param.vehicle is ModVehicle mv ? mv.subName.name : param.vehicle.vehicleName) + " in slotID: " + param.slotID.ToString());
+             cooldown = 0;
+             return true;
+         }
+         public virtual bool OnArmHeld(ArmActionParams param, out float cooldown) // return true OnHoldSuccess (false if you don't have "hold" logic)
+         {
+-            Logger.DebugLog("Holding arm: " + ClassId + " on ModVehicle: " + param.vehicle.subName.name + " in slotID: " + param.slotID.ToString());
++            // BZ compatibility: BZ Vehicle lacks the inherited SN subName field; retain subName.name for framework vehicles and use vehicleName for native BZ vehicles.
++            Logger.DebugLog("Holding arm: " + ClassId + " on ModVehicle: " + (param.vehicle is ModVehicle mv ? mv.subName.name : param.vehicle.vehicleName) + " in slotID: " + param.slotID.ToString());
+             cooldown = 0;
+             return true;
+         }
+         public virtual bool OnArmUp(ArmActionParams param, out float cooldown) // return true OnReleaseSuccess (basically always)
+         {
+-            Logger.DebugLog("Releasing arm: " + ClassId + " on ModVehicle: " + param.vehicle.subName.name + " in slotID: " + param.slotID.ToString());
++            // BZ compatibility: BZ Vehicle lacks the inherited SN subName field; retain subName.name for framework vehicles and use vehicleName for native BZ vehicles.
++            Logger.DebugLog("Releasing arm: " + ClassId + " on ModVehicle: " + (param.vehicle is ModVehicle mv ? mv.subName.name : param.vehicle.vehicleName) + " in slotID: " + param.slotID.ToString());
+             cooldown = 0;
+             return true;
+         }
+         public virtual bool OnArmAltUse(ArmActionParams param)
+         {
+-            Logger.DebugLog("Releasing arm: " + ClassId + " on ModVehicle: " + param.vehicle.subName.name + " in slotID: " + param.slotID.ToString());
++            // BZ compatibility: BZ Vehicle lacks the inherited SN subName field; retain subName.name for framework vehicles and use vehicleName for native BZ vehicles.
++            Logger.DebugLog("Releasing arm: " + ClassId + " on ModVehicle: " + (param.vehicle is ModVehicle mv ? mv.subName.name : param.vehicle.vehicleName) + " in slotID: " + param.slotID.ToString());
+             return false;
+         }
+ 
+--- SN/UpgradeTypes/ModVehicleUpgrade.cs
++++ BZ/UpgradeTypes/ModVehicleUpgrade.cs
+@@ -33,11 +33,12 @@
+         public virtual List<Ingredient> Recipe => new() { new Ingredient(TechType.Titanium, 1) };
+         public virtual void OnAdded(AddActionParams param)
+         {
+-            Logger.DebugLog("Adding " + ClassId + " to ModVehicle: " + param.vehicle.subName.name + " in slotID: " + param.slotID.ToString());
++            // BZ compatibility: BZ Vehicle lacks the inherited SN subName field; retain subName.name for framework vehicles and use vehicleName for native BZ vehicles.
++            Logger.DebugLog("Adding " + ClassId + " to ModVehicle: " + (param.vehicle is ModVehicle mv ? mv.subName.name : param.vehicle.vehicleName) + " in slotID: " + param.slotID.ToString());
+         }
+         public virtual void OnRemoved(AddActionParams param)
+         {
+-            Logger.DebugLog("Removing " + ClassId + " to ModVehicle: " + param.vehicle.subName.name + " in slotID: " + param.slotID.ToString());
++            Logger.DebugLog("Removing " + ClassId + " to ModVehicle: " + (param.vehicle is ModVehicle mv ? mv.subName.name : param.vehicle.vehicleName) + " in slotID: " + param.slotID.ToString());
+         }
+         public virtual void OnCyclops(AddActionParams param)
+         {
+--- SN/UpgradeTypes/SelectableChargeableUpgrade.cs
++++ BZ/UpgradeTypes/SelectableChargeableUpgrade.cs
+@@ -15,7 +15,8 @@
+         public virtual float EnergyCost => 0;
+         public virtual void OnSelected(SelectableChargeableActionParams param)
+         {
+-            Logger.DebugLog("Selecting-Charging " + ClassId + " on ModVehicle: " + param.vehicle.subName.name + " in slotID: " + param.slotID.ToString());
++            // BZ compatibility: BZ Vehicle lacks the inherited SN subName field; retain subName.name for framework vehicles and use vehicleName for native BZ vehicles.
++            Logger.DebugLog("Selecting-Charging " + ClassId + " on ModVehicle: " + (param.vehicle is ModVehicle mv ? mv.subName.name : param.vehicle.vehicleName) + " in slotID: " + param.slotID.ToString());
+         }
+     }
+ }
+--- SN/UpgradeTypes/SelectableUpgrade.cs
++++ BZ/UpgradeTypes/SelectableUpgrade.cs
+@@ -15,7 +15,8 @@
+         public virtual float EnergyCost => 0;
+         public virtual void OnSelected(SelectableActionParams param)
+         {
+-            Logger.DebugLog("Selecting " + ClassId + " on ModVehicle: " + param.vehicle.subName.name + " in slotID: " + param.slotID.ToString());
++            // BZ compatibility: BZ Vehicle lacks the inherited SN subName field; retain subName.name for framework vehicles and use vehicleName for native BZ vehicles.
++            Logger.DebugLog("Selecting " + ClassId + " on ModVehicle: " + (param.vehicle is ModVehicle mv ? mv.subName.name : param.vehicle.vehicleName) + " in slotID: " + param.slotID.ToString());
+         }
+     }
+ }
+--- SN/UpgradeTypes/ToggleableUpgrade.cs
++++ BZ/UpgradeTypes/ToggleableUpgrade.cs
+@@ -16,7 +16,8 @@
+         public virtual float EnergyCostPerActivation => 0;
+         public virtual void OnRepeat(ToggleActionParams param)
+         {
+-            Logger.DebugLog("Selecting " + ClassId + " on ModVehicle: " + param.vehicle.subName.name + " in slotID: " + param.slotID.ToString());
++            // BZ compatibility: BZ Vehicle lacks the inherited SN subName field; retain subName.name for framework vehicles and use vehicleName for native BZ vehicles.
++            Logger.DebugLog("Selecting " + ClassId + " on ModVehicle: " + (param.vehicle is ModVehicle mv ? mv.subName.name : param.vehicle.vehicleName) + " in slotID: " + param.slotID.ToString());
+         }
+     }
+ }
+--- SN/VehicleBuilding/BuildBotManager.cs
++++ BZ/VehicleBuilding/BuildBotManager.cs
+@@ -9,7 +9,9 @@
+     //SetupBuildBotPaths is invoked by Player.Start
+     public static class BuildBotManager
+     {
+-        private static Color OriginalConstructingGhostColor = ((Material)Resources.Load("Materials/constructingGhost")).color;
++        // BZ compatibility: BZ construction materials are loaded with the Prawn donor, not through the SN Resources path.
++        private static Material constructingGhostMaterial;
++        private static Color originalConstructingGhostColor;
+ 
+         public static void SetupBuildBotBeamPoints(GameObject mv)
+         {
+@@ -34,12 +36,13 @@
+         }
+         public static IEnumerator SetupVFXConstructing(GameObject go)
+         {
+-            yield return Admin.SessionManager.StartCoroutine(SeamothHelper.EnsureSeamoth());
+-            if (SeamothHelper.Seamoth == null)
+-            {
+-                throw Admin.SessionManager.Fatal("SeamothHelper.Seamoth is null in BuildBotManager.SetupVFXConstructing!");
++            // BZ compatibility: BZ has no supported Seamoth donor; copy construction effects from the native Prawn.
++            yield return BelowZeroVehicleAssets.EnsureLoaded();
++            if (BelowZeroVehicleAssets.Prawn == null)
++            {
++                throw Admin.SessionManager.Fatal("BelowZeroVehicleAssets.Prawn is null in BuildBotManager.SetupVFXConstructing!");
+             }   
+-            GameObject seamoth = SeamothHelper.Seamoth;
++            GameObject seamoth = BelowZeroVehicleAssets.Prawn;
+             VFXConstructing seamothVFXC = seamoth.GetComponent<VFXConstructing>();
+             VFXConstructing rocketPlatformVfx = seamoth.GetComponentInChildren<VFXConstructing>();
+             VFXConstructing vfxc = go.EnsureComponent<VFXConstructing>();
+@@ -47,6 +50,13 @@
+             ModVehicle mv = go.GetComponent<ModVehicle>();
+             vfxc.timeToConstruct = mv == null ? 10f : mv.TimeToConstruct;
+ 
++            // BZ compatibility: Cache the BZ donor ghost material so color changes and reset affect the actual construction material.
++            if (constructingGhostMaterial == null)
++            {
++                constructingGhostMaterial = seamothVFXC.ghostMaterial;
++                originalConstructingGhostColor = constructingGhostMaterial.color;
++            }
++            vfxc.ghostMaterial = constructingGhostMaterial;
+             vfxc.alphaTexture = seamothVFXC.alphaTexture;
+             vfxc.alphaDetailTexture = seamothVFXC.alphaDetailTexture;
+             vfxc.wireColor = seamothVFXC.wireColor;
+@@ -59,6 +69,9 @@
+             vfxc.surfaceSplashVelocity = rocketPlatformVfx.surfaceSplashVelocity;
+ 
+             vfxc.heightOffset = seamothVFXC.heightOffset;
++            // BZ compatibility: BZ VFXConstructing adds local pose offsets; keep effects aligned with the authored custom hull.
++            vfxc.localOffset = Vector3.zero;
++            vfxc.localRotation = Vector3.zero;
+             vfxc.constructSound = seamothVFXC.constructSound;
+             vfxc.delay = 5f; // the time it takes for the buildbots to fly out and begin
+             vfxc.isDone = false;
+@@ -253,8 +266,11 @@
+         }
+         public static void ResetGhostMaterial()
+         {
+-            Material ghostMat = (Material)Resources.Load("Materials/constructingGhost");
+-            ghostMat.color = OriginalConstructingGhostColor;
++            // BZ compatibility: Reset the cached BZ donor material only after asynchronous donor loading has completed.
++            if (constructingGhostMaterial != null)
++            {
++                constructingGhostMaterial.color = originalConstructingGhostColor;
++            }
+         }
+     }
+ 
+--- SN/VehicleBuilding/HUDBuilder.cs
++++ BZ/VehicleBuilding/HUDBuilder.cs
+@@ -76,10 +76,13 @@
+ 
+         public static void BuildNormalHUD()
+         {
+-            // copy the seamoth hud for now
+-            GameObject seamothHUDElementsRoot = uGUI.main.transform.Find("ScreenCanvas/HUD/Content/Seamoth").gameObject;
++            // Use the native BZ Prawn HUD layout for framework telemetry.
++            GameObject seamothHUDElementsRoot = uGUI.main.transform.Find("ScreenCanvas/HUD/Content/Exosuit").gameObject;
+             GameObject mvHUDElementsRoot = GameObject.Instantiate(seamothHUDElementsRoot, uGUI.main.transform.Find("ScreenCanvas/HUD/Content"));
+             mvHUDElementsRoot.name = "ModVehicle";
++            // The donor HUD also contains Prawn-only thrust indicators.
++            mvHUDElementsRoot.transform.Find("ThrustBar").gameObject.SetActive(false);
++            mvHUDElementsRoot.transform.Find("ThrustBarBorder").gameObject.SetActive(false);
+             Vector3 offset = mvHUDElementsRoot.transform.localPosition;
+             mvHUDElementsRoot.transform.localPosition = Vector3.zero;
+ 
+@@ -100,10 +103,13 @@
+         }
+         public static void BuildStorageHUD()
+         {
+-            // copy the seamoth hud for now
+-            GameObject seamothHUDElementsRoot = uGUI.main.transform.Find("ScreenCanvas/HUD/Content/Seamoth").gameObject;
++            // Use the native BZ Prawn HUD layout for framework telemetry.
++            GameObject seamothHUDElementsRoot = uGUI.main.transform.Find("ScreenCanvas/HUD/Content/Exosuit").gameObject;
+             GameObject mvHUDElementsRoot = GameObject.Instantiate(seamothHUDElementsRoot, uGUI.main.transform.Find("ScreenCanvas/HUD/Content"));
+             mvHUDElementsRoot.name = "ModVehicleStorage";
++            // The donor HUD also contains Prawn-only thrust indicators.
++            mvHUDElementsRoot.transform.Find("ThrustBar").gameObject.SetActive(false);
++            mvHUDElementsRoot.transform.Find("ThrustBarBorder").gameObject.SetActive(false);
+             Vector3 offset = mvHUDElementsRoot.transform.localPosition;
+             mvHUDElementsRoot.transform.localPosition = Vector3.zero;
+ 
+--- SN/VehicleBuilding/VehicleBuilder.cs
++++ BZ/VehicleBuilding/VehicleBuilder.cs
+@@ -39,7 +39,8 @@
+         internal static IEnumerator Prefabricate(ModVehicle mv, PingType pingType, bool verbose)
+         {
+             VehicleRegistrar.VerboseLog(VehicleRegistrar.LogType.Log, verbose, "Prefabricating the " + mv.gameObject.name);
+-            yield return Admin.SessionManager.StartCoroutine(SeamothHelper.EnsureSeamoth());
++            // BZ compatibility: Load BZ Prawn/Seatruck donors instead of the unsupported SN Seamoth.
++            yield return BelowZeroVehicleAssets.EnsureLoaded();
+             if(!Instrument(mv, pingType))
+             {
+                 Logger.Error("Failed to instrument the vehicle: " + mv.gameObject.name);
+@@ -102,13 +103,14 @@
+                     {
+                         vs.Container.SetActive(false);
+ 
+-                        if (SeamothHelper.Seamoth == null)
++                        // BZ compatibility: BZ Prawn storage supplies native open/close sounds in place of SeamothStorageInput.
++                        if (BelowZeroVehicleAssets.Prawn == null)
+                         {
+-                            throw Admin.SessionManager.Fatal("SeamothHelper.Seamoth is null! Did you forget to call SeamothHelper.EnsureSeamoth()?");
++                            throw Admin.SessionManager.Fatal("BelowZeroVehicleAssets.Prawn is null! Did you forget to call BelowZeroVehicleAssets.EnsureLoaded()?");
+                         }
+ 
+-                        FMODAsset storageCloseSound = SeamothHelper.Seamoth.transform.Find("Storage/Storage1").GetComponent<SeamothStorageInput>().closeSound;
+-                        FMODAsset storageOpenSound = SeamothHelper.Seamoth.transform.Find("Storage/Storage1").GetComponent<SeamothStorageInput>().openSound;
++                        FMODAsset storageCloseSound = BelowZeroVehicleAssets.StorageTemplate.closeSound;
++                        FMODAsset storageOpenSound = BelowZeroVehicleAssets.StorageTemplate.openSound;
+                         var inp = vs.Container.EnsureComponent<ModularStorageInput>();
+                         inp.mv = mv;
+                         inp.slotID = iter;
+@@ -219,13 +221,12 @@
+         }
+         internal static void SetupEnergyInterface(ModVehicle mv)
+         {
+-            if (SeamothHelper.Seamoth == null)
+-            {
+-                throw Admin.SessionManager.Fatal("SeamothHelper.Seamoth is null! Did you forget to call SeamothHelper.EnsureSeamoth()?");
+-            }
+-            var seamothEnergyMixin = SeamothHelper.Seamoth.GetComponent<EnergyMixin>();
+-            mv.chargingSound = mv.gameObject.AddComponent<FMOD_CustomLoopingEmitter>();
+-            mv.chargingSound.asset = SeamothHelper.Seamoth.GetComponent<SeaMoth>().chargingSound.asset;
++            // BZ compatibility: BZ Prawn supplies battery settings; charging belongs to Dockable rather than a Seamoth sound emitter.
++            if (BelowZeroVehicleAssets.Prawn == null)
++            {
++                throw Admin.SessionManager.Fatal("BelowZeroVehicleAssets.Prawn is null! Did you forget to call BelowZeroVehicleAssets.EnsureLoaded()?");
++            }
++            EnergyMixin batteryTemplate = BelowZeroVehicleAssets.BatteryTemplate;
+             var eInterf = mv.gameObject.EnsureComponent<EnergyInterface>();
+             List<EnergyMixin> energyMixins = new();
+             if (mv.Batteries == null || mv.Batteries.Count == 0)
+@@ -233,13 +234,14 @@
+                 // Configure energy mixin for this battery slot
+                 var energyMixin = mv.gameObject.AddComponent<ForeverBattery>();
+                 energyMixin.storageRoot = mv.StorageRootObject.GetComponent<ChildObjectIdentifier>();
+-                energyMixin.defaultBattery = seamothEnergyMixin.defaultBattery;
+-                energyMixin.compatibleBatteries = seamothEnergyMixin.compatibleBatteries;
+-                energyMixin.soundPowerUp = seamothEnergyMixin.soundPowerUp;
+-                energyMixin.soundPowerDown = seamothEnergyMixin.soundPowerDown;
+-                energyMixin.soundBatteryAdd = seamothEnergyMixin.soundBatteryAdd;
+-                energyMixin.soundBatteryRemove = seamothEnergyMixin.soundBatteryRemove;
+-                energyMixin.batteryModels = seamothEnergyMixin.batteryModels;
++                // BZ compatibility: Keep BZ donor collections and models game-owned; BatteryProxy creates vehicle-owned visuals asynchronously.
++                energyMixin.defaultBattery = batteryTemplate.defaultBattery;
++                energyMixin.compatibleBatteries = new List<TechType>(batteryTemplate.compatibleBatteries);
++                energyMixin.soundPowerUp = batteryTemplate.soundPowerUp;
++                energyMixin.soundPowerDown = batteryTemplate.soundPowerDown;
++                energyMixin.soundBatteryAdd = batteryTemplate.soundBatteryAdd;
++                energyMixin.soundBatteryRemove = batteryTemplate.soundBatteryRemove;
++                energyMixin.batteryModels = Array.Empty<EnergyMixin.BatteryModels>();
+                 energyMixin.controlledObjects = Array.Empty<GameObject>();
+                 energyMixins.Add(energyMixin);
+                 eInterf.sources = energyMixins.ToArray();
+@@ -251,13 +253,18 @@
+                 // Configure energy mixin for this battery slot
+                 var energyMixin = vb.BatterySlot.EnsureComponent<EnergyMixin>();
+                 energyMixin.storageRoot = mv.StorageRootObject.GetComponent<ChildObjectIdentifier>();
+-                energyMixin.defaultBattery = seamothEnergyMixin.defaultBattery;
+-                energyMixin.compatibleBatteries = seamothEnergyMixin.compatibleBatteries;
+-                energyMixin.soundPowerUp = seamothEnergyMixin.soundPowerUp;
+-                energyMixin.soundPowerDown = seamothEnergyMixin.soundPowerDown;
+-                energyMixin.soundBatteryAdd = seamothEnergyMixin.soundBatteryAdd;
+-                energyMixin.soundBatteryRemove = seamothEnergyMixin.soundBatteryRemove;
+-                energyMixin.batteryModels = seamothEnergyMixin.batteryModels;
++                // BZ compatibility: Keep BZ donor collections and models game-owned; initialize controlled objects before native battery callbacks.
++                energyMixin.defaultBattery = batteryTemplate.defaultBattery;
++                energyMixin.compatibleBatteries = new List<TechType>(batteryTemplate.compatibleBatteries);
++                energyMixin.soundPowerUp = batteryTemplate.soundPowerUp;
++                energyMixin.soundPowerDown = batteryTemplate.soundPowerDown;
++                energyMixin.soundBatteryAdd = batteryTemplate.soundBatteryAdd;
++                energyMixin.soundBatteryRemove = batteryTemplate.soundBatteryRemove;
++                if (energyMixin.controlledObjects is null)
++                {
++                    energyMixin.controlledObjects = Array.Empty<GameObject>();
++                }
++                energyMixin.batteryModels = Array.Empty<EnergyMixin.BatteryModels>();
+                 energyMixins.Add(energyMixin);
+                 var tmp = vb.BatterySlot.EnsureComponent<VehicleBatteryInput>();
+                 tmp.mixin = energyMixin;
+@@ -271,25 +278,16 @@
+         }
+         internal static void SetupLightSounds(ModVehicle mv)
+         {
+-            if (SeamothHelper.Seamoth == null)
+-            {
+-                throw Admin.SessionManager.Fatal("SeamothHelper.Seamoth is null! Did you forget to call SeamothHelper.EnsureSeamoth()?");
+-            }
+-            FMOD_StudioEventEmitter[] fmods = SeamothHelper.Seamoth.GetComponents<FMOD_StudioEventEmitter>();
+-            foreach (FMOD_StudioEventEmitter fmod in fmods.Where(x => x?.asset != null))
+-            {
+-                if (fmod.asset.name == "seamoth_light_on")
+-                {
+-                    var ce = mv.gameObject.AddComponent<FMOD_CustomEmitter>();
+-                    ce.asset = fmod.asset;
+-                    mv.LightsOnSound ??= ce;
+-                }
+-                else if (fmod.asset.name == "seamoth_light_off")
+-                {
+-                    var ce = mv.gameObject.AddComponent<FMOD_CustomEmitter>();
+-                    ce.asset = fmod.asset;
+-                    mv.LightsOffSound ??= ce;
+-                }
++            // BZ compatibility: BZ headlight sounds are supplied by SeaTruckLights instead of Seamoth emitters.
++            if (mv.LightsOnSound == null)
++            {
++                mv.LightsOnSound = mv.gameObject.AddComponent<FMOD_CustomEmitter>();
++                mv.LightsOnSound.asset = BelowZeroVehicleAssets.LightSounds.onSound;
++            }
++            if (mv.LightsOffSound == null)
++            {
++                mv.LightsOffSound = mv.gameObject.AddComponent<FMOD_CustomEmitter>();
++                mv.LightsOffSound.asset = BelowZeroVehicleAssets.LightSounds.offSound;
+             }
+         }
+         internal static void SetupLights(ModVehicle mv, List<VehicleFloodLight>? lights)
+@@ -298,15 +296,18 @@
+             {
+                 return;
+             }
+-            if (SeamothHelper.Seamoth == null)
+-            {
+-                throw Admin.SessionManager.Fatal("SeamothHelper.Seamoth is null! Did you forget to call SeamothHelper.EnsureSeamoth()?");
+-            }
+-            GameObject seamothHeadLight = SeamothHelper.Seamoth.transform.Find("lights_parent/light_left").gameObject;
++            // BZ compatibility: BZ Prawn supplies light quality; bind the copied quality component to the custom light.
++            if (BelowZeroVehicleAssets.Prawn == null)
++            {
++                throw Admin.SessionManager.Fatal("BelowZeroVehicleAssets.Prawn is null! Did you forget to call BelowZeroVehicleAssets.EnsureLoaded()?");
++            }
+             foreach (VehicleFloodLight pc in lights)
+             {
+-                CopyComponent(seamothHeadLight.GetComponent<LightShadowQuality>(), pc.Light);
++
+                 var thisLight = pc.Light.EnsureComponent<Light>();
++                LightShadowQuality quality = pc.Light.EnsureComponent<LightShadowQuality>();
++                quality.qualityPairs = BelowZeroVehicleAssets.LightQuality.qualityPairs;
++                quality.light = thisLight;
+                 thisLight.type = LightType.Spot;
+                 thisLight.spotAngle = pc.Angle;
+                 thisLight.innerSpotAngle = pc.Angle * .75f;
+@@ -322,47 +323,14 @@
+         }
+         internal static void SetupVolumetricLights(ModVehicle mv)
+         {
+-            if (SeamothHelper.Seamoth == null)
+-            {
+-                throw Admin.SessionManager.Fatal("SeamothHelper.Seamoth is null! Did you forget to call SeamothHelper.EnsureSeamoth()?");
+-            }
+-            GameObject seamothHeadLight = SeamothHelper.Seamoth.transform.Find("lights_parent/light_left").gameObject;
+-            Transform seamothVL = SeamothHelper.Seamoth.transform.Find("lights_parent/light_left/x_FakeVolumletricLight"); // sic
+-            MeshFilter seamothVLMF = seamothVL.GetComponent<MeshFilter>();
+-            MeshRenderer seamothVLMR = seamothVL.GetComponent<MeshRenderer>();
+-            List<VehicleFloodLight> theseLights = mv.HeadLights ?? new();
+-            if(mv is VehicleTypes.Submarine subma && subma.FloodLights != null)
+-            {
+-                theseLights.AddRange(subma.FloodLights);
+-            }
+-            foreach (VehicleFloodLight pc in theseLights)
+-            {
+-                GameObject volumetricLight = new("VolumetricLight");
+-                volumetricLight.transform.SetParent(pc.Light.transform);
+-                volumetricLight.transform.localPosition = Vector3.zero;
+-                volumetricLight.transform.localEulerAngles = Vector3.zero;
+-                volumetricLight.transform.localScale = seamothVL.localScale;
+-
+-                var lvlMeshFilter = volumetricLight.AddComponent<MeshFilter>();
+-                lvlMeshFilter.mesh = seamothVLMF.mesh;
+-                lvlMeshFilter.sharedMesh = seamothVLMF.sharedMesh;
+-
+-                var lvlMeshRenderer = volumetricLight.AddComponent<MeshRenderer>();
+-                lvlMeshRenderer.material = seamothVLMR.material;
+-                lvlMeshRenderer.sharedMaterial = seamothVLMR.sharedMaterial;
+-                lvlMeshRenderer.shadowCastingMode = seamothVLMR.shadowCastingMode;
+-                lvlMeshRenderer.renderingLayerMask = seamothVLMR.renderingLayerMask;
+-
+-                var leftVFX = CopyComponent(seamothHeadLight.GetComponent<VFXVolumetricLight>(), pc.Light) ??
+-                    throw Admin.SessionManager.Fatal($"Failed to copy VFXVolumetricLight from {seamothHeadLight.name} to {pc.Light.name}!");
+-                leftVFX.lightSource = pc.Light.GetComponent<Light>();
+-                leftVFX.color = pc.Color;
+-                leftVFX.volumGO = volumetricLight;
+-                leftVFX.volumRenderer = lvlMeshRenderer;
+-                leftVFX.volumMeshFilter = lvlMeshFilter;
+-                leftVFX.angle = (int)pc.Angle;
+-                leftVFX.range = pc.Range;
+-                mv.volumetricLights.Add(volumetricLight);
++            // BZ compatibility: BZ donors do not contain the SN volumetric cone mesh; retain any authored effects.
++            mv.volumetricLights.Clear();
++            foreach (VFXVolumetricLight light in mv.GetComponentsInChildren<VFXVolumetricLight>(true))
++            {
++                if (light.volumGO != null)
++                {
++                    mv.volumetricLights.Add(light.volumGO);
++                }
+             }
+         }
+         internal static void SetupLiveMixin(ModVehicle mv)
+@@ -375,7 +343,7 @@
+             // NEWNEW
+             // What's going to happen when a vdehicle dies now?
+             //lmData.explodeOnDestroy = true;
+-            lmData.invincibleInCreative = true;
++            // BZ compatibility: BZ LiveMixinData has no invincibleInCreative member; native BZ damage rules handle game modes.
+             lmData.weldable = true;
+             lmData.minDamageForSound = 20f;
+             /*
+@@ -427,25 +395,29 @@
+                     mv.VFEngine ??= mv.gameObject.AddComponent<CricketEngine>();
+                     break;
+             }
+-            if (SeamothHelper.Seamoth == null)
+-            {
+-                throw Admin.SessionManager.Fatal("SeamothHelper.Seamoth is null! Did you forget to call SeamothHelper.EnsureSeamoth()?");
+-            }
+-            mv.splashSound = SeamothHelper.Seamoth.GetComponent<SeaMoth>().splashSound;
++            // BZ compatibility: use Prawn physics/splash assets; restore the SN Seamoth drag settings below.
++            if (BelowZeroVehicleAssets.Prawn == null)
++            {
++                throw Admin.SessionManager.Fatal("BelowZeroVehicleAssets.Prawn is null! Did you forget to call BelowZeroVehicleAssets.EnsureLoaded()?");
++            }
++            mv.splashSound = BelowZeroVehicleAssets.Prawn.GetComponent<Exosuit>().splashSound;
+             //atrama.vehicle.bubbles = CopyComponent<ParticleSystem>(seamoth.GetComponent<SeaMoth>().bubbles, atrama.vehicle.gameObject);
+         }
+         internal static void SetupWorldForces(ModVehicle mv)
+         {
+-            if (SeamothHelper.Seamoth == null)
+-            {
+-                throw Admin.SessionManager.Fatal("SeamothHelper.Seamoth is null! Did you forget to call SeamothHelper.EnsureSeamoth()?");
+-            }
+-            mv.worldForces = CopyComponent<WorldForces>(SeamothHelper.Seamoth.GetComponent<SeaMoth>().worldForces, mv.gameObject)
+-                ?? throw Admin.SessionManager.Fatal($"Failed to copy WorldForces from {SeamothHelper.Seamoth.name} to {mv.gameObject.name}!");
++            if (BelowZeroVehicleAssets.Prawn == null)
++            {
++                throw Admin.SessionManager.Fatal("BelowZeroVehicleAssets.Prawn is null! Did you forget to call BelowZeroVehicleAssets.EnsureLoaded()?");
++            }
++            mv.worldForces = CopyComponent<WorldForces>(BelowZeroVehicleAssets.Prawn.GetComponent<WorldForces>(), mv.gameObject)
++                ?? throw Admin.SessionManager.Fatal($"Failed to copy WorldForces from {BelowZeroVehicleAssets.Prawn.name} to {mv.gameObject.name}!");
+             mv.worldForces.useRigidbody = mv.useRigidbody;
+             mv.worldForces.underwaterGravity = 0f;
+             mv.worldForces.aboveWaterGravity = 9.8f;
+             mv.worldForces.waterDepth = 0f;
++            // BZ compatibility: Prawn uses handleDrag=false/underwaterDrag=2; the SN Seamoth donor uses true/1.
++            mv.worldForces.handleDrag = true;
++            mv.worldForces.underwaterDrag = 1f;
+         }
+         internal static void SetupHudPing(ModVehicle mv, PingType pingType)
+         {
+@@ -459,11 +431,12 @@
+         {
+             var ce = mv.gameObject.AddComponent<FMOD_CustomEmitter>();
+             ce.restartOnPlay = true;
+-            if (SeamothHelper.Seamoth == null)
+-            {
+-                throw Admin.SessionManager.Fatal("SeamothHelper.Seamoth is null! Did you forget to call SeamothHelper.EnsureSeamoth()?");
+-            }
+-            foreach (var thisCE in SeamothHelper.Seamoth.GetComponentsInChildren<FMOD_CustomEmitter>())
++            // BZ compatibility: BZ Prawn supplies the native crush-damage sound.
++            if (BelowZeroVehicleAssets.Prawn == null)
++            {
++                throw Admin.SessionManager.Fatal("BelowZeroVehicleAssets.Prawn is null! Did you forget to call BelowZeroVehicleAssets.EnsureLoaded()?");
++            }
++            foreach (var thisCE in BelowZeroVehicleAssets.Prawn.GetComponentsInChildren<FMOD_CustomEmitter>())
+             {
+                 if (thisCE.name == "crushDamageSound")
+                 {
+@@ -493,19 +466,20 @@
+                 return;
+             }
+             // Enable water clipping for proper interaction with the surface of the ocean
+-            if (SeamothHelper.Seamoth == null)
+-            {
+-                throw Admin.SessionManager.Fatal("SeamothHelper.Seamoth is null! Did you forget to call SeamothHelper.EnsureSeamoth()?");
+-            }
+-            WaterClipProxy seamothWCP = SeamothHelper.Seamoth.GetComponentInChildren<WaterClipProxy>();
++            // BZ compatibility: BZ Seatruck supplies the water-clip material/layer; keep the framework box shape.
++            if (BelowZeroVehicleAssets.Prawn == null)
++            {
++                throw Admin.SessionManager.Fatal("BelowZeroVehicleAssets.Prawn is null! Did you forget to call BelowZeroVehicleAssets.EnsureLoaded()?");
++            }
++            WaterClipProxy waterClipTemplate = BelowZeroVehicleAssets.WaterClipTemplate;
+             foreach (GameObject proxy in mv.WaterClipProxies)
+             {
+                 WaterClipProxy waterClip = proxy.AddComponent<WaterClipProxy>();
+                 waterClip.shape = WaterClipProxy.Shape.Box;
+-                //"""Apply the seamoth's clip material. No idea what shader it uses or what settings it actually has, so this is an easier option. Reuse the game's assets.""" -Lee23
+-                waterClip.clipMaterial = seamothWCP.clipMaterial;
++                // Retain the authored box shape while reusing BZ's clip material and layer.
++                waterClip.clipMaterial = waterClipTemplate.clipMaterial;
+                 //"""You need to do this. By default the layer is 0. This makes it displace everything in the default rendering layer. We only want to displace water.""" -Lee23
+-                waterClip.gameObject.layer = seamothWCP.gameObject.layer;
++                waterClip.gameObject.layer = waterClipTemplate.gameObject.layer;
+             }
+         }
+         internal static void SetupSubName(ModVehicle mv)
+@@ -519,16 +493,12 @@
+         }
+         internal static void SetupCollisionSound(ModVehicle mv)
+         {
+-            var colsound = mv.gameObject.EnsureComponent<CollisionSound>();
+-            if (SeamothHelper.Seamoth == null)
+-            {
+-                throw Admin.SessionManager.Fatal("SeamothHelper.Seamoth is null! Did you forget to call SeamothHelper.EnsureSeamoth()?");
+-            }
+-            var seamothColSound = SeamothHelper.Seamoth.GetComponent<CollisionSound>();
+-            colsound.hitSoundSmall = seamothColSound.hitSoundSmall;
+-            colsound.hitSoundSlow = seamothColSound.hitSoundSlow;
+-            colsound.hitSoundMedium = seamothColSound.hitSoundMedium;
+-            colsound.hitSoundFast = seamothColSound.hitSoundFast;
++            // BZ compatibility: BZ has no live Seamoth collision-sound component; reuse available native FMOD events.
++            CollisionSound sound = mv.gameObject.EnsureComponent<CollisionSound>();
++            sound.hitSoundSmall = BelowZeroVehicleAssets.SmallImpactSound;
++            sound.hitSoundSlow = BelowZeroVehicleAssets.Prawn.GetComponent<SoundOnDamage>().sound;
++            sound.hitSoundMedium = BelowZeroVehicleAssets.MediumImpactSound;
++            sound.hitSoundFast = BelowZeroVehicleAssets.FastImpactSound;
+         }
+         internal static void SetupOutOfBoundsWarp(ModVehicle mv)
+         {
+@@ -545,11 +515,12 @@
+             // TODO: this might not work, might need to put it in a VehicleStatusListener
+             var sod = mv.gameObject.EnsureComponent<SoundOnDamage>();
+             sod.damageType = DamageType.Normal;
+-            if (SeamothHelper.Seamoth == null)
+-            {
+-                throw Admin.SessionManager.Fatal("SeamothHelper.Seamoth is null! Did you forget to call SeamothHelper.EnsureSeamoth()?");
+-            }
+-            sod.sound = SeamothHelper.Seamoth.GetComponent<SoundOnDamage>().sound;
++            // BZ compatibility: BZ Prawn supplies the native damage sound.
++            if (BelowZeroVehicleAssets.Prawn == null)
++            {
++                throw Admin.SessionManager.Fatal("BelowZeroVehicleAssets.Prawn is null! Did you forget to call BelowZeroVehicleAssets.EnsureLoaded()?");
++            }
++            sod.sound = BelowZeroVehicleAssets.Prawn.GetComponent<SoundOnDamage>().sound;
+         }
+         internal static void SetupDealDamageOnImpact(ModVehicle mv)
+         {
+@@ -576,11 +547,7 @@
+ 
+             // add temperaturedamage
+             var tempdamg = mv.gameObject.EnsureComponent<TemperatureDamage>();
+-            if (SeamothHelper.Seamoth == null)
+-            {
+-                throw Admin.SessionManager.Fatal("SeamothHelper.Seamoth is null! Did you forget to call SeamothHelper.EnsureSeamoth()?");
+-            }
+-            tempdamg.lavaDatabase = SeamothHelper.Seamoth.GetComponent<TemperatureDamage>().lavaDatabase;
++            // BZ compatibility: TemperatureDamage has no lavaDatabase field; no donor lookup is needed.
+             tempdamg.liveMixin = mv.liveMixin;
+             tempdamg.baseDamagePerSecond = 2.0f; // 10 times what the seamoth takes, since the Atrama 
+             // the following configurations are the same values the seamoth takes
+@@ -685,6 +652,21 @@
+             SetupLightSounds(mv);
+             SetupLiveMixin(mv);
+             SetupRigidbody(mv);
++            // BZ compatibility: BZ Vehicle/Dockable require initialized docking arrays and explicit vehicle, rigidbody and energy links.
++            if (mv.disableOnDock is null)
++            {
++                mv.disableOnDock = System.Array.Empty<GameObject>();
++            }
++            if (mv.disableDockedColliders is null)
++            {
++                mv.disableDockedColliders = System.Array.Empty<Collider>();
++            }
++            Dockable dockable = mv.gameObject.EnsureComponent<Dockable>();
++            // BZ Vehicle.OnPilotModeBegin uses this reference to notify and release the docking bay.
++            mv.dockable = dockable;
++            dockable.vehicle = mv;
++            dockable.rb = mv.useRigidbody;
++            dockable.energyInterface = mv.energyInterface;
+             SetupWorldForces(mv);
+             SetupHudPing(mv, pingType);
+             SetupCrushDamage(mv); // must be after liveMixin
+@@ -697,7 +679,11 @@
+             SetupDamageComponents(mv);
+             SetupLavaLarvaAttachPoints(mv);
+             SetupDenyBuildingTags(mv);
+-            mv.collisionModel = mv.CollisionModel;
++            // BZ compatibility: BZ Vehicle accepts one collision-model object; the serialized group preserves the framework array contract and clone remapping.
++            GameObject collisionGroup = new GameObject("VehicleCollisionGroup");
++            collisionGroup.transform.SetParent(mv.transform, false);
++            collisionGroup.AddComponent<VehicleCollisionGroup>().Configure(mv.CollisionModel);
++            mv.collisionModel = collisionGroup;
+ 
+             switch (mv)
+             {
+@@ -729,15 +715,11 @@
+             {
+                 return;
+             }
+-            if (SeamothHelper.Seamoth == null)
+-            {
+-                throw Admin.SessionManager.Fatal("SeamothHelper.Seamoth is null! Did you forget to call SeamothHelper.EnsureSeamoth()?");
+-            }
+             // Add the [marmoset] shader to all renderers
+-            foreach (var renderer in mv.gameObject.GetComponentsInChildren<Renderer>(true).Where(x => mv.CanopyWindows.Contains(x.gameObject)))
+-            {
+-                var seamothGlassMaterial = SeamothHelper.Seamoth.transform.Find("Model/Submersible_SeaMoth/Submersible_seaMoth_geo/Submersible_SeaMoth_glass_interior_geo").GetComponent<SkinnedMeshRenderer>().material;
+-                renderer.material = seamothGlassMaterial; // this is the right line
++            foreach (Renderer renderer in mv.gameObject.GetComponentsInChildren<Renderer>(true).Where(x => mv.CanopyWindows.Contains(x.gameObject)))
++            {
++                // BZ compatibility: use framework-owned Seatruck glass because the SN Seamoth material is unavailable.
++                renderer.material = BelowZeroVehicleAssets.GlassMaterial;
+             }
+         }
+         internal static void ApplyShaders(ModVehicle mv, Shader shader)
+--- SN/VehicleChildComponents/BatteryProxy.cs
++++ BZ/VehicleChildComponents/BatteryProxy.cs
+@@ -21,52 +21,51 @@
+             model.mixin = energyMixin;
+         }
+ 
+-        public void Awake()
+-        {
+-            Admin.SessionManager.StartCoroutine(GetSeamothBitsASAP());
+-        }
++        // BZ compatibility: BZ replaces the Seamoth donor with Prawn; defer Awake initialization and create owned models in SN proxy units.
++        /// <summary>
++        /// Begins initializing the proxy visuals after the creator assigns its references.
++        /// </summary>
++        public void Awake() => Admin.SessionManager.StartCoroutine(GetSeamothBitsASAP());
++
++        /// <summary>
++        /// Loads the proxy visuals from the Below Zero donor assets.
++        /// </summary>
+         public IEnumerator GetSeamothBitsASAP()
+         {
++            yield return null; // AddComponent invokes Awake before Create finishes assigning references.
+             if (proxy == null || mixin == null)
+             {
+-                Component.DestroyImmediate(this);
+                 yield break;
+             }
+-            yield return Admin.SessionManager.StartCoroutine(SeamothHelper.EnsureSeamoth());
+-            if(SeamothHelper.Seamoth == null)
++            yield return BelowZeroVehicleAssets.EnsureLoaded();
++            if (this == null || proxy == null || mixin == null)
+             {
+-                throw Admin.SessionManager.Fatal("SeamothHelper.Seamoth == null in BatteryProxy.GetSeamothBitsASAP!");
++                yield break;
+             }
+-            var seamothEnergyMixin = SeamothHelper.Seamoth.GetComponent<EnergyMixin>();
+-
+-            mixin.batteryModels = new EnergyMixin.BatteryModels[seamothEnergyMixin.batteryModels.Length];
+-            for (int i = 0; i < seamothEnergyMixin.batteryModels.Length; i++)
++            foreach (Transform child in proxy)
+             {
+-                var but = seamothEnergyMixin.batteryModels[i];
+-                EnergyMixin.BatteryModels mod = new()
+-                {
+-                    model = GameObject.Instantiate(but.model),
+-                    techType = but.techType
+-                };
+-                mixin.batteryModels[i] = mod;
++                Destroy(child.gameObject);
+             }
+-
+-            foreach (Transform tran in proxy)
++            EnergyMixin.BatteryModels[] templates = BelowZeroVehicleAssets.BatteryTemplate.batteryModels;
++            EnergyMixin.BatteryModels[] models = new EnergyMixin.BatteryModels[templates.Length];
++            for (int index = 0; index < templates.Length; index++)
+             {
+-                GameObject.Destroy(tran.gameObject);
+-            }
+-            for (int i = 0; i < mixin.batteryModels.Length; i++)
+-            {
+-                mixin.batteryModels[i].model.SetActive(true);
+-                var model = GameObject.Instantiate(mixin.batteryModels[i].model, proxy);
++                GameObject model = Instantiate(templates[index].model, proxy);
+                 model.transform.localPosition = Vector3.zero;
+                 model.transform.localRotation = Quaternion.identity;
+-                model.transform.localScale = Vector3.one;
+-                if (model.name.ToLower().Contains("ion"))
++                // Existing vehicle proxies supply the 100x scale expected by the SN cell mesh.
++                model.transform.localScale = Vector3.one * 0.01f;
++                model.SetActive(false);
++                models[index] = new EnergyMixin.BatteryModels
+                 {
+-                    model.transform.localScale *= 0.01f;
+-                }
+-                mixin.batteryModels[i].model = model;
++                    model = model,
++                    techType = templates[index].techType
++                };
++            }
++            mixin.batteryModels = models;
++            if (mixin.batterySlot != null)
++            {
++                mixin.NotifyHasBattery(mixin.batterySlot.storedItem);
+             }
+         }
+     }
+--- SN/VehicleChildComponents/ColorPicker.cs
++++ BZ/VehicleChildComponents/ColorPicker.cs
+@@ -103,18 +103,29 @@
+ 
+             GameObject colorPicker = ActualEditScreen.transform.Find("Active/ColorPicker").gameObject;
+             colorPicker.GetComponentInChildren<uGUI_ColorPicker>().onColorChange.RemoveAllListeners();
+-            colorPicker.GetComponentInChildren<uGUI_ColorPicker>().onColorChange.m_Calls.m_PersistentCalls.Clear();
++            // BZ compatibility: The Unity engine assemblies used by BZ are not publicized; disable persistent callbacks through the supported event API.
++            DisablePersistentListeners(colorPicker.GetComponentInChildren<uGUI_ColorPicker>().onColorChange);
+             colorPicker.GetComponentInChildren<uGUI_ColorPicker>().onColorChange.AddListener(new(OnColorChange));
+             ActualEditScreen.transform.Find("Active/Button").GetComponent<Button>().onClick.RemoveAllListeners();
+-            ActualEditScreen.transform.Find("Active/Button").GetComponent<Button>().onClick.m_Calls.m_PersistentCalls.Clear();
++            DisablePersistentListeners(ActualEditScreen.transform.Find("Active/Button").GetComponent<Button>().onClick);
+             ActualEditScreen.transform.Find("Active/Button").GetComponent<Button>().onClick.AddListener(new UnityAction(OnColorSubmit));
+             ActualEditScreen.transform.Find("Active/InputField").GetComponent<uGUI_InputField>().onEndEdit.RemoveAllListeners();
+-            ActualEditScreen.transform.Find("Active/InputField").GetComponent<uGUI_InputField>().onEndEdit.m_Calls.m_PersistentCalls.Clear();
++            DisablePersistentListeners(ActualEditScreen.transform.Find("Active/InputField").GetComponent<uGUI_InputField>().onEndEdit);
+             ActualEditScreen.transform.Find("Active/InputField").GetComponent<uGUI_InputField>().onEndEdit.AddListener(new(OnNameChange));
+ 
+             EnsureColorPickerEnabled();
+             yield break;
+         }
++        // BZ compatibility: Keep the cloned serialized UnityEvent object and its remapped targets while disabling donor callbacks.
++        private static void DisablePersistentListeners(UnityEventBase unityEvent)
++        {
++            // Disable the cloned vanilla callbacks while retaining the serialized event object.
++            for (int index = 0; index < unityEvent.GetPersistentEventCount(); index++)
++            {
++                unityEvent.SetPersistentListenerState(index, UnityEventCallState.Off);
++            }
++        }
++
+         private void EnsureColorPickerEnabled()
+         {
+             if(transform.Find(EditScreenName) == null)
+--- SN/VehicleChildComponents/InnateStorageContainer.cs
++++ BZ/VehicleChildComponents/InnateStorageContainer.cs
+@@ -68,13 +68,14 @@
+ 			cont.height = vs.Height;
+ 			cont.width = vs.Width;
+ 
+-			if (SeamothHelper.Seamoth == null)
++			// BZ compatibility: BZ Prawn storage supplies native sounds; the SN Seamoth storage component is unavailable.
++			if (BelowZeroVehicleAssets.Prawn == null)
+ 			{
+-				throw Admin.SessionManager.Fatal("SeamothHelper.Seamoth is null when trying to create innate storage! This should never happen!");
++				throw Admin.SessionManager.Fatal("BelowZeroVehicleAssets.Prawn is null when trying to create innate storage! This should never happen!");
+ 			}
+ 
+-			FMODAsset storageCloseSound = SeamothHelper.Seamoth.transform.Find("Storage/Storage1").GetComponent<SeamothStorageInput>().closeSound;
+-			FMODAsset storageOpenSound = SeamothHelper.Seamoth.transform.Find("Storage/Storage1").GetComponent<SeamothStorageInput>().openSound;
++			FMODAsset storageCloseSound = BelowZeroVehicleAssets.StorageTemplate.closeSound;
++			FMODAsset storageOpenSound = BelowZeroVehicleAssets.StorageTemplate.openSound;
+ 			var inp = vs.Container.EnsureComponent<InnateStorageInput>();
+ 			inp.mv = mv;
+ 			inp.slotID = storageID;
+--- SN/VehicleChildComponents/UpgradeProxy.cs
++++ BZ/VehicleChildComponents/UpgradeProxy.cs
+@@ -14,36 +14,43 @@
+         public List<Transform> proxies = new();
+         public List<VehicleUpgradeConsoleInput.Slot> slots = new();
+ 
+-        public void Awake()
+-        {
+-            Admin.SessionManager.StartCoroutine(GetSeamothBitsASAP());
+-        }
++        // BZ compatibility: BZ Seatruck keys use a skinned donor renderer; copy its rest mesh into owned proxy visuals after references are assigned.
++        /// <summary>
++        /// Begins initializing the proxy visuals after the creator assigns its references.
++        /// </summary>
++        public void Awake() => Admin.SessionManager.StartCoroutine(GetSeamothBitsASAP());
+ 
++        /// <summary>
++        /// Loads the proxy visuals from the Below Zero donor assets.
++        /// </summary>
+         public IEnumerator GetSeamothBitsASAP()
+         {
+-            yield return Admin.SessionManager.StartCoroutine(SeamothHelper.EnsureSeamoth());
+-            if(SeamothHelper.Seamoth == null)
++            yield return null; // AddComponent invokes Awake before Create finishes assigning references.
++            yield return BelowZeroVehicleAssets.EnsureLoaded();
++            if (this == null)
+             {
+-                throw Admin.SessionManager.Fatal("UpgradeProxy: SeamothHelper.Seamoth is null! Cannot proceed with upgrade proxy setup.");
++                yield break;
+             }
+-            GameObject module = SeamothHelper.Seamoth.transform.Find("Model/Submersible_SeaMoth/Submersible_seaMoth_geo/engine_console_key_02_geo").gameObject;
+-            for (int i = 0; i < proxies.Count; i++)
++            SkinnedMeshRenderer template = BelowZeroVehicleAssets.UpgradeModel;
++            slots.Clear();
++            for (int index = 0; index < proxies.Count; index++)
+             {
+-                foreach (Transform tran in proxies[i])
++                foreach (Transform child in proxies[index])
+                 {
+-                    Destroy(tran.gameObject);
++                    Destroy(child.gameObject);
+                 }
+-                GameObject model = Instantiate(module, proxies[i]);
+-                model.transform.localPosition = Vector3.zero;
+-                model.transform.localRotation = Quaternion.identity;
+-                model.transform.localScale = Vector3.one;
+-                VehicleUpgradeConsoleInput.Slot slot;
+-                slot.id = VehicleBuilding.ModuleBuilder.ModVehicleModulePrefix + i;
+-                slot.model = model;
+-                slots.Add(slot);
++                // Use the key's rest mesh, not its donor-owned skin/bone transforms.
++                GameObject model = new GameObject("UpgradeModule");
++                model.transform.SetParent(proxies[index], false);
++                model.AddComponent<MeshFilter>().sharedMesh = template.sharedMesh;
++                model.AddComponent<MeshRenderer>().sharedMaterials = template.sharedMaterials;
++                slots.Add(new VehicleUpgradeConsoleInput.Slot
++                {
++                    id = VehicleBuilding.ModuleBuilder.ModVehicleModulePrefix + index,
++                    model = model
++                });
+             }
+             GetComponentInChildren<VehicleUpgradeConsoleInput>().slots = slots.ToArray();
+         }
+-
+     }
+ }
+--- SN/VehicleRootComponents/MVCameraController.cs
++++ BZ/VehicleRootComponents/MVCameraController.cs
+@@ -105,15 +105,16 @@
+                 return;
+             }
+             int currentIndex = cameras.Keys.ToList().IndexOf(state);
+-            if (GameInput.GetButtonDown(MainPatcher.Instance.NextCameraKey))
++            // BZ compatibility: BZ Nautilus lacks custom GameInput buttons; poll the configured camera keys through the shared input guard.
++            if (MainPatcher.GetKeyDown(MainPatcher.Instance.NextCameraKey))
+             {
+                 currentIndex++;
+             }
+-            else if (GameInput.GetButtonDown(MainPatcher.Instance.PreviousCameraKey))
++            else if (MainPatcher.GetKeyDown(MainPatcher.Instance.PreviousCameraKey))
+             {
+                 currentIndex--;
+             }
+-            else if (GameInput.GetButtonDown(MainPatcher.Instance.ExitCameraKey))
++            else if (MainPatcher.GetKeyDown(MainPatcher.Instance.ExitCameraKey))
+             {
+                 SetState(playerCameraState);
+                 return;
+--- SN/VehicleRootComponents/MagnetBoots.cs
++++ BZ/VehicleRootComponents/MagnetBoots.cs
+@@ -198,7 +198,8 @@
+         public bool CheckControls()
+         {
+             return IsPlayerControlling()
+-                && GameInput.GetButtonDown(MainPatcher.Instance.MagnetBootsKey);
++                // BZ compatibility: BZ Nautilus lacks custom GameInput buttons; poll the configured key through the shared input guard.
++                && MainPatcher.GetKeyDown(MainPatcher.Instance.MagnetBootsKey);
+         }
+         public MagnetStruct CheckPlacement()
+         {
+--- SN/VehicleTypes/Drone.cs
++++ BZ/VehicleTypes/Drone.cs
+@@ -136,7 +136,8 @@
+             Player.main.currentMountedVehicle = null;
+             SetupTemporaryParent();
+             Player.main.EnterLockedMode(temporaryParent.transform, false); // must precede SetCurrentSub, so that the player is never "Underwater" (Player.UpdateIsUnderwater)
+-            Player.main.SetCurrentSub(null, true);
++            // BZ compatibility: BZ SetCurrentSub has no second argument.
++            Player.main.SetCurrentSub(null);
+             PlayerEntry();
+             uGUI.main.quickSlots.SetTarget(this);
+             SwapToDroneCamera();
+@@ -156,7 +157,8 @@
+             Player.main.SetScubaMaskActive(false);
+             Player.main.mode = previousMode;
+             Player.main.currentMountedVehicle = lastVehicle;
+-            Player.main.SetCurrentSub(lastSubRoot, true);
++            // BZ compatibility: BZ SetCurrentSub has no second argument.
++            Player.main.SetCurrentSub(lastSubRoot);
+             lastVehicle = null;
+             lastSubRoot = null;
+             Guihand = false;
+--- SN/VehicleTypes/Submarine.cs
++++ BZ/VehicleTypes/Submarine.cs
+@@ -107,6 +107,9 @@
+         {
+             base.BeginPiloting();
+             isPilotSeated = true;
++            // BZ compatibility: BZ drives the seated camera from the animated player pose; trigger the existing chair animation.
++            // BZ drives the camera from the animated player pose.
++            Admin.SessionManager.StartCoroutine(SitDownInChair());
+             Player.main.armsController.ikToggleTime = 0;
+             if(this is ISteeringWheel wheel)
+             {
+@@ -127,6 +130,8 @@
+             }
+             base.StopPiloting();
+             isPilotSeated = false;
++            // BZ compatibility: Restore the BZ standing pose when leaving the chair.
++            Admin.SessionManager.StartCoroutine(StandUpFromChair());
+             Player.main.SetScubaMaskActive(false);
+             Player.main.armsController.ikToggleTime = 0.5f;
+             Player.main.armsController.SetWorldIKTarget(null, null);
+@@ -178,7 +183,7 @@
+                     Player.main.isUnderwaterForSwimming.Update(false);
+                     Player.main.playerController.SetMotorMode(Player.MotorMode.Walk);
+                     Player.main.motorMode = Player.MotorMode.Walk;
+-                    Player.main.playerMotorModeChanged.Trigger(Player.MotorMode.Walk);
++                // BZ compatibility: BZ Player has no playerMotorModeChanged event; retain the native controller and motor-mode updates.
+                 }
+             }
+         }
+@@ -237,7 +242,8 @@
+             TaskResult<GameObject> result = new();
+             yield return Admin.SessionManager.StartCoroutine(CraftData.InstantiateFromPrefabAsync(TechType.Fabricator, result, false));
+             fabricator = result.Get();
+-            fabricator.GetComponent<SkyApplier>().enabled = true;
++            // BZ compatibility: BZ places the fabricator SkyApplier below the prefab root.
++            fabricator.GetComponentInChildren<SkyApplier>(true).enabled = true;
+             fabricator.transform.SetParent(transform);
+             fabricator.transform.localPosition = location.localPosition;
+             fabricator.transform.localRotation = location.localRotation;
