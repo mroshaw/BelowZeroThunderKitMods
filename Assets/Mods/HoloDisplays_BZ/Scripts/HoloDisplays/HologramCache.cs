@@ -46,7 +46,7 @@ namespace DaftAppleGames.HoloDisplays
             templateParentObject.SetActive(false);
             templateParent = templateParentObject.transform;
             templateParent.SetParent(transform, false);
-            hologramMaterial = ModAssetUtils.GetObjectFromAssetBundle<Material>(HologramMaterialAssetName) as Material;
+            hologramMaterial = ShaderAssetUtils.GetObjectFromAssetBundle<Material>(HologramMaterialAssetName) as Material;
         }
 
         private void OnDestroy()

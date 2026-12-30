@@ -5,6 +5,7 @@ using DaftAppleGames.ModTools;
 using HarmonyLib;
 using Nautilus.Handlers;
 using Nautilus.Utility;
+using UnityEngine;
 
 namespace DaftAppleGames.HoloDisplays
 {
@@ -14,11 +15,13 @@ namespace DaftAppleGames.HoloDisplays
     {
         private const string MyGuid = "com.mroshaw.holodisplaysbz";
         private const string PluginName = "Holo Displays BZ";
-        private const string VersionString = "1.0.0";
+        private const string VersionString = "1.1.0";
         
         private const string AssetBundleName = "holodisplaysassetbundle";
+        private const string ShaderBundleName = "holodisplaysshaderbundle";
         
         internal static ModAssetBundleUtils ModAssetUtils;
+        internal static ModAssetBundleUtils ShaderAssetUtils;
         internal static HoloDisplaySaveData SaveData;
         
         // Config file / UI initialisation
@@ -37,6 +40,10 @@ namespace DaftAppleGames.HoloDisplays
 
             ModDebugLog =  new ModLog(Logger, ConfigFile.DetailedLogging);
             ModAssetUtils = new ModAssetBundleUtils(AssetBundleName, Assembly.GetExecutingAssembly(),true, ModDebugLog);
+
+            // Shaders only work on the platform that their bundle was built for
+            string platformFolder = Application.platform == RuntimePlatform.OSXPlayer ? "Mac" : "Win";
+            ShaderAssetUtils = new ModAssetBundleUtils($"{platformFolder}/{ShaderBundleName}", Assembly.GetExecutingAssembly(), true, ModDebugLog);
             
             LanguageHandler.RegisterLocalizationFolder();
 

@@ -19,7 +19,6 @@ MonoBehaviour:
     assets:
     - {fileID: 5517452021782873628, guid: 74fb6aa0d7fd2854086265b837b21eaa, type: 3}
     - {fileID: 2800000, guid: 332ce07e6acbae841901446d9ca0cd8c, type: 3}
-    - {fileID: 2100000, guid: deda60be24c0d96408f1b9295260d14a, type: 2}
 --- !u!114 &-152615523481942381
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -53,7 +52,7 @@ MonoBehaviour:
   Author: Daft Apple Games
   Name: HoloDisplays_BZ
   Description: Adds rotating holographic displays of in-game objects
-  Version: 1.0.0
+  Version: 1.1.0
   Dependencies: []
 --- !u!114 &11400000
 MonoBehaviour:
@@ -71,9 +70,28 @@ MonoBehaviour:
   - {fileID: -121899452589423327}
   - {fileID: 8876472120765660631}
   - {fileID: -6872063687626615479}
+  - {fileID: 2200000000000000001}
   - {fileID: -152615523481942381}
   identity: {fileID: -121899452589423327}
   QuickAccess: 1
+--- !u!114 &2200000000000000001
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 17d1008b78cb6e846889b7778282fbef, type: 3}
+  m_Name: AssetBundleDefinitions
+  m_EditorClassIdentifier: 
+  StagingPaths:
+  - <ManifestPluginStaging>/Assets/Win
+  assetBundles:
+  - assetBundleName: holodisplaysshaderbundle
+    assets:
+    - {fileID: 2100000, guid: deda60be24c0d96408f1b9295260d14a, type: 2}
 --- !u!114 &8876472120765660631
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -160,6 +160,13 @@ namespace DaftAppleGames.HoloDisplays
         private void Initialise()
         {
             isInitialised = true;
+
+            // While loading a save, the game can start the power consumer before it puts the display in its base, so look for the power again
+            if (!powerConsumer.baseComp)
+            {
+                powerConsumer.Start();
+            }
+
             rotationSpeed = defaultRotationSpeed;
             scale = defaultScale;
             settings = new HologramSettings { Opacity = defaultOpacity, Brightness = defaultBrightness };
