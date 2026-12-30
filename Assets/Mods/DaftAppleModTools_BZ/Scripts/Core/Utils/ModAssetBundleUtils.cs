@@ -60,6 +60,14 @@ namespace DaftAppleGames.ModTools
                 return;
             }
             string assetBundlePath = Path.Combine(modPath, $"Assets/{_assetBundleName}");
+
+            // Shaders in a Windows bundle can't be used on a Mac, so some mods also ship a bundle built for macOS
+            string macAssetBundlePath = Path.Combine(modPath, $"Assets/Mac/{_assetBundleName}");
+            if (Application.platform == RuntimePlatform.OSXPlayer && File.Exists(macAssetBundlePath))
+            {
+                assetBundlePath = macAssetBundlePath;
+            }
+
             _modLog.LogDebug($"AssetBundlePath is: '{assetBundlePath}'");
 
             _assetBundle = AssetBundle.LoadFromFile(assetBundlePath);
