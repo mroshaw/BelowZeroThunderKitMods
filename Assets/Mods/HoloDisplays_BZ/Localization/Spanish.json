@@ -15,5 +15,11 @@
   "HoloDisplay_Opacity": "Opacidad",
   "HoloDisplay_Brightness": "Brillo",
   "HoloDisplay_ApplyToAll": "Aplicar a todos",
-  "HoloDisplay_Okay": "Aceptar"
+  "HoloDisplay_Okay": "Aceptar",
+  "HoloDisplay_DetailedLogging": "Registro detallado",
+  "Tooltip_HoloDisplay_DetailedLogging": "Actívalo solo si tienes un problema y necesitas ver la información de depuración del mod en el archivo Player.log",
+  "HoloDisplay_GlitchFrequency": "Frecuencia de interferencias",
+  "Tooltip_HoloDisplay_GlitchFrequency": "Número medio de interferencias por minuto en cada holograma. Una frecuencia de 0 desactiva el efecto",
+  "HoloDisplay_GlitchMagnitude": "Intensidad de interferencias",
+  "Tooltip_HoloDisplay_GlitchMagnitude": "Fuerza de cada interferencia. Los valores más altos desgarran más el holograma y añaden más ruido estático"
 }

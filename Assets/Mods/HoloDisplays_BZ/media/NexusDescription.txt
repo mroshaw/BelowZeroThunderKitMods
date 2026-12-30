@@ -35,6 +35,8 @@ The Holo Display is unlocked from the start, and you can build it anywhere in a 
 [size=5][color=#4DD8FF][b]Options[/b][/color][/size]
 Go into Options > Mods, where you can tweak some settings:
 [list]
+[*][b]Glitch frequency:[/b] how often the holograms glitch with static each minute. Set it to 0 to disable the effect.[/*]
+[*][b]Glitch magnitude:[/b] how strong each glitch is.[/*]
 [*][b]Detailed logging:[/b] only enable this if you have an issue and want to provide useful logging when reporting a bug.[/*]
 [/list]
 [size=5][color=#4DD8FF][b]Playing Subnautica?[/b][/color][/size]

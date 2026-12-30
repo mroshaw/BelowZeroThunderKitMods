@@ -15,5 +15,11 @@
   "HoloDisplay_Opacity": "Opacity",
   "HoloDisplay_Brightness": "Brightness",
   "HoloDisplay_ApplyToAll": "Apply to all",
-  "HoloDisplay_Okay": "OK"
+  "HoloDisplay_Okay": "OK",
+  "HoloDisplay_DetailedLogging": "Detailed Logging",
+  "Tooltip_HoloDisplay_DetailedLogging": "Only enable this if you have a problem and need to see the debug output of the mod in the Player.log file",
+  "HoloDisplay_GlitchFrequency": "Glitch Frequency",
+  "Tooltip_HoloDisplay_GlitchFrequency": "Average number of times per minute that each hologram glitches. A frequency of 0 disables the glitch effect",
+  "HoloDisplay_GlitchMagnitude": "Glitch Magnitude",
+  "Tooltip_HoloDisplay_GlitchMagnitude": "How strong each glitch is. Higher values tear the hologram further apart and add more static"
 }

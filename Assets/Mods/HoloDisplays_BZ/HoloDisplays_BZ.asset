@@ -52,7 +52,7 @@ MonoBehaviour:
   Author: Daft Apple Games
   Name: HoloDisplays_BZ
   Description: Adds rotating holographic displays of in-game objects
-  Version: 1.1.0
+  Version: 1.2.0
   Dependencies: []
 --- !u!114 &11400000
 MonoBehaviour:

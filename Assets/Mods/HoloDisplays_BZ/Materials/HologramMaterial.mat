@@ -71,6 +71,8 @@ Material:
     - _DetailNormalMapScale: 1
     - _DstBlend: 0
     - _EdgeWidth: 0.45
+    - _GlitchFrequency: 6
+    - _GlitchMagnitude: 0.5
     - _GlossMapScale: 1
     - _Glossiness: 0.5
     - _GlossyReflections: 1

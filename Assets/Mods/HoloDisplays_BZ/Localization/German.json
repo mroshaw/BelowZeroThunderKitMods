@@ -15,5 +15,11 @@
   "HoloDisplay_Opacity": "Deckkraft",
   "HoloDisplay_Brightness": "Helligkeit",
   "HoloDisplay_ApplyToAll": "Auf alle anwenden",
-  "HoloDisplay_Okay": "OK"
+  "HoloDisplay_Okay": "OK",
+  "HoloDisplay_DetailedLogging": "Ausführliche Protokollierung",
+  "Tooltip_HoloDisplay_DetailedLogging": "Nur bei Problemen aktivieren, um die Debug-Ausgabe der Mod in der Datei Player.log zu sehen",
+  "HoloDisplay_GlitchFrequency": "Häufigkeit der Störungen",
+  "Tooltip_HoloDisplay_GlitchFrequency": "Durchschnittliche Anzahl der Störungen pro Minute bei jedem Hologramm. Eine Häufigkeit von 0 schaltet den Effekt aus",
+  "HoloDisplay_GlitchMagnitude": "Stärke der Störungen",
+  "Tooltip_HoloDisplay_GlitchMagnitude": "Wie stark jede Störung ist. Höhere Werte reißen das Hologramm weiter auseinander und fügen mehr Rauschen hinzu"
 }

@@ -14,6 +14,7 @@ namespace DaftAppleGames.HoloDisplays
         private static readonly int EdgeColourProperty = Shader.PropertyToID("_EdgeColor");
         private static readonly int OpacityProperty = Shader.PropertyToID("_Opacity");
         private static readonly int BrightnessProperty = Shader.PropertyToID("_Brightness");
+        private static readonly int GlitchSeedProperty = Shader.PropertyToID("_GlitchSeed");
 
         [BoxGroup("Display Size")] [Tooltip("Holograms are scaled to turn within this width, in metres")]
         [SerializeField] private float maxDiameter = 2.0f;
@@ -68,6 +69,8 @@ namespace DaftAppleGames.HoloDisplays
             if (appearance is null)
             {
                 appearance = new MaterialPropertyBlock();
+                // Makes each display glitch at its own moments
+                appearance.SetFloat(GlitchSeedProperty, UnityEngine.Random.value);
             }
 
             // Set as vectors because SetColor would convert these HDR colours, which are already linear

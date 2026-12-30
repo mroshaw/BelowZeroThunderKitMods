@@ -126,19 +126,25 @@ MonoBehaviour:
     manifest: {fileID: 11400000, guid: 827650783cd96444ab2cbbc2b233836b, type: 2}
     version:
       major: 1
-      minor: 1
+      minor: 2
       patch: 0
     currentPublishedVersion:
       major: 1
       minor: 0
       patch: 0
-    changeLogForNextPublish: 'Added shader support for Mac (EXPERIMENTAL).
+    changeLogForNextPublish: 'Bumped version to match SN release.
 
-      Reduced
-      asset bundle size from 60 MB to 6 MB.
+      Added shader
+      support for Mac (EXPERIMENTAL).
 
-      Fixed issue where console sometimes
-      didn''t get power when a save game was loaded.'
+      Reduced asset bundle size from 60 MB
+      to 6 MB.
+
+      Fixed issue where console sometimes didn''t get power when
+      a save game was loaded.
+
+      Added optional "glitch" effect to the Hologram
+      shader.'
     publishingSites: -1
     nexusMods:
       fileGroupId: 11622181505345
