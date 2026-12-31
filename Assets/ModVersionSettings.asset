@@ -130,24 +130,12 @@ MonoBehaviour:
       patch: 0
     currentPublishedVersion:
       major: 1
-      minor: 0
+      minor: 2
       patch: 0
-    changeLogForNextPublish: 'Bumped version to match SN release.
-
-      Added shader
-      support for Mac (EXPERIMENTAL).
-
-      Reduced asset bundle size from 60 MB
-      to 6 MB.
-
-      Fixed issue where console sometimes didn''t get power when
-      a save game was loaded.
-
-      Added optional "glitch" effect to the Hologram
-      shader.'
+    changeLogForNextPublish: 
     publishingSites: -1
     nexusMods:
-      fileGroupId: 11622181505345
+      fileGroupId: 8738466
       gameScopedModId: 807
       gameDomain: subnauticabelowzero
       displayName: HoloDisplays_BZ
