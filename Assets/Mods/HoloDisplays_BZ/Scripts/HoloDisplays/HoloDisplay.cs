@@ -38,6 +38,9 @@ namespace DaftAppleGames.HoloDisplays
         [BoxGroup("Brightness Settings")] [SerializeField] private int minBrightness = 20;
         [BoxGroup("Brightness Settings")] [SerializeField] private int brightnessStep = 5;
 
+        // How far above and below the display to look for the floor it stands on, in metres
+        private const float FloorCheckHeight = 0.5f;
+
         private static event Action<HologramSettings> AppliedToAll;
 
         private string selectedKey;
@@ -161,11 +164,20 @@ namespace DaftAppleGames.HoloDisplays
         {
             isInitialised = true;
 
+            if (!GetComponentInParent<SubRoot>())
+            {
+                RejoinSub();
+            }
+
             // While loading a save, the game can start the power consumer before it puts the display in its base, so look for the power again
             if (!powerConsumer.baseComp)
             {
                 powerConsumer.Start();
             }
+
+            // The lighting can have been chosen too early in the same way
+            SkyApplier skyApplier = GetComponent<SkyApplier>();
+            skyApplier.SetSky(skyApplier.anchorSky);
 
             rotationSpeed = defaultRotationSpeed;
             scale = defaultScale;
@@ -189,6 +201,25 @@ namespace DaftAppleGames.HoloDisplays
             ApplyScale();
             ApplySettings();
             RefreshSelection();
+        }
+
+        /// <summary>
+        /// Puts the display back into the base that it stands in. Saves made with earlier versions can have lost that link.
+        /// </summary>
+        private void RejoinSub()
+        {
+            Vector3 origin = transform.position + Vector3.up * FloorCheckHeight;
+            foreach (RaycastHit hit in Physics.RaycastAll(origin, Vector3.down, FloorCheckHeight * 2f, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore))
+            {
+                SubRoot sub = hit.collider.GetComponentInParent<SubRoot>();
+                if (sub)
+                {
+                    transform.SetParent(sub.GetModulesRoot(), true);
+                    // Otherwise the game would move the display out again
+                    GetComponent<LargeWorldEntity>().enabled = false;
+                    return;
+                }
+            }
         }
 
         /// <summary>
@@ -402,6 +433,7 @@ namespace DaftAppleGames.HoloDisplays
             isOn = on;
             console.SetScreenActive(on);
             consoleLift.SetPowered(on);
+            projector.SetGlowing(on);
             if (on)
             {
                 ShowHologram();

@@ -15,17 +15,24 @@ namespace DaftAppleGames.HoloDisplays
         private static readonly int OpacityProperty = Shader.PropertyToID("_Opacity");
         private static readonly int BrightnessProperty = Shader.PropertyToID("_Brightness");
         private static readonly int GlitchSeedProperty = Shader.PropertyToID("_GlitchSeed");
+        private static readonly int GlowColourProperty = Shader.PropertyToID("_GlowColor");
 
         [BoxGroup("Display Size")] [Tooltip("Holograms are scaled to turn within this width, in metres")]
         [SerializeField] private float maxDiameter = 2.0f;
         [BoxGroup("Display Size")] [Tooltip("Holograms are scaled to fit within this height, in metres")]
         [SerializeField] private float maxHeight = 1.4f;
 
+        [BoxGroup("Glow")] [Tooltip("The parts of the base that glow in the hologram's colour")]
+        [Required] [SerializeField] private Renderer[] glowRenderers;
+
         private GameObject hologram;
         private int latestRequest;
         private float fittedScale;
         private float scale = 1f;
         private MaterialPropertyBlock appearance;
+        private MaterialPropertyBlock glowAppearance;
+        private Color glowColour;
+        private bool isGlowing;
 
         /// <summary>
         /// Raised when the requested entry turns out to have nothing to show
@@ -51,6 +58,13 @@ namespace DaftAppleGames.HoloDisplays
                 scale = value;
                 ApplyScale();
             }
+        }
+
+        private void Awake()
+        {
+            // The base stays dark until the display has power
+            glowAppearance = new MaterialPropertyBlock();
+            ApplyGlow();
         }
 
         private void Update()
@@ -79,6 +93,19 @@ namespace DaftAppleGames.HoloDisplays
             appearance.SetFloat(OpacityProperty, opacity / 100f);
             appearance.SetFloat(BrightnessProperty, brightness / 100f);
             ApplyAppearance();
+
+            // The edge colours are brighter than white, which would wash out the glow
+            glowColour = edgeColour / edgeColour.maxColorComponent;
+            ApplyGlow();
+        }
+
+        /// <summary>
+        /// Turns the glow of the base on or off
+        /// </summary>
+        internal void SetGlowing(bool glowing)
+        {
+            isGlowing = glowing;
+            ApplyGlow();
         }
 
         /// <summary>
@@ -141,6 +168,17 @@ namespace DaftAppleGames.HoloDisplays
             foreach (Renderer hologramRenderer in hologram.GetComponentsInChildren<Renderer>(true))
             {
                 hologramRenderer.SetPropertyBlock(appearance);
+            }
+        }
+
+        private void ApplyGlow()
+        {
+            foreach (Renderer glowRenderer in glowRenderers)
+            {
+                // The game keeps its lighting in the same property block, so only the glow is replaced
+                glowRenderer.GetPropertyBlock(glowAppearance);
+                glowAppearance.SetVector(GlowColourProperty, isGlowing ? glowColour : Color.black);
+                glowRenderer.SetPropertyBlock(glowAppearance);
             }
         }
 
