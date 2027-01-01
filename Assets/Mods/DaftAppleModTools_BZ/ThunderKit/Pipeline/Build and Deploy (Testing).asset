@@ -29,7 +29,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Active: 1
   OverrideManifest: 1
-  targetpipeline: {fileID: 11400000, guid: ddf5c580941fd04439c1d64a5d092b00, type: 2}
+  targetpipeline: {fileID: 11400000, guid: 4cda47f41627aad40b48b722fea2f6a1, type: 2}
 --- !u!114 &11400000
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -40,7 +40,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a3695521163bdd74fa2845bbd3438240, type: 3}
-  m_Name: Build and Deploy
+  m_Name: Build and Deploy (Testing)
   m_EditorClassIdentifier: 
   Data:
   - {fileID: -1135245420564649649}

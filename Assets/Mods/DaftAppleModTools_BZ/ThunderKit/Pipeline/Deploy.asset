@@ -1,20 +1,5 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!114 &-2486728045325611241
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 50df4f9027e15e04b931a8d460fb22c5, type: 3}
-  m_Name: ExecutePipeline
-  m_EditorClassIdentifier: 
-  Active: 1
-  OverrideManifest: 1
-  targetpipeline: {fileID: 11400000, guid: a26a710d612a2c14d92361131311514d, type: 2}
 --- !u!114 &-2236899121766069271
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -65,9 +50,30 @@ MonoBehaviour:
   - {fileID: -2236899121766069271}
   - {fileID: 2246702635225239771}
   - {fileID: 594310000000000005}
-  - {fileID: -2486728045325611241}
-  QuickAccess: 1
+  QuickAccess: 0
   manifest: {fileID: 0}
+--- !u!114 &594310000000000005
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 03063c7a6ec04cc4c82c75cf9bcc8db8, type: 3}
+  m_Name: Copy
+  m_EditorClassIdentifier: 
+  Active: 1
+  PerManifest: 0
+  ListType: 0
+  Manifests: []
+  ReplaceDirectory: 1
+  Recursive: 1
+  SourceRequired: 0
+  EstablishDestination: 1
+  Source: <ManifestStagingRoot>/patchers/<ManifestName>
+  Destination: <BepInExGamePatchers>
 --- !u!114 &2246702635225239771
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -90,25 +96,3 @@ MonoBehaviour:
   EstablishDestination: 1
   Source: <ManifestStagingRoot>/plugins/<ManifestName>
   Destination: <BepInExGamePlugins>
---- !u!114 &594310000000000005
-MonoBehaviour:
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 03063c7a6ec04cc4c82c75cf9bcc8db8, type: 3}
-  m_Name: CopyPatchers
-  m_EditorClassIdentifier:
-  Active: 1
-  PerManifest: 0
-  ListType: 0
-  Manifests: []
-  ReplaceDirectory: 1
-  Recursive: 1
-  SourceRequired: 0
-  EstablishDestination: 1
-  Source: <ManifestStagingRoot>/patchers/<ManifestName>
-  Destination: <BepInExGamePatchers>

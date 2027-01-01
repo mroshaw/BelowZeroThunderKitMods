@@ -13,23 +13,12 @@ MonoBehaviour:
   m_Name: Build and Run (Testing)
   m_EditorClassIdentifier: 
   Data:
-  - {fileID: -6829438743262259307}
-  - {fileID: -5202041662821876658}
-  - {fileID: 4071545297751830446}
-  - {fileID: 114520525572577756}
-  - {fileID: 4156783945345151082}
-  - {fileID: 7963844026012339470}
-  - {fileID: 7782552347644210410}
-  - {fileID: 5378674642182074626}
-  - {fileID: 594310000000000002}
-  - {fileID: 594310000000000003}
-  - {fileID: 2300000000000000002}
-  - {fileID: 2300000000000000003}
-  - {fileID: 2300000000000000004}
+  - {fileID: 2300000000000000001}
   - {fileID: 2300000000000000005}
+  - {fileID: 2300000000000000006}
   QuickAccess: 1
   manifest: {fileID: 0}
---- !u!114 &-6829438743262259307
+--- !u!114 &2300000000000000001
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -38,240 +27,28 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 87d65cc226c348d45aa1c6dddf3600a6, type: 3}
-  m_Name: Delete
+  m_Script: {fileID: 11500000, guid: 50df4f9027e15e04b931a8d460fb22c5, type: 3}
+  m_Name: ExecutePipeline
   m_EditorClassIdentifier: 
   Active: 1
-  PerManifest: 0
-  ListType: 0
-  Manifests: []
-  Recursive: 1
-  IsFatal: 0
-  Path: <ManifestStagingRoot>
---- !u!114 &-5202041662821876658
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3f0529f52c491ab498a0476c7e3be5bb, type: 3}
-  m_Name: StageAssembliesExt
-  m_EditorClassIdentifier: 
-  Active: 1
-  stageDebugDatabases: 0
-  releaseBuild: 1
-  assemblyArtifactPath: <AssemblyStaging>
-  buildTarget: 5
---- !u!114 &4071545297751830446
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e4c94d0e20a24980b8410b17a21e6af4, type: 3}
-  m_Name: MergeAssemblies
-  m_EditorClassIdentifier: 
-  Active: 1
-  executablePath: ilrepack
-  stagingPath: <ManifestPluginStaging>
---- !u!114 &114520525572577756
-MonoBehaviour:
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 924ee63e6c016f14d8a1560b288f15a3, type: 3}
-  m_Name: StageAssetBundles
-  m_EditorClassIdentifier: 
-  Active: 1
-  AssetBundleBuildOptions: 1
-  buildTarget: 5
-  recurseDirectories: 0
-  simulate: 0
-  BundleArtifactPath: <AssetBundleStaging>
---- !u!114 &4156783945345151082
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 32aab264a642c8a41a88bc3296249a6d, type: 3}
-  m_Name: DeleteFiles
-  m_EditorClassIdentifier: 
-  Active: 1
-  PerManifest: 0
-  ListType: 0
-  Manifests: []
-  fileExtensions:
-  - pdb
-  Path: <ManifestPluginStaging>
-  IsFatal: 0
---- !u!114 &7963844026012339470
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 32aab264a642c8a41a88bc3296249a6d, type: 3}
-  m_Name: DeleteFiles
-  m_EditorClassIdentifier: 
-  Active: 1
-  PerManifest: 0
-  ListType: 0
-  Manifests: []
-  fileExtensions:
-  - '*.meta'
-  Path: <ManifestPluginStaging>/<LocalisationPath>
-  IsFatal: 0
---- !u!114 &7782552347644210410
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f220fc3a17645674f8580edf35829088, type: 3}
-  m_Name: CopyExt
-  m_EditorClassIdentifier: 
-  Active: 1
-  PerManifest: 0
-  ListType: 0
-  Manifests: []
-  ReplaceDirectory: 1
-  Recursive: 1
-  SourceRequired: 0
-  EstablishDestination: 1
-  Source: <ModAssetRootPath>/<LocalisationPath>
-  Destination: <ManifestPluginStaging>/<LocalisationPath>
---- !u!114 &5378674642182074626
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1b4f4581088b47744a114c282abc085d, type: 3}
-  m_Name: StageDependencies
-  m_EditorClassIdentifier: 
-  Active: 1
-  StagingPath: <AssemblyStaging>
-  ExcludedManifests: []
---- !u!114 &594310000000000002
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3570c76eb7a5c3c45942d9295a150917, type: 3}
-  m_Name: StageManifestFiles
-  m_EditorClassIdentifier: 
-  Active: 1
---- !u!114 &594310000000000003
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 32aab264a642c8a41a88bc3296249a6d, type: 3}
-  m_Name: DeleteFiles
-  m_EditorClassIdentifier: 
-  Active: 1
-  PerManifest: 0
-  ListType: 0
-  Manifests: []
-  fileExtensions:
-  - meta
-  Path: <ManifestPluginStaging>
-  IsFatal: 1
---- !u!114 &2300000000000000002
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 87d65cc226c348d45aa1c6dddf3600a6, type: 3}
-  m_Name: Delete
-  m_EditorClassIdentifier: 
-  Active: 1
-  PerManifest: 0
-  ListType: 0
-  Manifests: []
-  Recursive: 1
-  IsFatal: 0
-  Path: <BepInExGamePlugins>
---- !u!114 &2300000000000000003
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 03063c7a6ec04cc4c82c75cf9bcc8db8, type: 3}
-  m_Name: Copy
-  m_EditorClassIdentifier: 
-  Active: 1
-  PerManifest: 0
-  ListType: 0
-  Manifests: []
-  ReplaceDirectory: 1
-  Recursive: 1
-  SourceRequired: 0
-  EstablishDestination: 1
-  Source: <ManifestStagingRoot>/plugins/<ManifestName>
-  Destination: <BepInExGamePlugins>
---- !u!114 &2300000000000000004
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 03063c7a6ec04cc4c82c75cf9bcc8db8, type: 3}
-  m_Name: CopyPatchers
-  m_EditorClassIdentifier: 
-  Active: 1
-  PerManifest: 0
-  ListType: 0
-  Manifests: []
-  ReplaceDirectory: 1
-  Recursive: 1
-  SourceRequired: 0
-  EstablishDestination: 1
-  Source: <ManifestStagingRoot>/patchers/<ManifestName>
-  Destination: <BepInExGamePatchers>
+  OverrideManifest: 1
+  targetpipeline: {fileID: 11400000, guid: 4cda47f41627aad40b48b722fea2f6a1, type: 2}
 --- !u!114 &2300000000000000005
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 50df4f9027e15e04b931a8d460fb22c5, type: 3}
+  m_Name: ExecutePipeline
+  m_EditorClassIdentifier: 
+  Active: 1
+  OverrideManifest: 1
+  targetpipeline: {fileID: 11400000, guid: d2966f882a48f0245a2e23cfe98906a1, type: 2}
+--- !u!114 &2300000000000000006
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
