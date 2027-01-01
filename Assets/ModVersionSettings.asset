@@ -54,12 +54,13 @@ MonoBehaviour:
     version:
       major: 1
       minor: 1
-      patch: 0
+      patch: 1
     currentPublishedVersion:
       major: 1
       minor: 1
       patch: 0
-    changeLogForNextPublish: 
+    changeLogForNextPublish: Replaced deprecated Nautilus components to support future
+      Nautilus versions.
     publishingSites: -1
     nexusMods:
       fileGroupId: 7895328
@@ -163,12 +164,13 @@ MonoBehaviour:
     version:
       major: 1
       minor: 7
-      patch: 0
+      patch: 1
     currentPublishedVersion:
       major: 1
       minor: 7
       patch: 0
-    changeLogForNextPublish: 
+    changeLogForNextPublish: Replaced deprecated Nautilus components to support future
+      Nautilus versions.
     publishingSites: -1
     nexusMods:
       fileGroupId: 1459612
@@ -374,12 +376,13 @@ MonoBehaviour:
     version:
       major: 1
       minor: 2
-      patch: 2
+      patch: 3
     currentPublishedVersion:
       major: 1
       minor: 2
       patch: 2
-    changeLogForNextPublish: 
+    changeLogForNextPublish: Replaced deprecated Nautilus components to support future
+      Nautilus versions.
     publishingSites: -1
     nexusMods:
       fileGroupId: 1462246
@@ -409,12 +412,13 @@ MonoBehaviour:
     version:
       major: 2
       minor: 14
-      patch: 0
+      patch: 1
     currentPublishedVersion:
       major: 2
       minor: 14
       patch: 0
-    changeLogForNextPublish: 
+    changeLogForNextPublish: Replaced deprecated Nautilus components to support future
+      Nautilus versions.
     publishingSites: -1
     nexusMods:
       fileGroupId: 1058311
@@ -486,7 +490,8 @@ MonoBehaviour:
       major: 2
       minor: 1
       patch: 0
-    changeLogForNextPublish: 
+    changeLogForNextPublish: Replaced deprecated Nautilus components to support future
+      Nautilus versions.
     publishingSites: -1
     nexusMods:
       fileGroupId: 7964424
