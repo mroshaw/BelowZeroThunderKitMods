@@ -344,7 +344,6 @@ GameObject:
   - component: {fileID: 6224138984674196392}
   - component: {fileID: 8952546777816401000}
   - component: {fileID: 824046755542336115}
-  - component: {fileID: 824046755542336114}
   - component: {fileID: 3015600645211650524}
   m_Layer: 0
   m_Name: RecallConsoleUI
@@ -478,19 +477,6 @@ MonoBehaviour:
   autoPilotPreviousStatusText: {fileID: 1481243405}
   recallButton: {fileID: 3312659187702909499}
   abortRecallButton: {fileID: 2501198631565651117}
---- !u!114 &824046755542336114
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 824046755542336116}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 1413667307, guid: e28e9c1a8dd4b6e4b8e394caa04f171a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  fontSetMode: 2
 --- !u!114 &3015600645211650524
 MonoBehaviour:
   m_ObjectHideFlags: 0

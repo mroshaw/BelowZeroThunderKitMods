@@ -1,3 +1,4 @@
+using Nautilus.Utility;
 using TMPro;
 using Sirenix.OdinInspector;
 using UnityEngine;
@@ -74,6 +75,12 @@ namespace DaftAppleGames.VehicleEnhancements_BZ.Speedometer
             speedometerRoot.SetActive(ConfigFile.IsSpeedometerEnabled(vehicle));
             SetDisplay(0.0f, 0.0f);
             SetVerticalDisplay(0.0f, 0.0f);
+        }
+
+        private void Start()
+        {
+            // The indicators are created before the game font has loaded, so set it when they first show.
+            FontUtils.SetFontInChildren(gameObject, FontUtils.Aller_Rg);
         }
 
         private void Update()

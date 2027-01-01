@@ -176,6 +176,12 @@ namespace DaftAppleGames.HoloDisplays
                 rotationSpeed = Mathf.Clamp(state.RotationSpeed, minRotationSpeed, maxRotationSpeed);
                 scale = Mathf.Clamp(state.Scale, minScale, maxScale);
                 settings = state.Settings ?? settings;
+                if (!state.HasFrontConsole)
+                {
+                    // Keeps the console of an older display where the player put it
+                    transform.Rotate(0f, 90f, 0f);
+                    Save();
+                }
             }
 
             console.ApplyGameStyle();
@@ -420,7 +426,7 @@ namespace DaftAppleGames.HoloDisplays
 
         private void Save()
         {
-            SaveData.Displays[GetId()] = new HoloDisplayState { ObjectKey = selectedKey, RotationSpeed = rotationSpeed, Scale = scale, Settings = settings };
+            SaveData.Displays[GetId()] = new HoloDisplayState { ObjectKey = selectedKey, RotationSpeed = rotationSpeed, Scale = scale, Settings = settings, HasFrontConsole = true };
         }
 
         private string GetId()

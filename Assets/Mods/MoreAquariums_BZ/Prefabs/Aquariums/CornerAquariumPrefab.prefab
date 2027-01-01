@@ -1630,7 +1630,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3873141829460764873}
-  - component: {fileID: 516517251478695601}
   m_Layer: 0
   m_Name: Rocks
   m_TagString: Untagged
@@ -1661,19 +1660,6 @@ Transform:
   m_Father: {fileID: 8792288716250449528}
   m_RootOrder: 8
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &516517251478695601
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3873141829460764874}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 1730975643, guid: e28e9c1a8dd4b6e4b8e394caa04f171a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  applyTo: {fileID: 3873141829460764874}
 --- !u!1 &3873141829503054351
 GameObject:
   m_ObjectHideFlags: 0

@@ -1,5 +1,6 @@
 ﻿using DaftAppleGames.SeaTruckRecall_BZ.DockRecaller;
 using HarmonyLib;
+using Nautilus.Utility;
 using UnityEngine;
 using static DaftAppleGames.SeaTruckRecall_BZ.SeaTruckDockRecallPlugin;
 
@@ -210,6 +211,7 @@ namespace DaftAppleGames.SeaTruckRecall_BZ.Patches
 
             ModDebugLog.LogDebug("Getting new UI screen prefab...");
             GameObject consoleUiGo = ModAssetUtils.GetPrefabInstanceFromAssetBundle(RecallConsoleUiAssetName, false);
+            FontUtils.SetFontInChildren(consoleUiGo, FontUtils.Aller_Rg);
             SeaTruckDockRecallerUi recallerUi =  consoleUiGo.GetComponent<SeaTruckDockRecallerUi>();
             
             consoleUiGo.GetComponent<SeaTruckDockRecallerUi>().SetRecaller(dockRecaller);

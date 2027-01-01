@@ -1231,7 +1231,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4713639018825503368}
-  - component: {fileID: 940793052189087457}
   - component: {fileID: 8431817431158972041}
   - component: {fileID: 6219988445626901703}
   - component: {fileID: 5276108820365332941}
@@ -1269,19 +1268,6 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &940793052189087457
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4713639018825503371}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 1413667307, guid: e28e9c1a8dd4b6e4b8e394caa04f171a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  fontSetMode: 2
 --- !u!114 &8431817431158972041
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -13,5 +13,8 @@ namespace DaftAppleGames.HoloDisplays
 
         // Null for displays saved before the settings were added
         public HologramSettings? Settings { get; set; }
+
+        // False for displays saved when the console was on the prefab's right-hand side
+        public bool HasFrontConsole { get; set; }
     }
 }

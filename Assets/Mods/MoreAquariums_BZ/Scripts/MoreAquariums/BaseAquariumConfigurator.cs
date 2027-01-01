@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using Nautilus.Utility;
 using UnityEngine;
 using static DaftAppleGames.MoreAquariums.MoreAquariumsPlugin;
 
@@ -15,6 +16,11 @@ namespace DaftAppleGames.MoreAquariums
         private const string StorageObjectName = "AquariumStorage";
         private const string StorageRootName = "StorageRoot";
         private const int AquariumCapacity = 20;
+        private const string ExteriorRendererName = "BaseRoomObservatory";
+        private const string InteriorRendererName = "BaseRoomObservatoryInterior";
+        private const string SandRendererName = "Sand";
+        private const string GlassPanelRendererName = "GlassPanel";
+        private const string RocksObjectName = "Rocks";
 
         [SerializeField] private GameObject interactionObject;
 
@@ -202,6 +208,7 @@ namespace DaftAppleGames.MoreAquariums
             CopyLocalTransform(newModelMarker, newModel.transform);
             ApplyNativeObservatoryMaterials(existingRenderers, newModel);
             RemoveDeferredMaterialApplicators(newModel);
+            ApplyNautilusMaterials(newModel);
 
             foreach (Renderer existingRenderer in existingRenderers)
             {
@@ -294,6 +301,41 @@ namespace DaftAppleGames.MoreAquariums
             ModDebugLog.LogDebug(
                 $"Removed {materialApplicators.Length} deferred material applicators " +
                 $"from the custom Observatory model.");
+        }
+
+        /// <summary>
+        /// Applies the game shaders and glass that native Observatory materials do not provide.
+        /// </summary>
+        private static void ApplyNautilusMaterials(GameObject newModel)
+        {
+            Renderer[] modelRenderers =
+                newModel.GetComponentsInChildren<Renderer>(true);
+            foreach (Renderer modelRenderer in modelRenderers)
+            {
+                switch (modelRenderer.name)
+                {
+                    case ExteriorRendererName:
+                    case InteriorRendererName:
+                    case SandRendererName:
+                        MaterialUtils.ApplySNShaders(modelRenderer.gameObject);
+                        break;
+                    case GlassPanelRendererName:
+                        Material[] glassMaterials = modelRenderer.materials;
+                        glassMaterials[0] = MaterialUtils.ShinyGlassMaterial;
+                        modelRenderer.materials = glassMaterials;
+                        break;
+                }
+            }
+
+            Transform rocks = newModel.transform.Find(RocksObjectName);
+            if (!rocks)
+            {
+                ModDebugLog.LogError(
+                    $"Could not find '{RocksObjectName}' on the custom Observatory model.");
+                return;
+            }
+
+            MaterialUtils.ApplySNShaders(rocks.gameObject);
         }
 
         private static string NormalizeMaterialName(string materialName)

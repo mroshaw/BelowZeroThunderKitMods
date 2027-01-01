@@ -1,5 +1,6 @@
 using DaftAppleGames.AutoLockerLabels_BZ.AutoLockerLabels;
 using HarmonyLib;
+using Nautilus.Utility;
 using UnityEngine;
 using static DaftAppleGames.AutoLockerLabels_BZ.AutoLockerLabelsPlugin;
 using Object = UnityEngine.Object;
@@ -42,6 +43,7 @@ namespace DaftAppleGames.AutoLockerLabels_BZ.Patches
                 label.transform.localScale = Vector3.one;
                 ModDebugLog.LogDebug($"Activating freestanding label instance '{label.name}'.");
                 label.SetActive(true);
+                FontUtils.SetFontInChildren(label, FontUtils.Aller_Rg);
 
                 __instance.gameObject.EnsureComponent<LockerController>();
                 ModDebugLog.LogDebug($"LockerController added to storage container on: '{__instance.name}'. ");

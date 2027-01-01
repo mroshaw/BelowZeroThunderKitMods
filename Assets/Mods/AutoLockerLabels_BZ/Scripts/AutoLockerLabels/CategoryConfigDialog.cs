@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Text;
 using DaftAppleGames.ModTools.Extensions;
 using Nautilus.Handlers;
+using Nautilus.Utility;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -703,7 +704,9 @@ namespace DaftAppleGames.AutoLockerLabels_BZ.AutoLockerLabels
         {
             if (index == entries.Count)
             {
-                entries.Add(Instantiate(prefab, parent));
+                T entry = Instantiate(prefab, parent);
+                FontUtils.SetFontInChildren(entry.gameObject, FontUtils.Aller_Rg);
+                entries.Add(entry);
             }
 
             return entries[index];

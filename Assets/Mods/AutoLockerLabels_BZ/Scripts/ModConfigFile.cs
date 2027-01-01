@@ -1,6 +1,7 @@
 ﻿using Nautilus.Json;
 using Nautilus.Options;
 using Nautilus.Options.Attributes;
+using Nautilus.Utility;
 using UnityEngine;
 using DaftAppleGames.AutoLockerLabels_BZ.AutoLockerLabels;
 using static DaftAppleGames.AutoLockerLabels_BZ.AutoLockerLabelsPlugin;
@@ -44,6 +45,8 @@ namespace DaftAppleGames.AutoLockerLabels_BZ
 
             categoryConfigDialog.Reparent();
             categoryConfigDialog.Show();
+
+            FontUtils.SetFontInChildren(categoryConfigDialog.gameObject, FontUtils.Aller_Rg);
         }
 
         /// <summary>
