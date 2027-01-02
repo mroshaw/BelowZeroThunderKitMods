@@ -10,7 +10,8 @@ I also maintain an equivalent [Subnautica repository](https://github.com/mroshaw
 - [Aqua Eclipse Now BZ](https://github.com/mroshaw/BelowZeroThunderKitMods/tree/main/Assets/Mods/AquaEclipseNow_BZ) - adds new console commands to force a solar eclipse to occur.
 - [Auto Locker Labels BZ](https://github.com/mroshaw/BelowZeroThunderKitMods/tree/main/Assets/Mods/AutoLockerLabels_BZ) - dynamic labels for lockers, based on their contents.
 - [Booster Tank Speed Mod BZ](https://github.com/mroshaw/BelowZeroThunderKitMods/tree/main/Assets/Mods/BoosterTankSpeedModifier_BZ) - adds a configurable modifier to alter the speed of the Suit Booster Tank.
-- [More Aquariums BZ](https://github.com/mroshaw/BelowZeroThunderKitMods/tree/main/Assets/Mods/MoreAquariums_BZ) - adds new buildable aquariums to the habitat builder, and a custom fish movement component.
+- [Holo Displays BZ](https://github.com/mroshaw/BelowZeroThunderKitMods/tree/main/Assets/Mods/HoloDisplays_BZ) - adds a new buildable "Holo Display" for showing off 3D rotating holograms of your discoveries.
+- [More Aquariums BZ](https://github.com/mroshaw/BelowZeroThunderKitMods/tree/main/Assets/Mods/BiggerAquariums_BZ) - adds new buildable aquariums to the habitat builder, and a custom fish movement component.
 - [Prawn Suit Repair and Charge BZ](https://github.com/mroshaw/BelowZeroThunderKitMods/tree/main/Assets/Mods/PrawnRepairAndCharge_BZ) - the Prawn Suit will now be repaired and recharged when docked.
 - [Sea Glide Speed Mod BZ](https://github.com/mroshaw/BelowZeroThunderKitMods/tree/main/Assets/Mods/SeaGlideSpeedMod_BZ) - adds a configurable modifier to alter the speed of the Sea Slide.
 - [Sea Truck Fish Scoop BZ](https://github.com/mroshaw/BelowZeroThunderKitMods/tree/main/Assets/Mods/SeaTruckFishScoop_BZ) - adds a Fish Scoop to the Sea Truck, causing fish to be sucked into aquariums, rather than being squished.
