@@ -38,6 +38,9 @@ namespace DaftAppleGames.HoloDisplays
         [BoxGroup("Brightness Settings")] [SerializeField] private int minBrightness = 20;
         [BoxGroup("Brightness Settings")] [SerializeField] private int brightnessStep = 5;
 
+        [BoxGroup("Performance Settings")] [Tooltip("The hologram is hidden when the player is further away than this, in metres")] [MinValue(0f)]
+        [SerializeField] private float maxHologramDistance = 40f;
+
         // How far above and below the display to look for the floor it stands on, in metres
         private const float FloorCheckHeight = 0.5f;
 
@@ -126,6 +129,8 @@ namespace DaftAppleGames.HoloDisplays
             {
                 SetOn(isPowered);
             }
+
+            UpdateHologramVisibility();
         }
 
         /// <summary>
@@ -425,6 +430,20 @@ namespace DaftAppleGames.HoloDisplays
             {
                 settings = newSettings;
                 ApplySettings();
+            }
+        }
+
+        /// <summary>
+        /// Hides the hologram while the player is far away, which also stops its rotation and animation
+        /// </summary>
+        private void UpdateHologramVisibility()
+        {
+            // Measured from the camera, because the player can be looking through a remote one
+            float sqrDistance = (MainCamera.camera.transform.position - transform.position).sqrMagnitude;
+            bool isNear = sqrDistance <= maxHologramDistance * maxHologramDistance;
+            if (projector.gameObject.activeSelf != isNear)
+            {
+                projector.gameObject.SetActive(isNear);
             }
         }
 
