@@ -62,7 +62,7 @@ MonoBehaviour:
   - {fileID: 594310000000000002}
   - {fileID: 594310000000000003}
   QuickAccess: 0
-  manifest: {fileID: 11400000, guid: 2902aab298b6abf48bd6fddb3e14f092, type: 2}
+  manifest: {fileID: 0}
 --- !u!114 &114520525572577756
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -80,7 +80,7 @@ MonoBehaviour:
   buildTarget: 5
   recurseDirectories: 0
   simulate: 0
-  BundleArtifactPath: <AssetBundleStaging>
+  BundleArtifactPath: <AssetBundleStaging>Release
 --- !u!114 &114888345249068578
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -144,7 +144,7 @@ MonoBehaviour:
   buildTarget: 2
   recurseDirectories: 0
   simulate: 0
-  BundleArtifactPath: <AssetBundleStaging>Mac
+  BundleArtifactPath: <AssetBundleStaging>ReleaseMac
 --- !u!114 &2200000000000000003
 MonoBehaviour:
   m_ObjectHideFlags: 0

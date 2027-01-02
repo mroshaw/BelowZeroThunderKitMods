@@ -62,7 +62,7 @@ MonoBehaviour:
   - {fileID: 594310000000000002}
   - {fileID: 594310000000000003}
   QuickAccess: 0
-  manifest: {fileID: 11400000, guid: 1046126c490d7384799f2de26323218c, type: 2}
+  manifest: {fileID: 0}
 --- !u!114 &114520525572577756
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -139,7 +139,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 924ee63e6c016f14d8a1560b288f15a3, type: 3}
   m_Name: StageAssetBundles
   m_EditorClassIdentifier: 
-  Active: 1
+  Active: 0
   AssetBundleBuildOptions: 1
   buildTarget: 2
   recurseDirectories: 0

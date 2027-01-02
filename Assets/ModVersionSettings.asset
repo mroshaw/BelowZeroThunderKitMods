@@ -130,10 +130,9 @@ MonoBehaviour:
       patch: 0
     currentPublishedVersion:
       major: 1
-      minor: 2
-      patch: 1
-    changeLogForNextPublish: Added baseline localisation for all 34 game supported
-      languages
+      minor: 3
+      patch: 0
+    changeLogForNextPublish: 
     publishingSites: -1
     nexusMods:
       fileGroupId: 8738466
@@ -304,11 +303,11 @@ MonoBehaviour:
     version:
       major: 1
       minor: 2
-      patch: 1
+      patch: 2
     currentPublishedVersion:
       major: 1
       minor: 2
-      patch: 1
+      patch: 2
     changeLogForNextPublish: 
     publishingSites: -1
     nexusMods:
@@ -410,13 +409,12 @@ MonoBehaviour:
     version:
       major: 2
       minor: 14
-      patch: 1
+      patch: 2
     currentPublishedVersion:
       major: 2
       minor: 14
-      patch: 0
-    changeLogForNextPublish: Replaced deprecated Nautilus components to support future
-      Nautilus versions.
+      patch: 2
+    changeLogForNextPublish: 
     publishingSites: -1
     nexusMods:
       fileGroupId: 1058311
@@ -487,9 +485,8 @@ MonoBehaviour:
     currentPublishedVersion:
       major: 2
       minor: 1
-      patch: 0
-    changeLogForNextPublish: Replaced deprecated Nautilus components to support future
-      Nautilus versions.
+      patch: 1
+    changeLogForNextPublish: 
     publishingSites: -1
     nexusMods:
       fileGroupId: 7964424

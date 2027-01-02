@@ -16,7 +16,7 @@ namespace DaftAppleGames.SubnauticaPets
     {
         private const string MyGuid = "com.daftapplegames.subnauticapets2";
         private const string PluginName = "SubnauticaPets2";
-        internal const string VersionString = "2.14.1";
+        internal const string VersionString = "2.14.2";
 
         private const string AssetBundleName = "subnauticapets2assetbundle";
         
