@@ -14,7 +14,7 @@ namespace DaftAppleGames.HoloDisplays
     {
         private const string MyGuid = "com.mroshaw.holodisplaysbz";
         private const string PluginName = "Holo Displays BZ";
-        private const string VersionString = "1.2.0";
+        private const string VersionString = "1.2.1";
         
         private const string AssetBundleName = "holodisplaysassetbundle";
         private const string ShaderBundleName = "holodisplaysshaderbundle";

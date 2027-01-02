@@ -10,13 +10,13 @@ namespace DaftAppleGames.MoreAquariums
     [Menu("More Aquariums")]
     internal class ModConfigFile : ConfigFile
     {
-        [Toggle("Use Observatory Flood Water (Requires Restart)", Tooltip="If you don't like the murky look of the water in the Observatory Aquarium, you can turn it off")]
+        [Toggle("Use Observatory Flood Water (Requires Restart)", LabelLanguageId = "MoreAquariums_ObservatoryFloodWater", TooltipLanguageId = "Tooltip_MoreAquariums_ObservatoryFloodWater")]
         public bool UseObservatoryFloodWater = true;
         
-        [Toggle("Bubble Audio (Requires Restart)", Tooltip="If the ambient bubble audio annoys you, turn it off here.")]
+        [Toggle("Bubble Audio (Requires Restart)", LabelLanguageId = "MoreAquariums_BubbleAudio", TooltipLanguageId = "Tooltip_MoreAquariums_BubbleAudio")]
         public bool BubbleAudioEnabled = true;
         
-        [Toggle("Detailed Logging", Tooltip="Only enable this if you have a problem and need to see the debug output of the mod in the Player.log file"), OnChange(nameof(DetailedLoggingChangedHandler))]
+        [Toggle("Detailed Logging", LabelLanguageId = "MoreAquariums_DetailedLogging", TooltipLanguageId = "Tooltip_MoreAquariums_DetailedLogging"), OnChange(nameof(DetailedLoggingChangedHandler))]
         public bool DetailedLogging = false;
         
         /// <summary>

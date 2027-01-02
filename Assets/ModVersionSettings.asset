@@ -58,9 +58,8 @@ MonoBehaviour:
     currentPublishedVersion:
       major: 1
       minor: 1
-      patch: 0
-    changeLogForNextPublish: Replaced deprecated Nautilus components to support future
-      Nautilus versions.
+      patch: 1
+    changeLogForNextPublish: 
     publishingSites: -1
     nexusMods:
       fileGroupId: 7895328
@@ -128,11 +127,11 @@ MonoBehaviour:
     version:
       major: 1
       minor: 2
-      patch: 0
+      patch: 1
     currentPublishedVersion:
       major: 1
       minor: 2
-      patch: 0
+      patch: 1
     changeLogForNextPublish: 
     publishingSites: -1
     nexusMods:
@@ -168,9 +167,8 @@ MonoBehaviour:
     currentPublishedVersion:
       major: 1
       minor: 7
-      patch: 0
-    changeLogForNextPublish: Replaced deprecated Nautilus components to support future
-      Nautilus versions.
+      patch: 1
+    changeLogForNextPublish: 
     publishingSites: -1
     nexusMods:
       fileGroupId: 1459612
@@ -380,9 +378,8 @@ MonoBehaviour:
     currentPublishedVersion:
       major: 1
       minor: 2
-      patch: 2
-    changeLogForNextPublish: Replaced deprecated Nautilus components to support future
-      Nautilus versions.
+      patch: 3
+    changeLogForNextPublish: 
     publishingSites: -1
     nexusMods:
       fileGroupId: 1462246
@@ -517,3 +514,4 @@ MonoBehaviour:
       generateReleaseNotes: 0
   gitHubOwner: mroshaw
   gitHubRepository: BelowZeroThunderKitMods
+  releasePipeline: {fileID: 11400000, guid: a05485124c9bcc8499390566dff3c258, type: 2}

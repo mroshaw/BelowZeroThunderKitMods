@@ -13,11 +13,11 @@ namespace DaftAppleGames.MoreAquariums
         // Aquarium prefab properties
         private const TechType CloneTechType = TechType.Aquarium;
         
-        internal static PrefabInfo RegisterInternal(string classId, string displayName, string description,
+        internal static PrefabInfo RegisterInternal(string classId,
             string iconAssetName, string prefabAssetName, RecipeData recipeData, Action<GameObject> postConfigAction = null)
         {
             PrefabInfo info = PrefabInfo
-                .WithTechType(classId, displayName, description, unlockAtStart: true)
+                .WithTechType(classId, null, null, unlockAtStart: true)
                 .WithIcon(ModAssetUtils.GetObjectFromAssetBundle<Sprite>(iconAssetName) as Sprite);
             CustomPrefab aquariumPrefab = new CustomPrefab(info);
             
@@ -34,7 +34,7 @@ namespace DaftAppleGames.MoreAquariums
             aquariumPrefab.SetUnlock(TechType.Aquarium)
                 .WithPdaGroupCategory(TechGroup.InteriorModules, TechCategory.InteriorModule);
             aquariumPrefab.Register();
-            ModDebugLog.LogDebug($"{displayName} registered successfully!");
+            ModDebugLog.LogDebug($"{classId} registered successfully!");
 
             return info;
         }

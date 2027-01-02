@@ -88,6 +88,7 @@ namespace DaftAppleGames.SubnauticaPets.BaseParts
             petConsoleInstance.transform.localPosition = new Vector3(0, 0, 0.018f);
             petConsoleInstance.transform.localRotation = new Quaternion(0, 180, 0, 1);
             petConsoleInstance.transform.localScale = new Vector3(0.002f, 0.002f, 1f);
+            FontUtils.SetFontInChildren(petConsoleInstance, FontUtils.Aller_Rg);
 
             // Add a Constructable Listener and enable the console screen when constructed
             prefabGameObject.EnsureComponent<ConsoleConstructedNotifier>();

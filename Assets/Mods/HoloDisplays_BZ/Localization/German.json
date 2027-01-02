@@ -1,25 +1,71 @@
-{
-  "HoloDisplay": "Holo-Display",
-  "Tooltip_HoloDisplay": "Projiziert ein rotierendes Hologramm eines Objekts aus deiner Datenbank.",
-  "HoloDisplay_NoObjects": "Keine Objekte entdeckt",
-  "HoloDisplay_AlienArtefacts": "Alien-Artefakte",
-  "HoloDisplay_PreviousCategory": "Zurück",
-  "HoloDisplay_NextCategory": "Weiter",
-  "HoloDisplay_PreviousObject": "Zurück",
-  "HoloDisplay_NextObject": "Weiter",
-  "HoloDisplay_RotateLeft": "Links drehen",
-  "HoloDisplay_RotateRight": "Rechts drehen",
-  "HoloDisplay_ScaleDown": "Kleiner",
-  "HoloDisplay_ScaleUp": "Größer",
-  "HoloDisplay_Colour": "Farbe",
-  "HoloDisplay_Opacity": "Deckkraft",
-  "HoloDisplay_Brightness": "Helligkeit",
-  "HoloDisplay_ApplyToAll": "Auf alle anwenden",
-  "HoloDisplay_Okay": "OK",
-  "HoloDisplay_DetailedLogging": "Ausführliche Protokollierung",
-  "Tooltip_HoloDisplay_DetailedLogging": "Nur bei Problemen aktivieren, um die Debug-Ausgabe der Mod in der Datei Player.log zu sehen",
-  "HoloDisplay_GlitchFrequency": "Häufigkeit der Störungen",
-  "Tooltip_HoloDisplay_GlitchFrequency": "Durchschnittliche Anzahl der Störungen pro Minute bei jedem Hologramm. Eine Häufigkeit von 0 schaltet den Effekt aus",
-  "HoloDisplay_GlitchMagnitude": "Stärke der Störungen",
-  "Tooltip_HoloDisplay_GlitchMagnitude": "Wie stark jede Störung ist. Höhere Werte reißen das Hologramm weiter auseinander und fügen mehr Rauschen hinzu"
-}
+[
+    {
+        "HoloDisplay": "Holo-Display"
+    },
+    {
+        "Tooltip_HoloDisplay": "Projiziert ein rotierendes Hologramm eines Objekts aus deiner Datenbank."
+    },
+    {
+        "HoloDisplay_NoObjects": "Keine Objekte entdeckt"
+    },
+    {
+        "HoloDisplay_AlienArtefacts": "Alien-Artefakte"
+    },
+    {
+        "HoloDisplay_PreviousCategory": "Zurück"
+    },
+    {
+        "HoloDisplay_NextCategory": "Weiter"
+    },
+    {
+        "HoloDisplay_PreviousObject": "Zurück"
+    },
+    {
+        "HoloDisplay_NextObject": "Weiter"
+    },
+    {
+        "HoloDisplay_RotateLeft": "Links drehen"
+    },
+    {
+        "HoloDisplay_RotateRight": "Rechts drehen"
+    },
+    {
+        "HoloDisplay_ScaleDown": "Kleiner"
+    },
+    {
+        "HoloDisplay_ScaleUp": "Größer"
+    },
+    {
+        "HoloDisplay_Colour": "Farbe"
+    },
+    {
+        "HoloDisplay_Opacity": "Deckkraft"
+    },
+    {
+        "HoloDisplay_Brightness": "Helligkeit"
+    },
+    {
+        "HoloDisplay_ApplyToAll": "Auf alle anwenden"
+    },
+    {
+        "HoloDisplay_Okay": "OK"
+    },
+    {
+        "HoloDisplay_DetailedLogging": "Ausführliche Protokollierung"
+    },
+    {
+        "Tooltip_HoloDisplay_DetailedLogging": "Nur bei Problemen aktivieren, um die Debug-Ausgabe der Mod in der Datei Player.log zu sehen"
+    },
+    {
+        "HoloDisplay_GlitchFrequency": "Häufigkeit der Störungen"
+    },
+    {
+        "Tooltip_HoloDisplay_GlitchFrequency": "Durchschnittliche Anzahl der Störungen pro Minute bei jedem Hologramm. Eine Häufigkeit von 0 schaltet den Effekt aus"
+    },
+    {
+        "HoloDisplay_GlitchMagnitude": "Stärke der Störungen"
+    },
+    {
+        "Tooltip_HoloDisplay_GlitchMagnitude": "Wie stark jede Störung ist. Höhere Werte reißen das Hologramm weiter auseinander und fügen mehr Rauschen hinzu"
+    }
+]

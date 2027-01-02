@@ -10,9 +10,6 @@ namespace DaftAppleGames.MoreAquariums
     public class ObservatoryAquariumPrefab : BaseAquariumPrefab
     {
         private const string ClassId = "ObservatoryAquarium";
-        private const string DisplayName = "Observatory Aquarium";
-        private const string Description =
-            "A prototype aquarium base piece built from an Observatory.";
         private const string ConfigurationPrefabAssetName =
             "ObservatoryAquariumPrefab.prefab";
         private const string IconAssetName = "ObservatoryAquariumIcon.png";
@@ -29,7 +26,7 @@ namespace DaftAppleGames.MoreAquariums
         public static void Register()
         {
             PrefabInfo = RegisterInternal(
-                ClassId, DisplayName, Description, IconAssetName, Recipe);
+                ClassId, IconAssetName, Recipe);
         }
 
         /// <summary>
