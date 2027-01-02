@@ -15,8 +15,6 @@ namespace DaftAppleGames.MoreAquariums
 
         /// Properties of the aquarium
         private const string ClassId = "DeskAquarium";
-        private const string DisplayName = "Desk Aquarium";
-        private const string Description = "A miniature aquarium to place on a desk, table or shelf.";
         private const string IconAssetName = "DeskAquariumIcon.png";
         private const string PrefabAssetName = "DeskAquariumPrefab.prefab";
         
@@ -26,7 +24,7 @@ namespace DaftAppleGames.MoreAquariums
             new Ingredient(TechType.Glass, 1));
             
         // Register the prefab
-        public static void Register() => PrefabInfo = RegisterInternal(ClassId, DisplayName, Description, IconAssetName, PrefabAssetName, Recipe, ResizeBubbleParticles);
+        public static void Register() => PrefabInfo = RegisterInternal(ClassId, IconAssetName, PrefabAssetName, Recipe, ResizeBubbleParticles);
         
         /// <summary>
         /// Perform aquarium type specific post configuration of the new prefab

@@ -1,0 +1,18 @@
+{
+  "DoubleAquarium": "Acuario doble",
+  "Tooltip_DoubleAquarium": "Un acuario de tamaño doble para habitaciones alargadas.",
+  "CornerAquarium": "Acuario de esquina",
+  "Tooltip_CornerAquarium": "Un acuario de esquina de tamaño doble.",
+  "DeskAquarium": "Acuario de escritorio",
+  "Tooltip_DeskAquarium": "Un acuario en miniatura para colocar en un escritorio, una mesa o un estante.",
+  "SphericalAquarium": "Acuario esférico",
+  "Tooltip_SphericalAquarium": "Un acuario esférico con capacidad para 16 peces.",
+  "ObservatoryAquarium": "Acuario observatorio",
+  "Tooltip_ObservatoryAquarium": "Un prototipo de módulo de base con acuario, construido a partir de un observatorio.",
+  "MoreAquariums_ObservatoryFloodWater": "Usar agua de inundación en el observatorio (requiere reiniciar)",
+  "Tooltip_MoreAquariums_ObservatoryFloodWater": "Si no te gusta el aspecto turbio del agua del acuario observatorio, puedes desactivarlo",
+  "MoreAquariums_BubbleAudio": "Sonido de burbujas (requiere reiniciar)",
+  "Tooltip_MoreAquariums_BubbleAudio": "Si te molesta el sonido ambiental de las burbujas, desactívalo aquí.",
+  "MoreAquariums_DetailedLogging": "Registro detallado",
+  "Tooltip_MoreAquariums_DetailedLogging": "Actívalo solo si tienes un problema y necesitas ver la información de depuración del mod en el archivo Player.log"
+}

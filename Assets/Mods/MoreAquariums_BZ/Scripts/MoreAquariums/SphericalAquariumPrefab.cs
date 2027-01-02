@@ -9,8 +9,6 @@ namespace DaftAppleGames.MoreAquariums
         
         /// Properties of the aquarium
         private const string ClassId = "SphericalAquarium";
-        private const string DisplayName = "Spherical Aquarium";
-        private const string Description = "A spherical aquarium with capacity for 16 fish.";
         private const string IconAssetName = "SphericalAquariumIcon.png";
         private const string PrefabAssetName = "SphericalAquariumPrefab.prefab";
         
@@ -21,6 +19,6 @@ namespace DaftAppleGames.MoreAquariums
             new Ingredient(TechType.Glass, 5));
         
         // Register the new prefab
-        public static void Register() => PrefabInfo = RegisterInternal(ClassId, DisplayName, Description, IconAssetName, PrefabAssetName, Recipe);
+        public static void Register() => PrefabInfo = RegisterInternal(ClassId, IconAssetName, PrefabAssetName, Recipe);
     }
 }

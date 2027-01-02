@@ -8,8 +8,6 @@ namespace DaftAppleGames.MoreAquariums
         public static PrefabInfo PrefabInfo { get; private set; }
         
         private const string ClassId = "CornerAquarium";
-        private const string DisplayName = "Corner Aquarium";
-        private const string Description = "A double-sized, corner aquarium.";
         private const string IconAssetName = "CornerAquariumIcon.png";
         private const string PrefabAssetName = "CornerAquariumPrefab.prefab";
         
@@ -20,6 +18,6 @@ namespace DaftAppleGames.MoreAquariums
             new Ingredient(TechType.Glass, 5));
         
         // Register the new prefab
-        public static void Register() => PrefabInfo = RegisterInternal(ClassId, DisplayName, Description, IconAssetName, PrefabAssetName, Recipe);
+        public static void Register() => PrefabInfo = RegisterInternal(ClassId, IconAssetName, PrefabAssetName, Recipe);
     }
 }

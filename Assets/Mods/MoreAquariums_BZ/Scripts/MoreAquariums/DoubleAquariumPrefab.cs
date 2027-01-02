@@ -12,8 +12,6 @@ namespace DaftAppleGames.MoreAquariums
         
         /// Properties of the aquarium
         private const string ClassId = "DoubleAquarium";
-        private const string DisplayName = "Double Aquarium";
-        private const string Description = "A double-sized aquarium for use in long rooms.";
         private const string IconAssetName = "DoubleAquariumIcon.png";
         private const string PrefabAssetName = "DoubleAquariumPrefab.prefab";
         // Recipe for the builder
@@ -23,6 +21,6 @@ namespace DaftAppleGames.MoreAquariums
             new Ingredient(TechType.Glass, 4));
         
         // Register the new prefab
-        public static void Register() => PrefabInfo = RegisterInternal(ClassId, DisplayName, Description, IconAssetName, PrefabAssetName, Recipe);
+        public static void Register() => PrefabInfo = RegisterInternal(ClassId, IconAssetName, PrefabAssetName, Recipe);
     }
 }
