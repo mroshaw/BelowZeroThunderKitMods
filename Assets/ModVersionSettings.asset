@@ -167,10 +167,9 @@ MonoBehaviour:
       patch: 0
     currentPublishedVersion:
       major: 1
-      minor: 7
-      patch: 1
-    changeLogForNextPublish: Added baseline localisation for all 34 game supported
-      languages
+      minor: 8
+      patch: 0
+    changeLogForNextPublish: 
     publishingSites: -1
     nexusMods:
       fileGroupId: 1459612

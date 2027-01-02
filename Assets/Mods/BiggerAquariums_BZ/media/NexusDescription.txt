@@ -11,6 +11,9 @@ Then More Aquariums is the mod for you! This mod adds new items to the Habitat B
 [*][b]Spherical Aquarium:[/b] the perfect centrepiece for your room! This sphere-shaped aquarium holds 16 fish and looks great in the middle of a base room.[/*]
 [*][b]Observatory Aquarium:[/b] a showcase for your base! This external base piece holds up to 20 fish and is a stunning addition to any undersea home![/*]
 [/list]
+[size=5][color=#4DD8FF][b]Localisation[/b][/color][/size]
+The mod has automatically derived language translations for all languages supported by the base game. See below for details on how you can help translate the mod into your own language.
+
 [size=5][color=#4DD8FF][b]Options[/b][/color][/size]
 Go into Options > Mods, where you can tweak some settings:
 [list]
