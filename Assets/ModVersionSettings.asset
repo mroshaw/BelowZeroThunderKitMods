@@ -126,13 +126,14 @@ MonoBehaviour:
     manifest: {fileID: 11400000, guid: 827650783cd96444ab2cbbc2b233836b, type: 2}
     version:
       major: 1
-      minor: 2
-      patch: 1
+      minor: 3
+      patch: 0
     currentPublishedVersion:
       major: 1
       minor: 2
       patch: 1
-    changeLogForNextPublish: 
+    changeLogForNextPublish: Added baseline localisation for all 34 game supported
+      languages
     publishingSites: -1
     nexusMods:
       fileGroupId: 8738466
@@ -162,13 +163,14 @@ MonoBehaviour:
     manifest: {fileID: 11400000, guid: 87fefca873535b841bb06e2482f7d0a4, type: 2}
     version:
       major: 1
-      minor: 7
-      patch: 1
+      minor: 8
+      patch: 0
     currentPublishedVersion:
       major: 1
       minor: 7
       patch: 1
-    changeLogForNextPublish: 
+    changeLogForNextPublish: Added baseline localisation for all 34 game supported
+      languages
     publishingSites: -1
     nexusMods:
       fileGroupId: 1459612

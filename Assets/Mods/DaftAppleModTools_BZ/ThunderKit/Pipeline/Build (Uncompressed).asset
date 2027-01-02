@@ -62,7 +62,7 @@ MonoBehaviour:
   - {fileID: 594310000000000002}
   - {fileID: 594310000000000003}
   QuickAccess: 0
-  manifest: {fileID: 0}
+  manifest: {fileID: 11400000, guid: 1046126c490d7384799f2de26323218c, type: 2}
 --- !u!114 &114520525572577756
 MonoBehaviour:
   m_ObjectHideFlags: 1
