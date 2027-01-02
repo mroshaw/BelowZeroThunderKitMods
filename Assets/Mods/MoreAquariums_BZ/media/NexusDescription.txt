@@ -27,6 +27,9 @@ Go into Options > Mods, where you can tweak some settings:
 [size=5][color=#4DD8FF][b]Playing Subnautica?[/b][/color][/size]
 More Aquariums is also available for [url=https://www.nexusmods.com/subnautica/mods/2695]Subnautica[/url]!
 
+[size=5][color=#4DD8FF][b]Want to help translate into your own language?[/b][/color][/size]
+If you'd like to add to or improve the localisation/language translation in this mod, please visit the mod's [url=https://crowdin.com/project/subnautica-more-aquariums-mod]localisation CrowdIn page[/url].
+
 [size=5][color=#4DD8FF][b]Source Code[/b][/color][/size]
 All of my mods are open source, and you can find the full source code in my [url=https://github.com/mroshaw/BelowZeroThunderKitMods]Below Zero Mods GitHub Repository[/url].
 

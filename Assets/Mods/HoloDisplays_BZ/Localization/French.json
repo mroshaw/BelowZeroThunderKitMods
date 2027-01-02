@@ -1,71 +1,25 @@
-[
-    {
-        "HoloDisplay": "Projecteur holographique"
-    },
-    {
-        "Tooltip_HoloDisplay": "Projette l'hologramme rotatif d'un objet de votre banque de données."
-    },
-    {
-        "HoloDisplay_NoObjects": "Aucun objet découvert"
-    },
-    {
-        "HoloDisplay_AlienArtefacts": "Artefacts aliens"
-    },
-    {
-        "HoloDisplay_PreviousCategory": "Préc."
-    },
-    {
-        "HoloDisplay_NextCategory": "Suiv."
-    },
-    {
-        "HoloDisplay_PreviousObject": "Précédent"
-    },
-    {
-        "HoloDisplay_NextObject": "Suivant"
-    },
-    {
-        "HoloDisplay_RotateLeft": "Pivoter à gauche"
-    },
-    {
-        "HoloDisplay_RotateRight": "Pivoter à droite"
-    },
-    {
-        "HoloDisplay_ScaleDown": "Réduire"
-    },
-    {
-        "HoloDisplay_ScaleUp": "Agrandir"
-    },
-    {
-        "HoloDisplay_Colour": "Couleur"
-    },
-    {
-        "HoloDisplay_Opacity": "Opacité"
-    },
-    {
-        "HoloDisplay_Brightness": "Luminosité"
-    },
-    {
-        "HoloDisplay_ApplyToAll": "Appliquer à tous"
-    },
-    {
-        "HoloDisplay_Okay": "OK"
-    },
-    {
-        "HoloDisplay_DetailedLogging": "Journalisation détaillée"
-    },
-    {
-        "Tooltip_HoloDisplay_DetailedLogging": "À activer uniquement en cas de problème, pour voir les informations de débogage du mod dans le fichier Player.log"
-    },
-    {
-        "HoloDisplay_GlitchFrequency": "Fréquence des perturbations"
-    },
-    {
-        "Tooltip_HoloDisplay_GlitchFrequency": "Nombre moyen de perturbations par minute pour chaque hologramme. Une fréquence de 0 désactive cet effet"
-    },
-    {
-        "HoloDisplay_GlitchMagnitude": "Intensité des perturbations"
-    },
-    {
-        "Tooltip_HoloDisplay_GlitchMagnitude": "Force de chaque perturbation. Plus la valeur est élevée, plus l'hologramme se disloque et se couvre de parasites"
-    }
-]
+{
+    "HoloDisplay": "Projecteur holographique",
+    "Tooltip_HoloDisplay": "Projette l'hologramme rotatif d'un objet de votre banque de données.",
+    "HoloDisplay_NoObjects": "Aucun objet découvert",
+    "HoloDisplay_AlienArtefacts": "Artefacts aliens",
+    "HoloDisplay_PreviousCategory": "Préc.",
+    "HoloDisplay_NextCategory": "Suiv.",
+    "HoloDisplay_PreviousObject": "Précédent",
+    "HoloDisplay_NextObject": "Suivant",
+    "HoloDisplay_RotateLeft": "Pivoter à gauche",
+    "HoloDisplay_RotateRight": "Pivoter à droite",
+    "HoloDisplay_ScaleDown": "Réduire",
+    "HoloDisplay_ScaleUp": "Agrandir",
+    "HoloDisplay_Colour": "Couleur",
+    "HoloDisplay_Opacity": "Opacité",
+    "HoloDisplay_Brightness": "Luminosité",
+    "HoloDisplay_ApplyToAll": "Appliquer à tous",
+    "HoloDisplay_Okay": "OK",
+    "HoloDisplay_DetailedLogging": "Journalisation détaillée",
+    "Tooltip_HoloDisplay_DetailedLogging": "À activer uniquement en cas de problème, pour voir les informations de débogage du mod dans le fichier Player.log",
+    "HoloDisplay_GlitchFrequency": "Fréquence des perturbations",
+    "Tooltip_HoloDisplay_GlitchFrequency": "Nombre moyen de perturbations par minute pour chaque hologramme. Une fréquence de 0 désactive cet effet",
+    "HoloDisplay_GlitchMagnitude": "Intensité des perturbations",
+    "Tooltip_HoloDisplay_GlitchMagnitude": "Force de chaque perturbation. Plus la valeur est élevée, plus l'hologramme se disloque et se couvre de parasites"
+}

@@ -21,7 +21,7 @@ Click the control panel and it rises up, ready to use. When you're finished, it 
 [*][b]Scale:[/b] shrink the hologram to half size, or grow it by half again[/*]
 [*][b]Colour, opacity and brightness:[/b] click the cog to choose from six colours, and to set how solid and how bright the hologram looks. [b]Apply to all[/b] copies these to every other display[/*]
 [/list]
-The control panel UI is available in [b]English, French, German and Spanish[/b], with more translations to come.
+The control panel UI is available in [b]English, French, German and Spanish[/b], with more translations to come. See below for details on how you can help translate the mod into your own language.
 
 [size=5][color=#4DD8FF][b]How to build a Holo Display[/b][/color][/size]
 The Holo Display is unlocked from the start, and you can build it anywhere in a base. It needs a powered base to run.
@@ -41,6 +41,9 @@ Go into Options > Mods, where you can tweak some settings:
 [/list]
 [size=5][color=#4DD8FF][b]Playing Subnautica?[/b][/color][/size]
 Holo Displays is also available for [url=https://www.nexusmods.com/subnautica/mods/4660]Subnautica[/url]!
+
+[size=5][color=#4DD8FF][b]Want to help translate into your own language?[/b][/color][/size]
+If you'd like to add to or improve the localisation/language translation in this mod, please visit the mod's [url=https://crowdin.com/project/subnautica-holo-display-mod]localisation CrowdIn page[/url].
 
 [size=5][color=#4DD8FF][b]Source Code[/b][/color][/size]
 All of my mods are open source, and you can find the full source code in my [url=https://github.com/mroshaw/BelowZeroThunderKitMods]Below Zero Mods GitHub Repository[/url].
